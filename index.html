@@ -3119,7 +3119,8 @@
             "歌い手": "singer",
             "フォルダ共有リンク": "download",
             "ダウンロードリンク": "download",
-            "動画URL": "youtube"
+            "動画URL": "youtube",
+            "生成AI": "generative_ai"
           };
           const headers = rows.shift().map((header) => {
             const trimmedHeader = header.trim();
@@ -3296,7 +3297,7 @@
             label: "AI music",
             csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBI6P5LjDjfOxFI3pHl9W2db-1-F3YZWiwqcOGOvAtsBjMBdrHafHxX9AotyKZzfgKm0070VXHjb14/pub?gid=1194143818&single=true&output=csv",
             requiredFields: ["download"],
-            displayFields: [],
+            displayFields: [{ field: "generative_ai", label: "生成AI" }],
             downloadField: "download"
           }
         ];
