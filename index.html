@@ -603,6 +603,27 @@
         filter: none;
       }
 
+      body.is-eco-mode .armillary-ring {
+        animation: none;
+        will-change: auto;
+      }
+
+      body.is-eco-mode .sky-star {
+        animation: none;
+        opacity: 0.32;
+        transform: scale(1);
+        will-change: auto;
+      }
+
+      body.is-eco-mode .side-menu,
+      body.is-eco-mode .slideshow {
+        backdrop-filter: none;
+      }
+
+      body.is-eco-mode .slideshow {
+        background: var(--panel-bg);
+      }
+
       .side-menu {
         position: fixed;
         z-index: 3;
@@ -2332,6 +2353,8 @@
         let lastObservedMinute = null;
         let lastObservedHour = null;
         let lastObservedHalfDay = null;
+        let scheduledClockFrame = 0;
+        let scheduledClockTimeout = 0;
 
         Object.values(subdials).forEach((subdial) => {
           subdial.addEventListener("animationend", (event) => {
@@ -2348,14 +2371,33 @@
         }
 
         window.addEventListener("eco-mode-change", (event) => {
+          if (scheduledClockFrame) {
+            window.cancelAnimationFrame(scheduledClockFrame);
+            scheduledClockFrame = 0;
+          }
+          if (scheduledClockTimeout) {
+            window.clearTimeout(scheduledClockTimeout);
+            scheduledClockTimeout = 0;
+          }
           if (event.detail.enabled) {
             Object.values(subdials).forEach((subdial) => {
               subdial.classList.remove("is-glint");
             });
           }
+          updateClock();
         });
 
+        function scheduleClockUpdate() {
+          if (reducedMotion.matches || document.body.classList.contains("is-eco-mode")) {
+            scheduledClockTimeout = window.setTimeout(updateClock, 1000);
+          } else {
+            scheduledClockFrame = window.requestAnimationFrame(updateClock);
+          }
+        }
+
         function updateClock() {
+          scheduledClockFrame = 0;
+          scheduledClockTimeout = 0;
           const now = new Date();
           const hours = now.getHours() % 12;
           const minutes = now.getMinutes();
@@ -2406,11 +2448,7 @@
             }
           }
 
-          if (reducedMotion.matches) {
-            window.setTimeout(updateClock, 1000);
-          } else {
-            window.requestAnimationFrame(updateClock);
-          }
+          scheduleClockUpdate();
         }
 
         updateClock();
