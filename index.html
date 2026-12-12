@@ -1486,6 +1486,12 @@
         transition: border-color 180ms ease, color 180ms ease;
       }
 
+      .news-detail-action--link {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+      }
+
       .news-detail-action:hover,
       .news-detail-action:focus-visible {
         border-color: var(--hover-text);
@@ -4422,11 +4428,20 @@
             copyButton.className = "news-detail-action";
             copyButton.type = "button";
             copyButton.textContent = "記事全文をコピー";
-            const shareButton = document.createElement("button");
-            shareButton.className = "news-detail-action";
-            shareButton.type = "button";
-            shareButton.textContent = "ページURLをコピー";
-            actions.append(copyButton, shareButton);
+            const copyUrlButton = document.createElement("button");
+            copyUrlButton.className = "news-detail-action";
+            copyUrlButton.type = "button";
+            copyUrlButton.textContent = "ページURLをコピー";
+            const xShareUrl = new URL("https://twitter.com/intent/tweet");
+            xShareUrl.searchParams.set("text", item.title);
+            xShareUrl.searchParams.set("url", window.location.href);
+            const xShareLink = document.createElement("a");
+            xShareLink.className = "news-detail-action news-detail-action--link";
+            xShareLink.href = xShareUrl.href;
+            xShareLink.target = "_blank";
+            xShareLink.rel = "noopener noreferrer";
+            xShareLink.textContent = "Xで共有";
+            actions.append(copyButton, copyUrlButton, xShareLink);
             const actionStatus = document.createElement("p");
             actionStatus.className = "news-detail-status";
             actionStatus.setAttribute("role", "status");
@@ -4442,7 +4457,7 @@
               }
               actionStatus.hidden = false;
             });
-            shareButton.addEventListener("click", async () => {
+            copyUrlButton.addEventListener("click", async () => {
               try {
                 await copyTextToClipboard(window.location.href);
                 actionStatus.textContent = "ページURLをコピーしました。";
