@@ -1,0 +1,5019 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#020711">
+    <meta name="description" content="inucolon's official site">
+    <title>inucolon official website</title>
+    <link rel="icon" type="image/jpeg" href="./Source/favicon.jpeg">
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+        --sidebar-width: clamp(11rem, 19vw, 17rem);
+        --sidebar-collapsed-width: 4.75rem;
+        --sidebar-space: var(--sidebar-collapsed-width);
+        --page-text: #eff2ff;
+        --muted-text: #b7c5dc;
+        --accent-text: #e2e8fa;
+        --hover-text: #cdbfe9;
+        --clock-cyan: #b5e5ec;
+        --clock-lilac: #c9bae9;
+        --line-color: rgb(181 213 228 / 19%);
+        --border-color: rgb(185 203 229 / 17%);
+        --panel-bg: rgb(7 18 40 / 94%);
+        --control-bg: rgb(9 24 48 / 82%);
+        --page-background: linear-gradient(145deg, #020711 0%, #030b1b 55%, #050f22 100%);
+        background: #020711;
+        color: var(--page-text);
+      }
+
+      :root[data-theme="ORIGINAL"] {
+        --page-text: #f7f8ff;
+        --muted-text: #d7dcf0;
+        --accent-text: #ffffff;
+        --hover-text: #a8b9ff;
+        --line-color: rgb(255 255 255 / 28%);
+        --border-color: rgb(255 255 255 / 24%);
+        --panel-bg: rgb(13 20 55 / 88%);
+        --control-bg: rgb(13 20 55 / 42%);
+        --page-background:
+          linear-gradient(rgb(5 10 35 / 24%), rgb(5 10 35 / 24%)),
+          url("./Source/Picture/background.png") center / cover no-repeat;
+        color-scheme: dark;
+        background: #090d28;
+      }
+
+      :root[data-theme="LIGHT"] {
+        --page-text: #20242a;
+        --muted-text: #68717b;
+        --accent-text: #3d4857;
+        --hover-text: #6b7d99;
+        --line-color: rgb(45 52 62 / 18%);
+        --border-color: rgb(45 52 62 / 16%);
+        --panel-bg: rgb(255 255 255 / 92%);
+        --control-bg: rgb(255 255 255 / 72%);
+        --page-background: linear-gradient(145deg, #ffffff 0%, #eef3f8 100%);
+        background: #eef3f8;
+      }
+
+      :root[data-theme="DARK"] {
+        --page-text: #edf1e9;
+        --muted-text: #abb7a7;
+        --accent-text: #d8e1d4;
+        --hover-text: #9fc5a2;
+        --line-color: rgb(224 235 220 / 22%);
+        --border-color: rgb(224 235 220 / 18%);
+        --panel-bg: rgb(23 29 25 / 94%);
+        --control-bg: rgb(23 29 25 / 70%);
+        --page-background: linear-gradient(145deg, #171d19 0%, #28352c 100%);
+        color-scheme: dark;
+        background: #171d19;
+      }
+
+      :root[data-theme="SUNBURST"] {
+        --page-text: #4a2814;
+        --muted-text: #81552f;
+        --accent-text: #70431f;
+        --hover-text: #cc6d25;
+        --line-color: rgb(112 67 31 / 22%);
+        --border-color: rgb(112 67 31 / 16%);
+        --panel-bg: rgb(255 248 211 / 92%);
+        --control-bg: rgb(255 248 211 / 68%);
+        --page-background: radial-gradient(circle at 75% 15%, #fff6a8 0 8%, transparent 30%), linear-gradient(145deg, #ffd166 0%, #ff8c42 100%);
+        background: #ffb347;
+      }
+
+      :root[data-theme="NAVY"] {
+        --page-text: #eef5ff;
+        --muted-text: #bccae0;
+        --accent-text: #dbe8ff;
+        --hover-text: #78aaff;
+        --line-color: rgb(206 224 255 / 22%);
+        --border-color: rgb(206 224 255 / 18%);
+        --panel-bg: rgb(10 28 58 / 94%);
+        --control-bg: rgb(10 28 58 / 68%);
+        --page-background: linear-gradient(145deg, #07172f 0%, #12386a 100%);
+        color-scheme: dark;
+        background: #07172f;
+      }
+
+      :root[data-theme="PASTEL"] {
+        --page-text: #5b5169;
+        --muted-text: #7f738e;
+        --accent-text: #675d7b;
+        --hover-text: #9a7eb5;
+        --line-color: rgb(99 88 118 / 18%);
+        --border-color: rgb(99 88 118 / 14%);
+        --panel-bg: rgb(255 250 252 / 92%);
+        --control-bg: rgb(255 250 252 / 68%);
+        --page-background: linear-gradient(135deg, #d7e7ff 0%, #f7d7e7 52%, #fff0be 100%);
+        background: #efdfee;
+      }
+
+      :root[data-theme="FOREST"] {
+        --page-text: #edf5e8;
+        --muted-text: #bdcbb4;
+        --accent-text: #dce9d5;
+        --hover-text: #a2ce91;
+        --line-color: rgb(219 238 210 / 22%);
+        --border-color: rgb(219 238 210 / 18%);
+        --panel-bg: rgb(20 48 35 / 94%);
+        --control-bg: rgb(20 48 35 / 68%);
+        --page-background: linear-gradient(145deg, #0c2418 0%, #315c40 100%);
+        color-scheme: dark;
+        background: #0c2418;
+      }
+
+      :root[data-theme="SUNSET"] {
+        --page-text: #fff6e9;
+        --muted-text: #e8cbd6;
+        --accent-text: #fff0e6;
+        --hover-text: #ffc3a7;
+        --line-color: rgb(255 235 225 / 24%);
+        --border-color: rgb(255 235 225 / 20%);
+        --panel-bg: rgb(79 37 74 / 92%);
+        --control-bg: rgb(79 37 74 / 68%);
+        --page-background: linear-gradient(155deg, #694a89 0%, #c66c86 48%, #f6a25c 100%);
+        color-scheme: dark;
+        background: #a75f7d;
+      }
+
+      :root[data-theme="CYBERPUNK"] {
+        --page-text: #eff2ff;
+        --muted-text: #b7c5dc;
+        --accent-text: #e2e8fa;
+        --hover-text: #cdbfe9;
+        --clock-cyan: #b5e5ec;
+        --clock-lilac: #c9bae9;
+        --line-color: rgb(181 213 228 / 19%);
+        --border-color: rgb(185 203 229 / 17%);
+        --panel-bg: rgb(17 15 39 / 92%);
+        --control-bg: rgb(17 15 39 / 76%);
+        --page-background: linear-gradient(145deg, #0c0a1a 0%, #19132d 54%, #111d30 100%);
+        color-scheme: dark;
+        background: #0c0a1a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        animation: page-fade-in 700ms ease both;
+      }
+
+      body.is-menu-expanded {
+        --sidebar-space: var(--sidebar-width);
+      }
+
+      @keyframes page-fade-in {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .site-shell {
+        position: relative;
+        display: grid;
+        min-height: 100vh;
+        min-height: 100svh;
+        place-items: start center;
+        overflow: hidden;
+        isolation: isolate;
+        padding: 5rem 2rem 5rem calc(2rem + var(--sidebar-space));
+        background: var(--page-background);
+      }
+
+      .armillary-clock {
+        position: fixed;
+        z-index: -1;
+        top: 50%;
+        left: 50%;
+        display: block;
+        width: min(92vw, 820px);
+        height: auto;
+        transform: translate(-50%, -50%);
+        opacity: 0.56;
+        pointer-events: none;
+        user-select: none;
+        transition: opacity 320ms ease;
+      }
+
+      .sky-effects {
+        position: fixed;
+        z-index: -2;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .sky-starfield {
+        position: absolute;
+        inset: 0;
+      }
+
+      .sky-star {
+        position: absolute;
+        display: block;
+        color: var(--clock-cyan);
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1;
+        opacity: 0.14;
+        text-shadow: 0 0 7px currentColor;
+        animation: sky-star-twinkle var(--twinkle-duration, 4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+        will-change: opacity, transform;
+      }
+
+      .sky-star--lilac {
+        color: var(--clock-lilac);
+      }
+
+      .shooting-star {
+        position: absolute;
+        display: block;
+        isolation: isolate;
+        color: var(--clock-cyan);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: clamp(0.8rem, 1.3vw, 1.1rem);
+        line-height: 1;
+        opacity: 0;
+        text-shadow: 0 0 8px currentColor;
+        animation: shooting-star-flight 1300ms linear forwards;
+      }
+
+      .shooting-star--lilac {
+        color: var(--clock-lilac);
+      }
+
+      .shooting-star::before {
+        position: absolute;
+        z-index: -1;
+        top: 50%;
+        left: 0;
+        width: clamp(4rem, 10vw, 8rem);
+        height: 1px;
+        background: linear-gradient(90deg, currentColor, transparent);
+        content: "";
+        transform: translateY(-50%) rotate(-45deg) scaleX(0);
+        transform-origin: left center;
+        animation: shooting-star-trail 1300ms ease-out forwards;
+      }
+
+      .armillary-ring {
+        transform-box: view-box;
+        transform-origin: center;
+        animation-name: armillary-rotation;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        stroke: #e5d99e;
+        stroke-opacity: 0.5;
+        will-change: transform;
+      }
+
+      .armillary-ring--equatorial {
+        animation-duration: 90s;
+      }
+
+      .armillary-ring--inclined {
+        animation-name: armillary-rotation-reverse;
+        animation-duration: 120s;
+      }
+
+      .armillary-ring--vertical {
+        animation-duration: 150s;
+      }
+
+      .clock-engraving {
+        stroke: url("#clock-metal-gradient");
+        stroke-width: 0.7;
+        opacity: 0.28;
+      }
+
+      .clock-dial-ticks {
+        stroke: var(--muted-text);
+        stroke-linecap: round;
+        opacity: 0.82;
+      }
+
+      .clock-subdial {
+        fill: var(--panel-bg);
+        fill-opacity: 0.68;
+        stroke: url("#clock-metal-gradient");
+        stroke-width: 0.7;
+      }
+
+      .clock-subdial-unit.is-glint {
+        animation: clock-subdial-glint 900ms ease-out;
+      }
+
+      .clock-subdial-ticks {
+        fill: none;
+        stroke: var(--border-color);
+        stroke-width: 0.7;
+        opacity: 0.58;
+      }
+
+      .clock-subdial-hand {
+        fill: none;
+        stroke: var(--clock-cyan);
+        stroke-linecap: round;
+        stroke-width: 1;
+        opacity: 0.72;
+      }
+
+      .clock-hand--hour {
+        fill: none;
+        stroke: var(--clock-lilac);
+        stroke-linecap: round;
+        stroke-width: 3;
+      }
+
+      .clock-hand--minute {
+        fill: none;
+        stroke: var(--clock-cyan);
+        stroke-linecap: round;
+        stroke-width: 2;
+      }
+
+      .clock-hand--second {
+        fill: none;
+        stroke: var(--hover-text);
+        stroke-linecap: round;
+        stroke-width: 1;
+        opacity: 0.82;
+      }
+
+      .clock-hand-tip {
+        fill: var(--hover-text);
+        opacity: 0.76;
+      }
+
+      @keyframes armillary-rotation {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes armillary-rotation-reverse {
+        from {
+          transform: rotate(360deg);
+        }
+
+        to {
+          transform: rotate(0deg);
+        }
+      }
+
+      @keyframes sky-star-twinkle {
+        0%,
+        100% {
+          opacity: 0.14;
+          transform: scale(0.78);
+        }
+
+        48% {
+          opacity: 0.56;
+          transform: scale(1.08);
+        }
+      }
+
+      @keyframes shooting-star-flight {
+        0% {
+          opacity: 0;
+          transform: translate(0, 0);
+        }
+
+        10% {
+          opacity: 0.92;
+        }
+
+        78% {
+          opacity: 0.82;
+        }
+
+        100% {
+          opacity: 0;
+          transform: translate(-42vw, 42vw);
+        }
+      }
+
+      @keyframes shooting-star-trail {
+        0%,
+        12% {
+          transform: translateY(-50%) rotate(-45deg) scaleX(0);
+        }
+
+        38%,
+        76% {
+          transform: translateY(-50%) rotate(-45deg) scaleX(1);
+        }
+
+        100% {
+          transform: translateY(-50%) rotate(-45deg) scaleX(0);
+        }
+      }
+
+      @keyframes clock-subdial-glint {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 0 var(--clock-cyan));
+        }
+
+        38% {
+          filter: drop-shadow(0 0 5px var(--clock-cyan)) drop-shadow(0 0 12px var(--clock-lilac));
+        }
+      }
+
+      .clock-view-toggle {
+        position: fixed;
+        z-index: 10;
+        top: clamp(1rem, 3vh, 2rem);
+        right: clamp(1rem, 3vw, 2rem);
+        display: grid;
+        width: 2.9rem;
+        aspect-ratio: 1;
+        place-items: center;
+        padding: 0.65rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        color: var(--clock-cyan);
+        cursor: pointer;
+        box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
+        transition: border-color 180ms ease, color 180ms ease;
+      }
+
+      .eco-mode-toggle {
+        position: fixed;
+        z-index: 10;
+        top: clamp(1rem, 3vh, 2rem);
+        right: calc(clamp(1rem, 3vw, 2rem) + 3.45rem);
+        display: grid;
+        width: 2.9rem;
+        aspect-ratio: 1;
+        place-items: center;
+        padding: 0.65rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        color: var(--clock-cyan);
+        cursor: pointer;
+        box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
+        transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+      }
+
+      .furigana-toggle {
+        position: fixed;
+        z-index: 10;
+        top: clamp(1rem, 3vh, 2rem);
+        right: calc(clamp(1rem, 3vw, 2rem) + 6.9rem);
+        display: grid;
+        width: 2.9rem;
+        aspect-ratio: 1;
+        place-content: center;
+        gap: 0.1rem;
+        padding: 0.35rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        color: var(--clock-cyan);
+        cursor: pointer;
+        box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
+        transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+      }
+
+      .furigana-toggle__kana {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1.05rem;
+        line-height: 1;
+      }
+
+      .furigana-toggle__label {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.55rem;
+        line-height: 1;
+      }
+
+      .eco-mode-toggle:hover,
+      .furigana-toggle:hover,
+      .eco-mode-toggle:focus-visible,
+      .furigana-toggle:focus-visible {
+        border-color: var(--hover-text);
+        color: var(--hover-text);
+      }
+
+      .eco-mode-toggle:focus-visible {
+        outline: 2px solid var(--hover-text);
+        outline-offset: 3px;
+      }
+
+      .furigana-toggle:focus-visible {
+        outline: 2px solid var(--hover-text);
+        outline-offset: 3px;
+      }
+
+      .furigana-toggle:disabled {
+        cursor: progress;
+        opacity: 0.72;
+      }
+
+      body.is-eco-mode .eco-mode-toggle {
+        border-color: #fff;
+        background: #fff;
+        color: #041024;
+        box-shadow: 0 0 0 2px rgb(255 255 255 / 24%), 0 2px 12px rgb(0 0 0 / 28%);
+      }
+
+      body.is-furigana-mode .furigana-toggle {
+        border-color: #fff;
+        background: #fff;
+        color: #041024;
+        box-shadow: 0 0 0 2px rgb(255 255 255 / 24%), 0 2px 12px rgb(0 0 0 / 28%);
+      }
+
+      .clock-view-toggle:hover,
+      .clock-view-toggle:focus-visible {
+        border-color: var(--hover-text);
+        color: var(--hover-text);
+      }
+
+      .clock-view-toggle:focus-visible {
+        outline: 2px solid var(--hover-text);
+        outline-offset: 3px;
+      }
+
+      .clock-view-toggle svg,
+      .eco-mode-toggle svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.7;
+      }
+
+      .clock-view-toggle__close {
+        display: none !important;
+      }
+
+      .clock-view-toggle[aria-pressed="true"] .clock-view-toggle__clock {
+        display: none;
+      }
+
+      .clock-view-toggle[aria-pressed="true"] .clock-view-toggle__close {
+        display: block !important;
+      }
+
+      .site-shell > :not(.armillary-clock):not(.sky-effects),
+      .scroll-top-button {
+        transition: opacity 320ms ease, visibility 0s;
+      }
+
+      body.is-clock-focus .site-shell > :not(.armillary-clock):not(.sky-effects),
+      body.is-clock-focus .scroll-top-button {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 320ms ease, visibility 0s linear 320ms;
+      }
+
+      body.is-clock-focus .armillary-clock {
+        opacity: 0.88;
+      }
+
+      body.is-eco-mode .clock-subdial-unit.is-glint {
+        animation: none;
+        filter: none;
+      }
+
+      .side-menu {
+        position: fixed;
+        z-index: 3;
+        inset: 0 auto 0 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: var(--sidebar-collapsed-width);
+        overflow-y: auto;
+        padding: 1rem 0.5rem;
+        border-right: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        backdrop-filter: blur(14px);
+        transition: width 220ms ease, padding 220ms ease;
+      }
+
+      .side-menu-header {
+        display: flex;
+        width: 100%;
+        flex: 0 0 auto;
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .side-menu-toggle {
+        display: grid;
+        width: 2.9rem;
+        height: 2.9rem;
+        flex: 0 0 auto;
+        place-items: center;
+        padding: 0.65rem;
+        border: 1px solid var(--border-color);
+        background: var(--control-bg);
+        color: var(--accent-text);
+        cursor: pointer;
+        transition: border-color 180ms ease, color 180ms ease;
+      }
+
+      .side-menu-toggle:hover,
+      .side-menu-toggle:focus-visible {
+        border-color: var(--hover-text);
+        color: var(--hover-text);
+      }
+
+      .side-menu-toggle:focus-visible {
+        outline: 2px solid var(--hover-text);
+        outline-offset: 3px;
+      }
+
+      .side-menu-toggle svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-width: 1.8;
+      }
+
+      .side-menu-toggle__bar {
+        transform-origin: center;
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      body.is-menu-expanded .side-menu-toggle__bar--top {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      body.is-menu-expanded .side-menu-toggle__bar--middle {
+        opacity: 0;
+      }
+
+      body.is-menu-expanded .side-menu-toggle__bar--bottom {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      .side-menu .wordmark {
+        display: grid;
+        width: 100%;
+        min-width: 0;
+        min-height: 2.9rem;
+        flex: 1 1 auto;
+        place-items: center;
+      }
+
+      .wordmark-full {
+        display: none;
+      }
+
+      .wordmark-dog {
+        display: block;
+        width: 2rem;
+        height: 2rem;
+        object-fit: contain;
+      }
+
+      .side-menu nav {
+        display: flex;
+        width: 100%;
+        flex: 0 0 auto;
+        flex-direction: column;
+        gap: 0.25rem;
+        margin-top: 1rem;
+      }
+
+      .side-menu nav a {
+        display: flex;
+        min-height: 3.25rem;
+        align-items: center;
+        justify-content: center;
+        padding: 0.7rem 0.2rem;
+        border-left: 2px solid transparent;
+        color: var(--accent-text);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+        transition: border-color 180ms ease, color 180ms ease;
+      }
+
+      .menu-icon {
+        display: block;
+        width: 1.45rem;
+        height: 1.45rem;
+        flex: 0 0 1.45rem;
+      }
+
+      .menu-icon svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.7;
+      }
+
+      .menu-label {
+        display: none;
+      }
+
+      body.is-menu-expanded .side-menu {
+        align-items: stretch;
+        width: var(--sidebar-width);
+        padding: 2rem 1.25rem;
+      }
+
+      body.is-menu-expanded .side-menu-header {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      body.is-menu-expanded .side-menu .wordmark {
+        justify-items: start;
+        min-height: 4.25rem;
+        flex: 1 1 auto;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: clamp(0.9rem, 1.5vw, 1.35rem);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        line-height: 1.05;
+        text-align: left;
+        text-transform: uppercase;
+      }
+
+      body.is-menu-expanded .wordmark-full {
+        display: grid;
+      }
+
+      body.is-menu-expanded .wordmark-dog {
+        display: none;
+      }
+
+      body.is-menu-expanded .side-menu nav {
+        margin-top: 2rem;
+      }
+
+      body.is-menu-expanded .side-menu nav a {
+        justify-content: flex-start;
+        gap: 0.75rem;
+        padding: 0.8rem 0.65rem;
+      }
+
+      body.is-menu-expanded .menu-label {
+        display: inline;
+      }
+
+      .side-menu nav a:hover,
+      .side-menu nav a:focus-visible {
+        color: var(--hover-text);
+      }
+
+      .side-menu nav a[aria-current="page"] {
+        border-left-color: var(--hover-text);
+        color: var(--hover-text);
+      }
+
+      @media (max-width: 760px) {
+        :root {
+          --sidebar-width: min(17rem, calc(100vw - var(--sidebar-collapsed-width)));
+        }
+
+        body.is-menu-expanded {
+          --sidebar-space: var(--sidebar-collapsed-width);
+        }
+
+        body.is-menu-expanded .side-menu {
+          box-shadow: 0 0 2rem rgb(0 0 0 / 35%);
+        }
+
+        body.is-menu-expanded .side-menu-header {
+          justify-content: flex-start;
+        }
+
+        body.is-menu-expanded .side-menu-toggle {
+          order: -1;
+        }
+      }
+
+      .scroll-top-button {
+        position: fixed;
+        z-index: 4;
+        right: clamp(1rem, 3vw, 2rem);
+        bottom: clamp(1rem, 3vh, 2rem);
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        color: var(--accent-text);
+        cursor: pointer;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+      }
+
+      .scroll-top-button:hover,
+      .scroll-top-button:focus-visible {
+        border-color: var(--hover-text);
+        color: var(--hover-text);
+      }
+
+      .wordmark {
+        flex: 0 0 auto;
+        display: grid;
+        justify-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: clamp(1.35rem, 3vw, 2.1rem);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        line-height: 1.05;
+        text-decoration: none;
+        text-align: center;
+        text-transform: uppercase;
+        color: var(--accent-text);
+      }
+
+      .see-all,
+      .back-link {
+        width: fit-content;
+        color: var(--accent-text);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.15em;
+        text-decoration: none;
+      }
+
+      .see-all:hover,
+      .back-link:hover {
+        color: var(--hover-text);
+      }
+
+      .content-layout {
+        width: min(100%, 92rem);
+        min-width: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        align-items: start;
+        gap: clamp(2rem, 5vw, 6rem);
+        transition: opacity 220ms ease;
+      }
+
+      .content-layout.is-fading-out {
+        opacity: 0;
+      }
+
+      .content-layout:not(.is-content-ready) .page-content > :not(.menu-title),
+      .content-layout:not(.is-content-ready) .slideshow-panel {
+        opacity: 0;
+      }
+
+      .content-layout .page-content > :not(.menu-title),
+      .content-layout .slideshow-panel {
+        transition: opacity 350ms ease;
+      }
+
+      .content-layout.is-home {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        justify-items: stretch;
+        align-items: center;
+      }
+
+      .page-content {
+        width: 100%;
+        min-width: 0;
+        max-width: 38rem;
+      }
+
+      .content-layout:not(.is-home) .page-content {
+        max-width: 56rem;
+      }
+
+      .slideshow {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        background: var(--control-bg);
+        backdrop-filter: blur(10px);
+      }
+
+      .slideshow-message {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        margin: 0;
+        padding: 1rem;
+        color: var(--muted-text);
+        text-align: center;
+      }
+
+      .slideshow-panel {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .slideshow-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.55rem;
+        margin-top: 0.85rem;
+      }
+
+      .slideshow-control {
+        min-width: 2.7rem;
+        padding: 0.55rem 0.65rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        color: var(--accent-text);
+        cursor: pointer;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+      }
+
+      .slideshow-control:hover,
+      .slideshow-control[aria-pressed="true"] {
+        border-color: var(--hover-text);
+        color: var(--hover-text);
+      }
+
+      .biography-tabs {
+        display: flex;
+        min-height: 3rem;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid var(--line-color);
+        transition: opacity 180ms ease;
+      }
+
+      .biography-tab {
+        padding: 0.7rem 1rem;
+        border: 1px solid var(--border-color);
+        border-bottom: 0;
+        background: var(--control-bg);
+        color: var(--accent-text);
+        cursor: pointer;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        transition: opacity 180ms ease, color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+        animation: page-fade-in 240ms ease both;
+      }
+
+      .biography-tabs.is-fading-out,
+      [role="tabpanel"].is-fading-out {
+        opacity: 0;
+      }
+
+      [role="tabpanel"] {
+        transition: opacity 180ms ease;
+      }
+
+      .biography-tab:hover,
+      .biography-tab[aria-selected="true"] {
+        border-color: var(--hover-text);
+        background: var(--panel-bg);
+        color: var(--hover-text);
+      }
+
+      .biography-tab:focus-visible {
+        outline: 2px solid var(--hover-text);
+        outline-offset: 2px;
+      }
+
+      .cover-records {
+        display: grid;
+        gap: 2rem;
+      }
+
+      .cover-record {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: clamp(1.5rem, 4vw, 3rem);
+      }
+
+      .cover-record-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cover-publish-day {
+        margin: 0 0 1rem;
+        color: var(--muted-text);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.85rem;
+        letter-spacing: 0.06em;
+      }
+
+      .cover-metadata {
+        margin: 0 0 1.5rem;
+        padding-left: 1.25rem;
+        line-height: 1.8;
+      }
+
+      .cover-search {
+        padding: 0.65rem 1rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        color: var(--accent-text);
+        cursor: pointer;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+      }
+
+      .cover-search:hover {
+        border-color: var(--hover-text);
+        color: var(--hover-text);
+      }
+
+      .cover-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .cover-video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 1px solid var(--border-color);
+        background: var(--control-bg);
+      }
+
+      .cover-video-container {
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      .cover-error {
+        color: var(--muted-text);
+        line-height: 1.8;
+      }
+
+      .application-records {
+        display: grid;
+        gap: 1.5rem;
+      }
+
+      .application-record {
+        padding: 1.25rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+      }
+
+      .application-record h2 {
+        margin: 0 0 0.75rem;
+        color: var(--accent-text);
+        font-size: 1.25rem;
+      }
+
+      .application-record p {
+        line-height: 1.7;
+      }
+
+      .application-record-meta {
+        display: grid;
+        gap: 0.5rem;
+        margin: 1rem 0;
+        color: var(--muted-text);
+        font-size: 0.9rem;
+      }
+
+      .application-record-meta p {
+        margin: 0;
+      }
+
+      .application-record-link {
+        display: block;
+        width: fit-content;
+        margin-top: 0.5rem;
+        color: var(--accent-text);
+      }
+
+      .application-record-link:hover,
+      .application-record-link:focus-visible {
+        color: var(--hover-text);
+      }
+
+      .slideshow-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 2s ease;
+      }
+
+      .slideshow-image.is-active {
+        opacity: 1;
+      }
+
+      .page-content h1 {
+        margin: 0 0 2rem;
+        font-size: clamp(2.4rem, 7vw, 4rem);
+        font-weight: 400;
+        letter-spacing: 0.08em;
+      }
+
+      .menu-title {
+        animation: page-fade-in 300ms ease both;
+      }
+
+      .profile-carousel {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        background: var(--control-bg);
+      }
+
+      .profile-introduction {
+        color: var(--page-text);
+        line-height: 1.8;
+      }
+
+      .profile-introduction h3,
+      .profile-introduction h4,
+      .profile-introduction h5,
+      .profile-introduction h6 {
+        margin: 1.75rem 0 0.75rem;
+        color: var(--accent-text);
+        font-weight: 400;
+      }
+
+      .profile-introduction h1,
+      .profile-introduction h2 {
+        margin: 1.75rem 0 0.75rem;
+        color: var(--accent-text);
+        font-weight: 400;
+      }
+
+      .profile-introduction h1 {
+        font-size: 1.8rem;
+      }
+
+      .profile-introduction h2 {
+        font-size: 1.35rem;
+      }
+
+      .profile-introduction strong {
+        color: var(--accent-text);
+      }
+
+      .profile-introduction ul ul {
+        margin-top: 0.25rem;
+      }
+
+      .profile-introduction ul {
+        margin: 0.5rem 0;
+        padding-left: 1.5rem;
+      }
+
+      .profile-introduction li {
+        margin: 0.25rem 0;
+      }
+
+      .profile-introduction p {
+        margin: 0.5rem 0;
+      }
+
+      .profile-load-error {
+        color: var(--muted-text);
+      }
+
+      .news-list {
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--line-color);
+        list-style: none;
+      }
+
+      .news-item {
+        border-bottom: 1px solid var(--line-color);
+      }
+
+      .art-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+        gap: 1.25rem;
+      }
+
+      .art-item {
+        min-width: 0;
+        margin: 0;
+      }
+
+      .art-image-button {
+        display: block;
+        width: 100%;
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        background: var(--control-bg);
+        cursor: pointer;
+      }
+
+      .art-image-button img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        opacity: 0;
+        transition: opacity 300ms ease;
+      }
+
+      .art-image-button img.is-loaded {
+        opacity: 1;
+      }
+
+      .art-image-button:hover {
+        border-color: var(--hover-text);
+      }
+
+      .art-dialog {
+        width: min(92vw, 72rem);
+        max-width: none;
+        max-height: 92vh;
+        padding: 1.25rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        color: var(--page-text);
+      }
+
+      .art-dialog::backdrop {
+        background: rgb(0 0 0 / 78%);
+      }
+
+      .art-dialog-image {
+        display: block;
+        max-width: 100%;
+        max-height: 75vh;
+        margin: 0 auto;
+        object-fit: contain;
+      }
+
+      .art-dialog-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .art-dialog-action {
+        padding: 0.65rem 1rem;
+        border: 1px solid var(--border-color);
+        background: var(--control-bg);
+        color: var(--accent-text);
+        cursor: pointer;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+      }
+
+      .art-dialog-action:hover {
+        border-color: var(--hover-text);
+        color: var(--hover-text);
+      }
+
+      .art-load-error {
+        color: var(--muted-text);
+        line-height: 1.8;
+      }
+
+      .news-link {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 1rem;
+        padding: 1.15rem 0;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .news-date {
+        padding-top: 0.15rem;
+        color: var(--muted-text);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+      }
+
+      .news-title {
+        font-size: 1.05rem;
+      }
+
+      .news-link:hover .news-title {
+        color: var(--hover-text);
+      }
+
+      .social-links {
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--line-color);
+        list-style: none;
+      }
+
+      .social-link-item {
+        border-bottom: 1px solid var(--line-color);
+      }
+
+      .social-link {
+        display: grid;
+        grid-template-columns: 2rem 1fr;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .social-link:hover {
+        color: var(--hover-text);
+      }
+
+      .social-account {
+        font-size: 1rem;
+      }
+
+      .social-logo {
+        width: 1.7rem;
+        height: 1.7rem;
+        border-radius: 0.25rem;
+        object-fit: cover;
+      }
+
+      .social-logo-fallback {
+        display: grid;
+        width: 1.7rem;
+        height: 1.7rem;
+        place-items: center;
+        border: 1px solid var(--border-color);
+        border-radius: 0.25rem;
+        color: var(--accent-text);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+      }
+
+      .see-all {
+        display: inline-block;
+        margin-top: 1.5rem;
+      }
+
+      .news-detail {
+        padding-top: 0.25rem;
+      }
+
+      #page-content ruby rt {
+        color: var(--muted-text);
+        font-size: 0.55em;
+        font-weight: 400;
+      }
+
+      .news-detail .news-date {
+        margin: 0 0 1rem;
+      }
+
+      .news-category {
+        margin: 0 0 0.5rem;
+        color: var(--accent-text);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+      }
+
+      .news-archive-filter {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        margin: -0.75rem 0 1.25rem;
+      }
+
+      .news-archive-filter label {
+        color: var(--muted-text);
+        font-size: 0.8rem;
+      }
+
+      .news-archive-filter select {
+        max-width: 100%;
+        padding: 0.55rem 0.7rem;
+        border: 1px solid var(--border-color);
+        background: var(--control-bg);
+        color: var(--accent-text);
+        font: inherit;
+      }
+
+      .news-detail h1 {
+        margin-bottom: 1.5rem;
+        font-size: clamp(1.7rem, 5vw, 2.6rem);
+        letter-spacing: 0.02em;
+      }
+
+      .news-detail .text-subheading {
+        margin: 1.75rem 0 0.75rem;
+        color: var(--accent-text);
+        font-size: clamp(1.15rem, 3vw, 1.5rem);
+        line-height: 1.5;
+      }
+
+      .news-body,
+      .coming-soon {
+        color: var(--muted-text);
+        font-size: 1rem;
+        line-height: 1.8;
+      }
+
+      .news-body {
+        white-space: pre-line;
+      }
+
+      .news-detail-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin-top: 2rem;
+      }
+
+      .news-detail-action {
+        padding: 0.7rem 1rem;
+        border: 1px solid var(--border-color);
+        background: var(--control-bg);
+        color: var(--accent-text);
+        cursor: pointer;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        transition: border-color 180ms ease, color 180ms ease;
+      }
+
+      .news-detail-action:hover,
+      .news-detail-action:focus-visible {
+        border-color: var(--hover-text);
+        color: var(--hover-text);
+      }
+
+      .news-detail-action:focus-visible {
+        outline: 2px solid var(--hover-text);
+        outline-offset: 3px;
+      }
+
+      .news-detail-status {
+        margin: 0.75rem 0 0;
+        color: var(--muted-text);
+        font-size: 0.85rem;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 2.5rem;
+      }
+
+      .back-link + .back-link {
+        margin-left: 1.5rem;
+      }
+
+      .contact-form {
+        display: grid;
+        gap: 1.4rem;
+      }
+
+      .contact-panels {
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .contact-panel {
+        border-top: 1px solid var(--line-color);
+      }
+
+      .contact-panel:last-child {
+        border-bottom: 1px solid var(--line-color);
+      }
+
+      .contact-panel summary {
+        padding: 1rem 0;
+        color: var(--accent-text);
+        cursor: pointer;
+      }
+
+      .contact-panel[open] summary {
+        margin-bottom: 0.5rem;
+      }
+
+      .contact-panel .contact-form {
+        padding: 0 0 1.25rem;
+      }
+
+      .contact-field {
+        display: grid;
+        gap: 0.55rem;
+      }
+
+      .contact-field label {
+        color: var(--muted-text);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.15em;
+      }
+
+      .contact-field input,
+      .contact-field textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid var(--line-color);
+        border-radius: 0;
+        background: var(--control-bg);
+        color: inherit;
+        font: inherit;
+      }
+
+      .contact-field textarea {
+        min-height: 9rem;
+        resize: vertical;
+      }
+
+      .contact-submit {
+        width: fit-content;
+        padding: 0.8rem 1.4rem;
+        border: 1px solid var(--accent-text);
+        background: transparent;
+        color: var(--accent-text);
+        cursor: pointer;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.15em;
+      }
+
+      .contact-submit:disabled {
+        cursor: wait;
+        opacity: 0.6;
+      }
+
+      .contact-status {
+        min-height: 1.5em;
+        margin: 0;
+        color: var(--muted-text);
+        font-size: 0.9rem;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+      }
+
+      .contact-status strong {
+        color: var(--accent-text);
+      }
+
+      .contact-status code {
+        display: inline-block;
+        margin: 0.35rem 0;
+        padding: 0.2rem 0.5rem;
+        border: 1px solid var(--line-color);
+        color: var(--accent-text);
+        font-size: 1rem;
+      }
+
+      @media (max-width: 540px) {
+        .site-shell {
+          place-items: start center;
+          padding: 5rem 1rem 4rem calc(1rem + var(--sidebar-space));
+          overflow-y: auto;
+        }
+
+        .content-layout {
+          width: 100%;
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+
+        .content-layout.is-home {
+          grid-template-columns: 1fr;
+        }
+
+        .cover-record {
+          grid-template-columns: 1fr;
+        }
+
+        .slideshow {
+          aspect-ratio: 4 / 3;
+        }
+
+        .news-link {
+          grid-template-columns: 1fr;
+          gap: 0.45rem;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .content-layout.is-home {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body {
+          animation: none;
+        }
+
+        .armillary-clock {
+          transition: none;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .slideshow-image {
+          transition-duration: 0.01ms;
+        }
+
+        .armillary-ring {
+          animation: none;
+        }
+
+        .sky-star {
+          animation: none !important;
+          opacity: 0.32;
+        }
+
+        .shooting-star {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <div class="sky-effects" id="sky-effects" aria-hidden="true">
+        <div class="sky-starfield" id="sky-starfield"></div>
+        <div id="shooting-stars"></div>
+      </div>
+      <svg class="armillary-clock" id="armillary-clock" viewBox="0 0 600 600" role="img" aria-label="Local time analog clock">
+        <defs>
+          <linearGradient id="clock-metal-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--clock-cyan)" stop-opacity="0.62" />
+            <stop offset="50%" stop-color="var(--clock-lilac)" stop-opacity="0.48" />
+            <stop offset="100%" stop-color="var(--clock-cyan)" stop-opacity="0.34" />
+          </linearGradient>
+          <mask id="clock-outer-orbit-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="600">
+            <rect x="0" y="0" width="600" height="600" fill="white" />
+            <circle cx="300" cy="300" r="170" fill="black" />
+          </mask>
+        </defs>
+        <g fill="none" stroke="url(#clock-metal-gradient)" stroke-width="1.5">
+          <g mask="url(#clock-outer-orbit-mask)">
+            <g class="armillary-ring armillary-ring--equatorial">
+              <ellipse cx="300" cy="300" rx="258" ry="104" />
+            </g>
+            <g class="armillary-ring armillary-ring--inclined">
+              <ellipse cx="300" cy="300" rx="258" ry="94" transform="rotate(58 300 300)" />
+            </g>
+            <g class="armillary-ring armillary-ring--vertical">
+              <ellipse cx="300" cy="300" rx="116" ry="258" transform="rotate(-32 300 300)" />
+            </g>
+          </g>
+          <circle cx="300" cy="300" r="280" />
+          <circle cx="300" cy="300" r="162" fill="var(--panel-bg)" fill-opacity="0.42" />
+          <g id="clock-ticks" class="clock-dial-ticks" />
+        </g>
+        <g class="clock-engraving" fill="none">
+          <circle cx="300" cy="300" r="270" />
+          <circle cx="300" cy="300" r="250" />
+          <circle cx="300" cy="300" r="239" />
+          <circle cx="300" cy="300" r="166" />
+          <circle cx="300" cy="300" r="154" />
+          <path d="M300 23v12m0 530v12M23 300h12m530 0h12" stroke-width="1.2" />
+        </g>
+        <g>
+          <g id="clock-subdial-seconds" class="clock-subdial-unit">
+            <circle class="clock-subdial" cx="300" cy="245" r="28" />
+            <g id="clock-subdial-seconds-ticks" class="clock-subdial-ticks" />
+            <line id="clock-subdial-seconds-hand" class="clock-subdial-hand" x1="300" y1="245" x2="300" y2="224" />
+            <circle cx="300" cy="245" r="1.8" fill="var(--hover-text)" opacity="0.7" />
+          </g>
+
+          <g id="clock-subdial-minutes" class="clock-subdial-unit">
+            <circle class="clock-subdial" cx="245" cy="335" r="28" />
+            <g id="clock-subdial-minutes-ticks" class="clock-subdial-ticks" />
+            <line id="clock-subdial-minutes-hand" class="clock-subdial-hand" x1="245" y1="335" x2="245" y2="314" />
+            <circle cx="245" cy="335" r="1.8" fill="var(--hover-text)" opacity="0.7" />
+          </g>
+
+          <g id="clock-subdial-hours" class="clock-subdial-unit">
+            <circle class="clock-subdial" cx="355" cy="335" r="28" />
+            <g id="clock-subdial-hours-ticks" class="clock-subdial-ticks" />
+            <line id="clock-subdial-hours-hand" class="clock-subdial-hand" x1="355" y1="335" x2="355" y2="314" />
+            <circle cx="355" cy="335" r="1.8" fill="var(--hover-text)" opacity="0.7" />
+          </g>
+        </g>
+        <g id="clock-hour-hand" class="clock-hand--hour">
+          <line x1="300" y1="300" x2="300" y2="222" />
+          <path d="M300 211l-3 11 3 5 3-5z" class="clock-hand-tip" />
+        </g>
+        <g id="clock-minute-hand" class="clock-hand--minute">
+          <line x1="300" y1="300" x2="300" y2="190" />
+          <path d="M300 181l-2 10 2 4 2-4z" class="clock-hand-tip" />
+        </g>
+        <g id="clock-second-hand" class="clock-hand--second">
+          <line x1="300" y1="322" x2="300" y2="164" />
+          <path d="M300 157l-3 9h6z" class="clock-hand-tip" />
+          <circle cx="300" cy="327" r="2" />
+        </g>
+        <circle cx="300" cy="300" r="7" fill="var(--panel-bg)" stroke="var(--hover-text)" stroke-width="1" opacity="0.8" />
+        <circle cx="300" cy="300" r="2.5" fill="var(--hover-text)" opacity="0.85" />
+      </svg>
+      <aside class="side-menu" id="side-menu" aria-label="Site menu">
+        <div class="side-menu-header">
+          <a class="wordmark" href="#/" aria-label="inucolon official website" title="inucolon official website">
+            <span class="wordmark-full">
+              <span>inucolon</span>
+              <span>official</span>
+              <span>website</span>
+            </span>
+            <img class="wordmark-dog" src="./Source/favicon.jpeg" alt="" aria-hidden="true">
+          </a>
+          <button class="side-menu-toggle" id="side-menu-toggle" type="button" aria-controls="side-menu" aria-expanded="false" aria-label="メニューを展開" title="メニューを展開">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="side-menu-toggle__bar side-menu-toggle__bar--top" d="M4 6h16" />
+              <path class="side-menu-toggle__bar side-menu-toggle__bar--middle" d="M4 12h16" />
+              <path class="side-menu-toggle__bar side-menu-toggle__bar--bottom" d="M4 18h16" />
+            </svg>
+          </button>
+        </div>
+        <nav aria-label="Main menu">
+          <a href="#/" data-route="" aria-label="TOP" title="TOP">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7" /><path d="M5 9v12h14V9M9 21v-7h6v7" /></svg></span>
+            <span class="menu-label">TOP</span>
+          </a>
+          <a href="#/profile" data-route="profile" aria-label="PROFILE" title="PROFILE">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="1.5" /><path d="M9 4v3h6V4M8 11h8m-8 4h8m-8 3h5" /></svg></span>
+            <span class="menu-label">PROFILE</span>
+          </a>
+          <a href="#/biography" data-route="biography" aria-label="DISCOGRAPHY" title="DISCOGRAPHY">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4v12.5a3 3 0 1 1-2-2.8V7l8-2v9.5a3 3 0 1 1-2-2.8V3z" /></svg></span>
+            <span class="menu-label">DISCOGRAPHY</span>
+          </a>
+          <a href="#/art" data-route="art" aria-label="ART" title="ART">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5" /><circle cx="8" cy="9" r="1.5" /><path d="m4 18 5-5 3 3 3-4 5 6" /></svg></span>
+            <span class="menu-label">ART</span>
+          </a>
+          <a href="#/text" data-route="text" aria-label="TEXT" title="TEXT">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-1v15c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1Z" /><path d="M12 6v15M6 9h3m-3 3h3m6-3h3m-3 3h3" /></svg></span>
+            <span class="menu-label">TEXT</span>
+          </a>
+          <a href="#/application" data-route="application" aria-label="APPLICATION" title="APPLICATION">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="3" /><path d="M12 3v4M3 11h2m14 0h2M9 12h.1m6 0h.1m-5 4h4" /><circle cx="12" cy="3" r="1" /></svg></span>
+            <span class="menu-label">APPLICATION</span>
+          </a>
+          <a href="#/news-from-ai" data-route="news-from-ai" aria-label="NEWS FROM AI" title="NEWS FROM AI">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM7 8h4v4H7zm7 0h3m-3 3h3M7 15h10m-10 2h10" /></svg></span>
+            <span class="menu-label">NEWS FROM AI</span>
+          </a>
+          <a href="#/link" data-route="link" aria-label="LINK" title="LINK">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9.5 14.5 5-5m-7 8H6a4 4 0 0 1 0-8h4m4-4h4a4 4 0 0 1 0 8h-4" /></svg></span>
+            <span class="menu-label">LINK</span>
+          </a>
+          <a href="#/contact" data-route="contact" aria-label="CONTACT" title="CONTACT">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.6 2.6 0 1 1 4.7 1.5c-1.1 1.2-2.2 1.4-2.2 3.2m0 3h.1" /></svg></span>
+            <span class="menu-label">CONTACT</span>
+          </a>
+        </nav>
+      </aside>
+      <main class="content-layout">
+        <section class="page-content" id="page-content" tabindex="-1"></section>
+        <aside class="slideshow-panel" aria-label="Image slideshow" hidden>
+          <div class="slideshow" id="slideshow"></div>
+          <div class="slideshow-controls" aria-label="Slideshow controls">
+            <button class="slideshow-control" id="slideshow-pause" type="button" aria-pressed="false">PAUSE</button>
+            <button class="slideshow-control" id="slideshow-prev" type="button" aria-label="Previous image">PREV</button>
+            <button class="slideshow-control" id="slideshow-next" type="button" aria-label="Next image">NEXT</button>
+            <button class="slideshow-control" id="slideshow-random" type="button" aria-label="ランダムに画像を選択">GACHA</button>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <button class="scroll-top-button" id="scroll-top" type="button" aria-label="Scroll to top" hidden>↑ TOP</button>
+    <button class="clock-view-toggle" id="clock-view-toggle" type="button" aria-label="時計だけを表示" aria-pressed="false" title="時計だけを表示">
+      <svg class="clock-view-toggle__clock" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7v5l3 2" />
+      </svg>
+      <svg class="clock-view-toggle__close" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
+    <button class="eco-mode-toggle" id="eco-mode-toggle" type="button" aria-label="エコモードを有効化" aria-pressed="false" title="エコモードを有効化">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19.5 4.5c-7.9.4-13.2 3.6-13.2 9.1 0 3.1 2.2 5.2 5.2 5.2 5.3 0 8-5.8 8-14.3Z" />
+        <path d="M6.8 18.1c2.8-3.1 5.8-5.6 9.1-7.8" />
+      </svg>
+    </button>
+    <button class="furigana-toggle" id="furigana-toggle" type="button" aria-label="ルビを有効化" aria-pressed="false" title="サイト全体のルビを有効化（初回はローカル辞書を読み込みます）">
+      <span class="furigana-toggle__kana" aria-hidden="true">あ</span>
+      <span class="furigana-toggle__label" aria-hidden="true">ルビ</span>
+    </button>
+    <script>
+      const newsItems = [
+        {
+          id: "20270101",
+          date: "2027/01/01",
+          title: "INUCOLON OFFICIAL WEBSITEを公開!!",
+          body: [
+            "INUCOLON OFFICIAL WEBSITEを公開いたしました！",
+            "Visual Studio CodeにてAIを活用したお手製のサイトとなっております。",
+            "クラウドプラットフォームを利用した運用も将来的に検討しておりますが、",
+            "一先ずGitHub Pagesを利用した形で当面の間は公開させていただきます。",
+            "活動から趣味まで、様々なコンテンツをほそぼそとでも公開できればと思っております。",
+            "生暖か～い目で見守ってくださいませ(*ﾉω・*)ﾃﾍ"
+          ]
+        }
+      ];
+      const textDocumentUrl = "https://docs.google.com/document/d/10kNk52DpyNRv7brQwpolkWcRhJZMzVA6hoazOaNotCo/edit?usp=sharing&tab=t.0";
+      let textItems = null;
+      let textItemsPromise = null;
+      let textRenderVersion = 0;
+      const newsFromAiDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vTtgBUTDA2dg3fh_fwiDmota6yFS86beMhKLgrFCtRhsyHgEs1mXSieDKf76BSOLY8CN0bJPN-sYX6z/pub";
+      let newsFromAiCategories = [];
+      let newsFromAiItems = null;
+      let newsFromAiItemsPromise = null;
+      let selectedNewsFromAiCategory = "";
+      let selectedNewsFromAiPeriod = "recent";
+      const applicationSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRbFvactMPa3fcoUa5SJIWOIvlkWLa9dVUU0dr5qH_MbOEv-PL0LNaJ43D5FWFrN_nXKAr78CPFiTwC/pub?output=csv";
+      const artSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwqpZiT6gyBMGyOYcZ7BmimsBjmgwkKngivjM54OVHSkcfiexRFV7t6_P20JemISTPByKMoq_gq7a3/pub";
+      const linkSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTmruwFdhfU6W7wRxc4ZBwGjgYKrH54OKS-E1FwDujCFfJkIfQws711SvRnpy9zQ-0KCJMjIR3M9iDc/pub?output=csv";
+      const profileDocumentUrl = "https://docs.google.com/document/d/1IIXbq20pHEusa71fHJ7GzPV-DzTVaIe7hjKamcm40SU/export?format=html";
+      let artSheetsPromise = null;
+      const artSheetItemsPromises = new Map();
+      const menuItems = [
+        { path: "profile", title: "PROFILE" },
+        { path: "biography", title: "DISCOGRAPHY" },
+        { path: "art", title: "ART" },
+        { path: "text", title: "TEXT" },
+        { path: "application", title: "APPLICATION" },
+        { path: "news-from-ai", title: "NEWS FROM AI" },
+        { path: "link", title: "LINK" },
+        { path: "contact", title: "CONTACT" }
+      ];
+      const pageContent = document.querySelector("#page-content");
+      const contentLayout = document.querySelector(".content-layout");
+      const slideshowPanel = document.querySelector(".slideshow-panel");
+      const scrollTopButton = document.querySelector("#scroll-top");
+      let isHomePage = false;
+      let restartSlideshowTimer = () => {};
+      let stopProfileCarousel = () => {};
+
+      function updateScrollTopButton() {
+        scrollTopButton.hidden = window.scrollY < 240;
+      }
+
+      function initClockFocusToggle() {
+        const toggle = document.querySelector("#clock-view-toggle");
+        toggle.addEventListener("click", () => {
+          const isActive = !document.body.classList.contains("is-clock-focus");
+          document.body.classList.toggle("is-clock-focus", isActive);
+          toggle.setAttribute("aria-pressed", String(isActive));
+          toggle.setAttribute("aria-label", isActive ? "コンテンツを表示" : "時計だけを表示");
+          toggle.title = isActive ? "コンテンツを表示" : "時計だけを表示";
+        });
+      }
+
+      function initSideMenuToggle() {
+        const sideMenu = document.querySelector("#side-menu");
+        const toggle = document.querySelector("#side-menu-toggle");
+        const setExpanded = (isExpanded) => {
+          document.body.classList.toggle("is-menu-expanded", isExpanded);
+          toggle.setAttribute("aria-expanded", String(isExpanded));
+          toggle.setAttribute("aria-label", isExpanded ? "メニューを最小化" : "メニューを展開");
+          toggle.title = isExpanded ? "メニューを最小化" : "メニューを展開";
+        };
+
+        toggle.addEventListener("click", () => {
+          setExpanded(!document.body.classList.contains("is-menu-expanded"));
+        });
+        sideMenu.querySelectorAll("nav a").forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.matchMedia("(max-width: 760px)").matches) {
+              setExpanded(false);
+            }
+          });
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && document.body.classList.contains("is-menu-expanded")) {
+            setExpanded(false);
+            toggle.focus();
+          }
+        });
+      }
+
+      function initSkyEffects() {
+        const starfield = document.querySelector("#sky-starfield");
+        const shootingStars = document.querySelector("#shooting-stars");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        for (let index = 0; index < 22; index += 1) {
+          const star = document.createElement("span");
+          star.className = Math.random() < 0.35 ? "sky-star sky-star--lilac" : "sky-star";
+          star.textContent = Math.random() < 0.5 ? "+" : "*";
+          star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+          star.style.top = `${(Math.random() * 100).toFixed(2)}%`;
+          star.style.fontSize = `${(0.5 + Math.random() * 0.45).toFixed(2)}rem`;
+          star.style.setProperty("--twinkle-duration", `${(3 + Math.random() * 4).toFixed(2)}s`);
+          star.style.setProperty("--twinkle-delay", `${(-Math.random() * 6).toFixed(2)}s`);
+          starfield.append(star);
+        }
+
+        let shootingStarTimer = 0;
+        function stopShootingStars() {
+          window.clearTimeout(shootingStarTimer);
+          shootingStarTimer = 0;
+          shootingStars.replaceChildren();
+        }
+
+        function scheduleShootingStar(delay) {
+          if (reducedMotion.matches || document.body.classList.contains("is-eco-mode")) {
+            return;
+          }
+
+          shootingStarTimer = window.setTimeout(() => {
+            shootingStarTimer = 0;
+            if (reducedMotion.matches || document.body.classList.contains("is-eco-mode")) {
+              return;
+            }
+
+            const shootingStar = document.createElement("span");
+            shootingStar.className = Math.random() < 0.35
+              ? "shooting-star shooting-star--lilac"
+              : "shooting-star";
+            shootingStar.textContent = Math.random() < 0.5 ? "+" : "*";
+            shootingStar.style.left = `${(78 + Math.random() * 20).toFixed(2)}%`;
+            shootingStar.style.top = `${(Math.random() * 42).toFixed(2)}%`;
+            shootingStar.addEventListener("animationend", () => shootingStar.remove(), { once: true });
+            shootingStars.append(shootingStar);
+            scheduleShootingStar(3500 + Math.random() * 5000);
+          }, delay);
+        }
+
+        window.addEventListener("eco-mode-change", (event) => {
+          if (event.detail.enabled) {
+            stopShootingStars();
+          } else {
+            scheduleShootingStar(1800 + Math.random() * 2500);
+          }
+        });
+
+        scheduleShootingStar(1800 + Math.random() * 2500);
+      }
+
+      function initEcoModeToggle() {
+        const toggle = document.querySelector("#eco-mode-toggle");
+        toggle.addEventListener("click", () => {
+          const isActive = !document.body.classList.contains("is-eco-mode");
+          document.body.classList.toggle("is-eco-mode", isActive);
+          toggle.setAttribute("aria-pressed", String(isActive));
+          toggle.setAttribute("aria-label", isActive ? "エコモードを解除" : "エコモードを有効化");
+          toggle.title = isActive ? "エコモードを解除" : "エコモードを有効化";
+          window.dispatchEvent(new CustomEvent("eco-mode-change", {
+            detail: { enabled: isActive }
+          }));
+        });
+      }
+
+      function initFuriganaToggle() {
+        const toggle = document.querySelector("#furigana-toggle");
+        const furiganaRoot = document.querySelector(".site-shell");
+        let kuroshiroPromise = null;
+        let isEnabled = false;
+        let generation = 0;
+        let queue = Promise.resolve();
+        let pendingNodes = new WeakSet();
+        let processedNodes = new WeakMap();
+        let hasReportedConversionError = false;
+
+        const updateToggle = (label, title, pressed) => {
+          toggle.setAttribute("aria-label", label);
+          toggle.title = title;
+          toggle.setAttribute("aria-pressed", String(pressed));
+        };
+
+        const loadScript = (path, globalName) => {
+          if (window[globalName]) {
+            return Promise.resolve();
+          }
+          return new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = new URL(path, document.baseURI).href;
+            script.async = true;
+            script.onload = () => {
+              if (window[globalName]) {
+                resolve();
+              } else {
+                reject(new Error(`${globalName} was not available after loading ${path}`));
+              }
+            };
+            script.onerror = () => reject(new Error(`Unable to load ${path}`));
+            document.head.append(script);
+          });
+        };
+
+        const getKuroshiro = () => {
+          if (!kuroshiroPromise) {
+            kuroshiroPromise = Promise.all([
+              loadScript("./vendor/kuroshiro-1.2.1/kuroshiro.min.js", "Kuroshiro"),
+              loadScript("./vendor/kuroshiro-analyzer-kuromoji-1.1.0/kuroshiro-analyzer-kuromoji.min.js", "KuromojiAnalyzer")
+            ]).then(async () => {
+              const kuroshiro = new window.Kuroshiro();
+              const dictPath = new URL("./vendor/kuromoji-0.1.2/dict/", document.baseURI).pathname;
+              await kuroshiro.init(new window.KuromojiAnalyzer({ dictPath }));
+              return kuroshiro;
+            }).catch((error) => {
+              kuroshiroPromise = null;
+              throw error;
+            });
+          }
+          return kuroshiroPromise;
+        };
+
+        const makeSafeRubyFragment = (markup, lessThanPlaceholder, greaterThanPlaceholder) => {
+          const template = document.createElement("template");
+          template.innerHTML = markup;
+          const fragment = document.createDocumentFragment();
+          const copySafeNode = (source, destination) => {
+            if (source.nodeType === Node.TEXT_NODE) {
+              const text = (source.nodeValue || "")
+                .split(lessThanPlaceholder).join("<")
+                .split(greaterThanPlaceholder).join(">");
+              destination.append(document.createTextNode(text));
+              return;
+            }
+            if (source.nodeType !== Node.ELEMENT_NODE) {
+              return;
+            }
+            const tagName = source.tagName.toLowerCase();
+            if (!["ruby", "rb", "rt", "rp"].includes(tagName)) {
+              destination.append(document.createTextNode(source.outerHTML));
+              return;
+            }
+            const safeElement = document.createElement(tagName);
+            if (tagName === "ruby") {
+              safeElement.dataset.autoFurigana = "true";
+            }
+            source.childNodes.forEach((child) => copySafeNode(child, safeElement));
+            destination.append(safeElement);
+          };
+          template.content.childNodes.forEach((node) => copySafeNode(node, fragment));
+          return fragment;
+        };
+
+        const reportConversionError = (error) => {
+          console.error("Unable to add furigana to part of the site content.", error);
+          if (!hasReportedConversionError) {
+            hasReportedConversionError = true;
+            updateToggle(
+              isEnabled ? "一部のルビを追加できませんでした" : "ルビを有効化",
+              isEnabled
+                ? "一部の文章にルビを追加できませんでした。詳しくはコンソールを確認してください。"
+                : "サイト全体のルビを有効化",
+              isEnabled
+            );
+          }
+        };
+
+        const isEligibleTextNode = (node) => {
+          if (!node.isConnected || !furiganaRoot.contains(node) || !node.nodeValue) {
+            return false;
+          }
+          const parent = node.parentElement;
+          if (!parent || parent.closest("ruby, rt, script, style, button, select, option, textarea, input, svg, [data-furigana-ignore]")) {
+            return false;
+          }
+          return /[\u3400-\u9FFF\uF900-\uFAFF]/.test(node.nodeValue);
+        };
+
+        const processTextNode = async (node, currentGeneration) => {
+          if (
+            !isEnabled
+            || currentGeneration !== generation
+            || !isEligibleTextNode(node)
+            || processedNodes.get(node) === node.nodeValue
+          ) {
+            return;
+          }
+          const originalText = node.nodeValue;
+          const placeholderPair = [
+            ["\uE000", "\uE001"],
+            ["\uE002", "\uE003"],
+            ["\uE004", "\uE005"]
+          ].find(([lessThan, greaterThan]) =>
+            !originalText.includes(lessThan) && !originalText.includes(greaterThan)
+          );
+          if (!placeholderPair) {
+            throw new Error("Could not safely prepare text for furigana conversion.");
+          }
+          const [lessThanPlaceholder, greaterThanPlaceholder] = placeholderPair;
+          const protectedText = originalText
+            .replace(/</g, lessThanPlaceholder)
+            .replace(/>/g, greaterThanPlaceholder);
+          const kuroshiro = await getKuroshiro();
+          const markup = await kuroshiro.convert(protectedText, {
+            to: "hiragana",
+            mode: "furigana"
+          });
+          if (
+            !isEnabled
+            || currentGeneration !== generation
+            || !node.isConnected
+            || !furiganaRoot.contains(node)
+          ) {
+            return;
+          }
+          processedNodes.set(node, originalText);
+          if (!/<ruby[\s>]/i.test(markup)) {
+            return;
+          }
+          const fragment = makeSafeRubyFragment(markup, lessThanPlaceholder, greaterThanPlaceholder);
+          const walker = document.createTreeWalker(fragment, NodeFilter.SHOW_TEXT);
+          let textNode = walker.nextNode();
+          while (textNode) {
+            processedNodes.set(textNode, textNode.nodeValue);
+            textNode = walker.nextNode();
+          }
+          node.replaceWith(fragment);
+        };
+
+        const queueTextNode = (node) => {
+          if (
+            !isEnabled
+            || !isEligibleTextNode(node)
+            || processedNodes.get(node) === node.nodeValue
+            || pendingNodes.has(node)
+          ) {
+            return;
+          }
+          pendingNodes.add(node);
+          const currentGeneration = generation;
+          queue = queue.then(() => processTextNode(node, currentGeneration)).catch((error) => {
+            if (isEnabled && currentGeneration === generation) {
+              reportConversionError(error);
+            }
+          }).finally(() => {
+            pendingNodes.delete(node);
+            if (isEnabled && currentGeneration !== generation) {
+              queueTextNode(node);
+            }
+          });
+        };
+
+        const queueSubtree = (root) => {
+          if (root.nodeType === Node.TEXT_NODE) {
+            queueTextNode(root);
+            return;
+          }
+          if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) {
+            return;
+          }
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          let node = walker.nextNode();
+          while (node) {
+            queueTextNode(node);
+            node = walker.nextNode();
+          }
+        };
+
+        const restoreOriginalText = () => {
+          furiganaRoot.querySelectorAll('ruby[data-auto-furigana="true"]').forEach((ruby) => {
+            const originalText = Array.from(ruby.childNodes)
+              .filter((child) =>
+                child.nodeType === Node.TEXT_NODE
+                || (child.nodeType === Node.ELEMENT_NODE && child.tagName.toLowerCase() === "rb")
+              )
+              .map((child) => child.textContent || "")
+              .join("");
+            ruby.replaceWith(document.createTextNode(originalText));
+          });
+        };
+
+        const observer = new MutationObserver((records) => {
+          if (!isEnabled) {
+            return;
+          }
+          records.forEach((record) => {
+            if (record.type === "characterData") {
+              queueTextNode(record.target);
+            } else {
+              record.addedNodes.forEach(queueSubtree);
+            }
+          });
+        });
+        observer.observe(furiganaRoot, { childList: true, subtree: true, characterData: true });
+
+        toggle.addEventListener("click", async () => {
+          if (isEnabled) {
+            isEnabled = false;
+            generation += 1;
+            processedNodes = new WeakMap();
+            document.body.classList.remove("is-furigana-mode");
+            updateToggle("ルビを有効化", "サイト全体のルビを有効化", false);
+            restoreOriginalText();
+            return;
+          }
+
+          toggle.disabled = true;
+          toggle.setAttribute("aria-busy", "true");
+          updateToggle("ローカル辞書を読み込み中", "ローカル辞書を読み込み中です。初回は時間がかかる場合があります。", false);
+          try {
+            await getKuroshiro();
+            isEnabled = true;
+            generation += 1;
+            hasReportedConversionError = false;
+            document.body.classList.add("is-furigana-mode");
+            updateToggle("ルビを解除", "サイト全体のルビを解除", true);
+            queueSubtree(furiganaRoot);
+          } catch (error) {
+            console.error("Unable to initialize the local furigana dictionary.", error);
+            updateToggle(
+              "ルビ辞書を読み込めませんでした。クリックして再試行",
+              "ルビ辞書を読み込めませんでした。クリックして再試行してください。",
+              false
+            );
+          } finally {
+            toggle.disabled = false;
+            toggle.removeAttribute("aria-busy");
+          }
+        });
+      }
+
+      function initArmillaryClock() {
+        const tickMarks = document.querySelector("#clock-ticks");
+        const hands = {
+          hour: document.querySelector("#clock-hour-hand"),
+          minute: document.querySelector("#clock-minute-hand"),
+          second: document.querySelector("#clock-second-hand"),
+          subdialSeconds: document.querySelector("#clock-subdial-seconds-hand"),
+          subdialMinutes: document.querySelector("#clock-subdial-minutes-hand"),
+          subdialHours: document.querySelector("#clock-subdial-hours-hand")
+        };
+
+        function createTickRing(group, centerX, centerY, count, radius, minorLength, majorLength) {
+          for (let tick = 0; tick < count; tick += 1) {
+            const mark = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            const isMajorMark = tick % (count / 12) === 0;
+            mark.setAttribute("x1", String(centerX));
+            mark.setAttribute("y1", String(centerY - radius));
+            mark.setAttribute("x2", String(centerX));
+            mark.setAttribute("y2", String(centerY - radius + (isMajorMark ? majorLength : minorLength)));
+            mark.setAttribute("transform", `rotate(${(tick * 360) / count} ${centerX} ${centerY})`);
+            mark.setAttribute("stroke-width", isMajorMark ? "0.9" : "0.65");
+            group.append(mark);
+          }
+        }
+
+        createTickRing(tickMarks, 300, 300, 60, 154, 7, 11);
+        createTickRing(document.querySelector("#clock-subdial-seconds-ticks"), 300, 245, 12, 24, 3, 5);
+        createTickRing(document.querySelector("#clock-subdial-minutes-ticks"), 245, 335, 12, 24, 3, 5);
+        createTickRing(document.querySelector("#clock-subdial-hours-ticks"), 355, 335, 12, 24, 3, 5);
+
+        const clock = document.querySelector("#armillary-clock");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const subdials = {
+          seconds: document.querySelector("#clock-subdial-seconds"),
+          minutes: document.querySelector("#clock-subdial-minutes"),
+          hours: document.querySelector("#clock-subdial-hours")
+        };
+        let lastAnnouncedSecond = -1;
+        let lastObservedMinute = null;
+        let lastObservedHour = null;
+        let lastObservedHalfDay = null;
+
+        Object.values(subdials).forEach((subdial) => {
+          subdial.addEventListener("animationend", (event) => {
+            if (event.animationName === "clock-subdial-glint") {
+              subdial.classList.remove("is-glint");
+            }
+          });
+        });
+
+        function glintSubdial(subdial) {
+          if (!reducedMotion.matches && !document.body.classList.contains("is-eco-mode")) {
+            subdial.classList.add("is-glint");
+          }
+        }
+
+        window.addEventListener("eco-mode-change", (event) => {
+          if (event.detail.enabled) {
+            Object.values(subdials).forEach((subdial) => {
+              subdial.classList.remove("is-glint");
+            });
+          }
+        });
+
+        function updateClock() {
+          const now = new Date();
+          const hours = now.getHours() % 12;
+          const minutes = now.getMinutes();
+          const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
+          const elapsedMinutes = minutes + seconds / 60;
+          const elapsedHours = hours + elapsedMinutes / 60;
+          hands.hour.setAttribute("transform", `rotate(${elapsedHours * 30} 300 300)`);
+          hands.minute.setAttribute("transform", `rotate(${elapsedMinutes * 6} 300 300)`);
+          hands.second.setAttribute("transform", `rotate(${seconds * 6} 300 300)`);
+          hands.subdialSeconds.setAttribute("transform", `rotate(${seconds * 6} 300 245)`);
+          hands.subdialMinutes.setAttribute("transform", `rotate(${elapsedMinutes * 6} 245 335)`);
+          hands.subdialHours.setAttribute("transform", `rotate(${elapsedHours * 30} 355 335)`);
+
+          if (now.getSeconds() !== lastAnnouncedSecond) {
+            lastAnnouncedSecond = now.getSeconds();
+            clock.setAttribute(
+              "aria-label",
+              `Local time: ${new Intl.DateTimeFormat(undefined, { timeStyle: "medium" }).format(now)}`
+            );
+
+            const dateKey = [
+              now.getFullYear(),
+              now.getMonth(),
+              now.getDate()
+            ].join("-");
+            const minuteKey = `${dateKey}-${now.getHours()}-${now.getMinutes()}-${now.getTimezoneOffset()}`;
+            if (minuteKey !== lastObservedMinute) {
+              lastObservedMinute = minuteKey;
+              if (now.getSeconds() <= 1) {
+                glintSubdial(subdials.seconds);
+              }
+            }
+
+            const hourKey = `${dateKey}-${now.getHours()}-${now.getTimezoneOffset()}`;
+            if (hourKey !== lastObservedHour) {
+              lastObservedHour = hourKey;
+              if (now.getMinutes() === 0 && now.getSeconds() <= 1) {
+                glintSubdial(subdials.minutes);
+              }
+            }
+
+            const halfDayKey = `${dateKey}-${Math.floor(now.getHours() / 12)}`;
+            if (halfDayKey !== lastObservedHalfDay) {
+              lastObservedHalfDay = halfDayKey;
+              if (now.getHours() % 12 === 0 && now.getMinutes() === 0 && now.getSeconds() <= 1) {
+                glintSubdial(subdials.hours);
+              }
+            }
+          }
+
+          if (reducedMotion.matches) {
+            window.setTimeout(updateClock, 1000);
+          } else {
+            window.requestAnimationFrame(updateClock);
+          }
+        }
+
+        updateClock();
+      }
+
+      function createEntryList(items, section) {
+        const list = document.createElement("ul");
+        list.className = "news-list";
+
+        items.forEach((item) => {
+          const entry = document.createElement("li");
+          entry.className = "news-item";
+          const link = document.createElement("a");
+          link.className = "news-link";
+          link.href = `#/${section}/${item.id}`;
+
+          const date = document.createElement("span");
+          date.className = "news-date";
+          date.textContent = item.publishedAt ? item.publishedAt.replace(/-/g, ".") : item.date;
+          const title = document.createElement("span");
+          title.className = "news-title";
+          title.textContent = item.title;
+
+          link.append(date, title);
+          entry.append(link);
+          list.append(entry);
+        });
+
+        return list;
+      }
+
+      function parseTextDocument(html) {
+        const modelMatch = html.match(/DOCS_modelChunk\s*=\s*(\{[\s\S]*?\});\s*DOCS_modelChunkLoadStart/);
+        if (!modelMatch) {
+          throw new Error("The shared Google document does not expose its text data.");
+        }
+
+        const model = JSON.parse(modelMatch[1]);
+        const commands = [];
+        (model.parts || []).forEach((part) => {
+          if (Array.isArray(part.commands)) {
+            commands.push(...part.commands);
+          }
+        });
+
+        const tabs = new Map();
+        commands.forEach((command) => {
+          if (command.ty !== "mkch" || !Array.isArray(command.d)) {
+            return;
+          }
+          command.d.forEach((tab) => {
+            if (!Array.isArray(tab) || !/^\d{8}$/.test(String(tab[1] || ""))) {
+              return;
+            }
+            const dateKey = String(tab[1]);
+            tabs.set(String(tab[0]), {
+              id: String(tab[0]),
+              dateKey,
+              publishedAt: `${dateKey.slice(0, 4)}/${dateKey.slice(4, 6)}/${dateKey.slice(6, 8)}`,
+              content: "",
+              headingStyles: []
+            });
+          });
+        });
+
+        let activeTabId = null;
+        commands.forEach((command) => {
+          if (command.ty === "is" && typeof command.s === "string") {
+            activeTabId = String(command.ibi);
+            const tab = tabs.get(activeTabId);
+            if (!tab) {
+              return;
+            }
+            tab.content = command.s;
+            tab.headingStyles = [];
+          } else if (command.ty === "as" && command.st === "paragraph" && activeTabId) {
+            const tab = tabs.get(activeTabId);
+            const level = Number(command.sm && command.sm.ps_hd);
+            if (tab && Number.isInteger(command.si) && level >= 1 && level <= 6) {
+              tab.headingStyles.push({ position: command.si, level });
+            }
+          }
+        });
+
+        return Array.from(tabs.values()).map((tab) => {
+          const content = tab.content.replace(/\r\n?/g, "\n");
+          const firstLineEnd = content.indexOf("\n");
+          const title = (firstLineEnd < 0 ? content : content.slice(0, firstLineEnd)).trim();
+          const bodyStart = firstLineEnd < 0 ? content.length : firstLineEnd + 1;
+          const headingLevels = new Map();
+          tab.headingStyles.forEach(({ position, level }) => {
+            let paragraphEnd = position;
+            if (content[paragraphEnd - 1] === "\n") {
+              paragraphEnd -= 1;
+            }
+            const paragraphStart = content.lastIndexOf("\n", paragraphEnd - 1) + 1;
+            if (paragraphStart >= bodyStart) {
+              headingLevels.set(paragraphStart, Math.min(6, level + 1));
+            }
+          });
+
+          const body = [];
+          let paragraphLines = [];
+          let lineStart = bodyStart;
+          const flushParagraph = () => {
+            if (paragraphLines.length > 0) {
+              body.push({ type: "paragraph", text: paragraphLines.join("\n").trim() });
+              paragraphLines = [];
+            }
+          };
+          content.slice(bodyStart).split("\n").forEach((line) => {
+            const headingLevel = headingLevels.get(lineStart);
+            if (headingLevel && line.trim()) {
+              flushParagraph();
+              body.push({ type: "heading", level: headingLevel, text: line.trim() });
+            } else if (!line.trim()) {
+              flushParagraph();
+            } else {
+              paragraphLines.push(line);
+            }
+            lineStart += line.length + 1;
+          });
+          flushParagraph();
+
+          return {
+            id: tab.id,
+            dateKey: tab.dateKey,
+            publishedAt: tab.publishedAt,
+            title,
+            body
+          };
+        }).filter((item) => item.title);
+      }
+
+      async function loadTextItems() {
+        if (textItems) {
+          return textItems;
+        }
+        if (!textItemsPromise) {
+          textItemsPromise = (async () => {
+            const response = await fetch(textDocumentUrl, { cache: "no-store" });
+            if (!response.ok) {
+              throw new Error(`Google document request failed with status ${response.status}`);
+            }
+            textItems = parseTextDocument(await response.text());
+            return textItems;
+          })().catch((error) => {
+            textItemsPromise = null;
+            throw error;
+          });
+        }
+        return textItemsPromise;
+      }
+
+      function parseNewsFromAiDocument(html) {
+        const modelMatch = html.match(/DOCS_modelChunk\s*=\s*(\{[\s\S]*?\});\s*DOCS_modelChunkLoadStart/);
+        const blocks = [];
+        if (modelMatch) {
+          const model = JSON.parse(modelMatch[1]);
+          const documents = new Map();
+          let activeDocumentId = null;
+          (model.parts || []).forEach((part) => {
+            (Array.isArray(part.commands) ? part.commands : []).forEach((command) => {
+              if (command.ty === "is" && typeof command.s === "string") {
+                activeDocumentId = String(command.ibi || "main");
+                documents.set(activeDocumentId, {
+                  content: command.s,
+                  headingStyles: []
+                });
+              } else if (
+                command.ty === "as"
+                && command.st === "paragraph"
+                && activeDocumentId
+              ) {
+                const documentData = documents.get(activeDocumentId);
+                const level = Number(command.sm && command.sm.ps_hd);
+                if (documentData && Number.isInteger(command.si) && level >= 1 && level <= 6) {
+                  documentData.headingStyles.push({ position: command.si, level });
+                }
+              }
+            });
+          });
+
+          documents.forEach(({ content, headingStyles }) => {
+            const normalizedContent = content.replace(/\r\n?/g, "\n");
+            const headingLevels = new Map();
+            headingStyles.forEach(({ position, level }) => {
+              let paragraphEnd = position;
+              if (normalizedContent[paragraphEnd - 1] === "\n") {
+                paragraphEnd -= 1;
+              }
+              const paragraphStart = normalizedContent.lastIndexOf("\n", paragraphEnd - 1) + 1;
+              headingLevels.set(paragraphStart, level);
+            });
+
+            let paragraphLines = [];
+            let lineStart = 0;
+            const flushParagraph = () => {
+              if (paragraphLines.length > 0) {
+                blocks.push({ type: "paragraph", text: paragraphLines.join("\n").trim() });
+                paragraphLines = [];
+              }
+            };
+            normalizedContent.split("\n").forEach((line) => {
+              const headingLevel = headingLevels.get(lineStart);
+              if (headingLevel && line.trim()) {
+                flushParagraph();
+                blocks.push({ type: "heading", level: headingLevel, text: line.trim() });
+              } else if (!line.trim()) {
+                flushParagraph();
+              } else {
+                paragraphLines.push(line);
+              }
+              lineStart += line.length + 1;
+            });
+            flushParagraph();
+          });
+        } else {
+          const parsedDocument = new DOMParser().parseFromString(html, "text/html");
+          const documentContent = parsedDocument.querySelector(".doc-content");
+          if (!documentContent) {
+            throw new Error("The shared Google document does not expose its text data.");
+          }
+
+          const extractSegments = (element) => {
+            const segments = [];
+            const visit = (node) => {
+              if (node.nodeType === Node.TEXT_NODE) {
+                if (node.nodeValue) {
+                  segments.push({ text: node.nodeValue });
+                }
+                return;
+              }
+              if (node.nodeType !== Node.ELEMENT_NODE) {
+                return;
+              }
+              if (node.tagName.toLowerCase() === "a") {
+                segments.push({
+                  text: node.textContent || "",
+                  href: node.getAttribute("href") || ""
+                });
+                return;
+              }
+              node.childNodes.forEach(visit);
+            };
+            element.childNodes.forEach(visit);
+            return segments;
+          };
+
+          Array.from(documentContent.children).forEach((element) => {
+            const text = (element.textContent || "").trim();
+            if (!text) {
+              return;
+            }
+            if (/^\d{8}$/.test(text)) {
+              blocks.push({ type: "date", text });
+              return;
+            }
+            const headingMatch = element.tagName.match(/^H([1-6])$/i);
+            if (headingMatch) {
+              blocks.push({
+                type: "heading",
+                level: Number(headingMatch[1]),
+                text,
+                segments: extractSegments(element)
+              });
+              return;
+            }
+            blocks.push({
+              type: "paragraph",
+              text,
+              segments: extractSegments(element)
+            });
+          });
+        }
+
+        const categories = [];
+        let hasSeenDate = false;
+        blocks.forEach((block) => {
+          const text = block.text.trim();
+          if (/^\d{8}$/.test(text)) {
+            hasSeenDate = true;
+          } else if (
+            hasSeenDate
+            && block.type === "heading"
+            && block.level === 1
+            && text
+            && !categories.includes(text)
+          ) {
+            categories.push(text);
+          }
+        });
+        if (categories.length === 0) {
+          throw new Error("The shared NEWS FROM AI document does not contain category headings.");
+        }
+
+        const categorySet = new Set(categories);
+        const records = new Map();
+        let currentDate = null;
+        let currentRecord = null;
+        blocks.forEach((block) => {
+          const text = block.text.trim();
+          if (/^\d{8}$/.test(text)) {
+            currentDate = text;
+            currentRecord = null;
+            return;
+          }
+          if (block.type === "heading" && block.level === 1 && categorySet.has(text)) {
+            if (!currentDate) {
+              return;
+            }
+            const key = `${currentDate}:${text}`;
+            currentRecord = records.get(key);
+            if (!currentRecord) {
+              currentRecord = {
+                id: `${text}:${currentDate}`,
+                dateKey: currentDate,
+                publishedAt: `${currentDate.slice(0, 4)}/${currentDate.slice(4, 6)}/${currentDate.slice(6, 8)}`,
+                category: text,
+                title: "",
+                body: []
+              };
+              records.set(key, currentRecord);
+            }
+            return;
+          }
+          if (currentRecord && block.type !== "date") {
+            currentRecord.body.push(block);
+          }
+        });
+
+        const items = Array.from(records.values()).map((item) => {
+          const representativeHeading = item.body.find((block) =>
+            block.type === "heading"
+            && block.level === 2
+            && !/^(概要と注目ポイント|AIの感想)$/.test(block.text.trim())
+          );
+          const fallbackHeading = item.body.find((block) =>
+            block.type === "heading"
+            && !/^(概要と注目ポイント|AIの感想)$/.test(block.text.trim())
+          );
+          const titleHeading = representativeHeading || fallbackHeading;
+          item.title = (titleHeading || {}).text || `${item.category}ニュース`;
+          if (representativeHeading) {
+            item.body = item.body.filter((block) => block !== representativeHeading);
+          }
+          return item;
+        }).sort((first, second) => second.dateKey.localeCompare(first.dateKey));
+        return { categories, items };
+      }
+
+      async function loadNewsFromAiItems() {
+        if (newsFromAiItems) {
+          return newsFromAiItems;
+        }
+        if (!newsFromAiItemsPromise) {
+          newsFromAiItemsPromise = (async () => {
+            const response = await fetch(newsFromAiDocumentUrl, { cache: "no-store" });
+            if (!response.ok) {
+              throw new Error(`NEWS FROM AI document request failed with status ${response.status}`);
+            }
+            const parsedDocument = parseNewsFromAiDocument(await response.text());
+            newsFromAiCategories = parsedDocument.categories;
+            newsFromAiItems = parsedDocument.items;
+            return newsFromAiItems;
+          })().catch((error) => {
+            newsFromAiItemsPromise = null;
+            throw error;
+          });
+        }
+        return newsFromAiItemsPromise;
+      }
+
+      function addHeading(title) {
+        const heading = document.createElement("h1");
+        heading.className = "menu-title";
+        heading.textContent = title;
+        pageContent.append(heading);
+      }
+
+      let pageContentRenderVersion = 0;
+      function finishPageContentRender(renderVersion, renderStartedAt, readiness = Promise.resolve()) {
+        const titleFadeDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? 0
+          : 300;
+        Promise.resolve(readiness)
+          .catch((error) => {
+            console.error("Unable to finish loading page content.", error);
+          })
+          .then(() => document.fonts.ready)
+          .then(() => {
+            const remainingTitleFade = Math.max(
+              0,
+              titleFadeDuration - (performance.now() - renderStartedAt)
+            );
+            return new Promise((resolve) => window.setTimeout(resolve, remainingTitleFade));
+          })
+          .then(() => new Promise((resolve) => {
+            window.requestAnimationFrame(() => {
+              window.requestAnimationFrame(resolve);
+            });
+          }))
+          .then(() => {
+            if (renderVersion === pageContentRenderVersion) {
+              contentLayout.classList.add("is-content-ready");
+            }
+          });
+      }
+
+      const fadeTransitionVersions = new WeakMap();
+      const panelFadeDuration = 180;
+      function fadeOutIn(element) {
+        const requestVersion = (fadeTransitionVersions.get(element) || 0) + 1;
+        fadeTransitionVersions.set(element, requestVersion);
+        if (!element.isConnected || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          element.classList.remove("is-fading-out");
+          return;
+        }
+
+        element.classList.add("is-fading-out");
+        window.setTimeout(() => {
+          if (fadeTransitionVersions.get(element) === requestVersion && element.isConnected) {
+            element.classList.remove("is-fading-out");
+          }
+        }, panelFadeDuration);
+      }
+
+      function replaceChildrenWithFade(element, ...children) {
+        const requestVersion = (fadeTransitionVersions.get(element) || 0) + 1;
+        fadeTransitionVersions.set(element, requestVersion);
+        if (
+          !element.isConnected
+          || element.childElementCount === 0
+          || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          element.classList.remove("is-fading-out");
+          element.replaceChildren(...children);
+          return Promise.resolve();
+        }
+
+        element.classList.add("is-fading-out");
+        return new Promise((resolve) => {
+          window.setTimeout(() => {
+            if (fadeTransitionVersions.get(element) !== requestVersion || !element.isConnected) {
+              resolve();
+              return;
+            }
+            element.replaceChildren(...children);
+            element.classList.remove("is-fading-out");
+            resolve();
+          }, panelFadeDuration);
+        });
+      }
+
+      async function loadProfileIntroduction(target) {
+        try {
+          const response = await fetch(profileDocumentUrl, { cache: "no-store" });
+          if (!response.ok) {
+            throw new Error(`Profile Google document request failed with status ${response.status}`);
+          }
+
+          const documentHtml = await response.text();
+          const parsedDocument = new DOMParser().parseFromString(documentHtml, "text/html");
+          const documentBody = parsedDocument.body;
+          const allowedTags = new Set(["P", "H1", "H2", "H3", "H4", "H5", "H6", "UL", "OL", "LI", "BR", "STRONG", "B", "EM", "I", "SPAN", "A"]);
+          documentBody.querySelectorAll("*").forEach((element) => {
+            if (!allowedTags.has(element.tagName)) {
+              element.replaceWith(...element.childNodes);
+            } else {
+              Array.from(element.attributes).forEach((attribute) => {
+                if (attribute.name !== "href" || element.tagName !== "A") {
+                  element.removeAttribute(attribute.name);
+                }
+              });
+              if (element.tagName === "A") {
+                element.target = "_blank";
+                element.rel = "noopener noreferrer";
+              }
+            }
+          });
+
+          const titleParagraph = documentBody.querySelector(".title");
+          if (titleParagraph) {
+            titleParagraph.remove();
+          }
+          target.append(...documentBody.childNodes);
+        } catch (error) {
+          console.error("Unable to load the profile Google document.", error);
+          const message = document.createElement("p");
+          message.className = "profile-load-error";
+          message.textContent = "自己紹介文を読み込めませんでした。ドキュメントの共有設定を確認してください。";
+          target.append(message);
+        }
+      }
+
+      function createProfileSlideshowControls() {
+        const container = document.createElement("div");
+        container.className = "slideshow-controls";
+        container.setAttribute("aria-label", "Profile slideshow controls");
+
+        function createButton(text, label) {
+          const button = document.createElement("button");
+          button.className = "slideshow-control";
+          button.type = "button";
+          button.textContent = text;
+          if (label) {
+            button.setAttribute("aria-label", label);
+          }
+          container.append(button);
+          return button;
+        }
+
+        const pauseButton = createButton("PAUSE");
+        pauseButton.setAttribute("aria-pressed", "false");
+        return {
+          container,
+          pauseButton,
+          previousButton: createButton("PREV", "Previous profile image"),
+          nextButton: createButton("NEXT", "Next profile image"),
+          randomButton: createButton("GACHA", "Choose a random profile image")
+        };
+      }
+
+      function initializeSlideshowControls(images, controls, shouldAutoPlay) {
+        let activeIndex = 0;
+        let isPaused = false;
+        let timerId = null;
+
+        function showImage(index) {
+          images[activeIndex].classList.remove("is-active");
+          activeIndex = (index + images.length) % images.length;
+          images[activeIndex].classList.add("is-active");
+        }
+
+        function startTimer() {
+          window.clearInterval(timerId);
+          timerId = null;
+          if (shouldAutoPlay() && !isPaused && images.length > 1) {
+            timerId = window.setInterval(() => {
+              showImage((activeIndex + 1) % images.length);
+            }, 10000);
+          }
+        }
+
+        function stopTimer() {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+
+        images[0].classList.add("is-active");
+        startTimer();
+        controls.pauseButton.addEventListener("click", () => {
+          isPaused = !isPaused;
+          controls.pauseButton.textContent = isPaused ? "PLAY" : "PAUSE";
+          controls.pauseButton.setAttribute("aria-pressed", String(isPaused));
+          startTimer();
+        });
+        controls.previousButton.addEventListener("click", () => {
+          showImage((activeIndex - 1 + images.length) % images.length);
+          startTimer();
+        });
+        controls.nextButton.addEventListener("click", () => {
+          showImage((activeIndex + 1) % images.length);
+          startTimer();
+        });
+        controls.randomButton.addEventListener("click", () => {
+          if (images.length === 1) {
+            showImage(0);
+          } else {
+            let randomIndex = activeIndex;
+            while (randomIndex === activeIndex) {
+              randomIndex = Math.floor(Math.random() * images.length);
+            }
+            showImage(randomIndex);
+          }
+          startTimer();
+        });
+
+        return { restart: startTimer, stop: stopTimer };
+      }
+
+      async function loadProfileCarousel(target, controlsTarget) {
+        try {
+          const sheets = await loadArtSheets();
+          const profileSheet = sheets.find((sheet) => sheet.name === "Profile Picture");
+          if (!profileSheet) {
+            throw new Error('ART spreadsheet does not contain the "Profile Picture" sheet.');
+          }
+          const artwork = await loadArtSheetItems(profileSheet);
+          if (!target.isConnected) {
+            return;
+          }
+          if (artwork.length === 0) {
+            const message = document.createElement("p");
+            message.className = "slideshow-message";
+            message.textContent = "プロフィール画像がありません。";
+            target.replaceChildren(message);
+            return;
+          }
+
+          const images = artwork.map((item, index) => {
+            const image = document.createElement("img");
+            image.className = "slideshow-image";
+            image.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(item.fileId)}&sz=w1200`;
+            image.alt = item.fileName;
+            image.loading = index === 0 ? "eager" : "lazy";
+            target.append(image);
+            return image;
+          });
+          const controls = createProfileSlideshowControls();
+          controlsTarget.replaceChildren(controls.container);
+          const slideshowController = initializeSlideshowControls(
+            images,
+            controls,
+            () => target.isConnected
+          );
+          stopProfileCarousel = slideshowController.stop;
+        } catch (error) {
+          console.error("Unable to load profile images.", error);
+          if (target.isConnected) {
+            const message = document.createElement("p");
+            message.className = "slideshow-message";
+            message.setAttribute("role", "status");
+            message.textContent = "プロフィール画像を読み込めませんでした。スプレッドシートの公開設定と共有リンクを確認してください。";
+            target.replaceChildren(message);
+          }
+        }
+      }
+
+      function renderProfile() {
+        addHeading("PROFILE");
+        const profile = document.createElement("article");
+        profile.className = "profile-page";
+
+        const carousel = document.createElement("div");
+        carousel.className = "profile-carousel";
+        carousel.setAttribute("role", "group");
+        carousel.setAttribute("aria-label", "プロフィール写真");
+        const carouselLoading = document.createElement("p");
+        carouselLoading.className = "slideshow-message";
+        carouselLoading.setAttribute("role", "status");
+        carouselLoading.textContent = "プロフィール画像を読み込んでいます...";
+        carousel.append(carouselLoading);
+        const carouselControls = document.createElement("div");
+
+        const introduction = document.createElement("div");
+        introduction.className = "profile-introduction";
+
+        profile.append(carousel, carouselControls, introduction);
+        pageContent.append(profile);
+        return Promise.all([
+          loadProfileIntroduction(introduction),
+          loadProfileCarousel(carousel, carouselControls)
+        ]);
+      }
+
+      function renderBiography() {
+        addHeading("DISCOGRAPHY");
+
+        function parseBiographyCsv(csvText, category) {
+          const rows = [];
+          let row = [];
+          let field = "";
+          let insideQuotes = false;
+          const csv = csvText.replace(/^\uFEFF/, "");
+
+          for (let index = 0; index < csv.length; index += 1) {
+            const character = csv[index];
+            if (insideQuotes) {
+              if (character === '"' && csv[index + 1] === '"') {
+                field += '"';
+                index += 1;
+              } else if (character === '"') {
+                insideQuotes = false;
+              } else {
+                field += character;
+              }
+            } else if (character === '"' && field.length === 0) {
+              insideQuotes = true;
+            } else if (character === ",") {
+              row.push(field);
+              field = "";
+            } else if (character === "\r" || character === "\n") {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = "";
+              if (character === "\r" && csv[index + 1] === "\n") {
+                index += 1;
+              }
+            } else {
+              field += character;
+            }
+          }
+
+          if (insideQuotes) {
+            throw new Error("Biography CSV contains an unclosed quoted field.");
+          }
+          if (row.length > 0 || field.length > 0) {
+            row.push(field);
+            rows.push(row);
+          }
+
+          if (rows.length === 0) {
+            throw new Error("Biography CSV does not contain a header row.");
+          }
+
+          const headerAliases = {
+            "公開日": "publish_day",
+            "タイトル": "title",
+            "原作アーティスト": "artist",
+            "歌い手": "singer",
+            "フォルダ共有リンク": "download",
+            "ダウンロードリンク": "download",
+            "動画URL": "youtube"
+          };
+          const headers = rows.shift().map((header) => {
+            const trimmedHeader = header.trim();
+            return headerAliases[trimmedHeader] || trimmedHeader.toLowerCase();
+          });
+          const requiredHeaders = ["publish_day", "title", "youtube", ...category.requiredFields];
+          const missingHeaders = requiredHeaders.filter((header) => !headers.includes(header));
+          if (missingHeaders.length > 0) {
+            throw new Error(`Biography CSV is missing required columns: ${missingHeaders.join(", ")}`);
+          }
+
+          return rows
+            .filter((cells) => cells.some((cell) => cell.trim() !== ""))
+            .map((cells) => {
+              const record = {};
+              headers.forEach((header, index) => {
+                record[header] = (cells[index] || "").trim();
+              });
+              return record;
+            });
+        }
+
+        function getYoutubeVideoId(value) {
+          let url;
+          try {
+            url = new URL(value);
+          } catch {
+            return null;
+          }
+
+          if (url.protocol !== "https:") {
+            return null;
+          }
+
+          const host = url.hostname.toLowerCase();
+          let videoId = null;
+          if (host === "youtu.be") {
+            videoId = url.pathname.split("/").filter(Boolean)[0];
+          } else if (
+            ["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)
+          ) {
+            if (url.pathname === "/watch") {
+              videoId = url.searchParams.get("v");
+            } else {
+              const pathMatch = url.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]+)/);
+              videoId = pathMatch ? pathMatch[1] : null;
+            }
+          }
+
+          return videoId && /^[A-Za-z0-9_-]{11}$/.test(videoId) ? videoId : null;
+        }
+
+        function createBiographyRecords(records, category) {
+          const list = document.createElement("div");
+          list.className = "cover-records";
+
+          records.forEach((record) => {
+            const entry = document.createElement("article");
+            entry.className = "cover-record";
+
+            const information = document.createElement("section");
+            information.className = "cover-record-info";
+            const publishDay = document.createElement("p");
+            publishDay.className = "cover-publish-day";
+            publishDay.textContent = record.publish_day.replace(/-/g, ".");
+
+            const metadata = document.createElement("ul");
+            metadata.className = "cover-metadata";
+            const fields = [{ label: "Title", value: record.title }];
+            category.displayFields.forEach(({ field, label }) => {
+              if (record[field]) {
+                fields.push({ label, value: record[field] });
+              }
+            });
+            fields.forEach((field) => {
+              const item = document.createElement("li");
+              const label = document.createElement("strong");
+              label.textContent = `${field.label}: `;
+              item.append(label, document.createTextNode(field.value));
+              metadata.append(item);
+            });
+
+            information.append(publishDay, metadata);
+            const actions = document.createElement("div");
+            actions.className = "cover-actions";
+            if (category.searchField) {
+              const searchButton = document.createElement("button");
+              searchButton.className = "cover-search";
+              searchButton.type = "button";
+              searchButton.textContent = category.id === "cover" || category.id === "vocaloid-cover"
+                ? "SEARCH ORIGINAL"
+                : "SEARCH";
+              searchButton.addEventListener("click", () => {
+                const searchUrl = new URL("https://www.google.com/search");
+                searchUrl.searchParams.set("q", `${record.title} ${record[category.searchField]}`.trim());
+                window.open(searchUrl.href, "_blank", "noopener,noreferrer");
+              });
+              actions.append(searchButton);
+            }
+            if (category.downloadField && record[category.downloadField]) {
+              const downloadButton = document.createElement("button");
+              downloadButton.className = "cover-search";
+              downloadButton.type = "button";
+              downloadButton.textContent = "DOWNLOAD";
+              downloadButton.addEventListener("click", () => {
+                window.open(record[category.downloadField], "_blank", "noopener,noreferrer");
+              });
+              actions.append(downloadButton);
+            }
+            if (actions.childElementCount > 0) {
+              information.append(actions);
+            }
+
+            const videoId = getYoutubeVideoId(record.youtube);
+            let video;
+            if (videoId) {
+              video = document.createElement("div");
+              video.className = "cover-video-container";
+              const iframe = document.createElement("iframe");
+              iframe.className = "cover-video";
+              iframe.src = `https://www.youtube.com/embed/${videoId}`;
+              const primaryCredit = category.displayFields[0];
+              iframe.title = primaryCredit && record[primaryCredit.field]
+                ? `${record.title} - ${record[primaryCredit.field]} YouTube video`
+                : `${record.title} YouTube video`;
+              iframe.loading = "lazy";
+              iframe.referrerPolicy = "strict-origin-when-cross-origin";
+              iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+              iframe.allowFullscreen = true;
+              video.append(iframe);
+            } else {
+              video = document.createElement("p");
+              video.className = "cover-error";
+              video.textContent = "有効なYouTube動画URLが指定されていません。";
+            }
+
+            entry.append(information, video);
+            list.append(entry);
+          });
+
+          return list;
+        }
+
+        const categories = [
+          {
+            id: "cover",
+            label: "cover",
+            csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBI6P5LjDjfOxFI3pHl9W2db-1-F3YZWiwqcOGOvAtsBjMBdrHafHxX9AotyKZzfgKm0070VXHjb14/pub?gid=0&single=true&output=csv",
+            requiredFields: ["artist"],
+            displayFields: [{ field: "artist", label: "Artist" }],
+            searchField: "artist"
+          },
+          {
+            id: "vocaloid-cover",
+            label: "vocaloid cover",
+            csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBI6P5LjDjfOxFI3pHl9W2db-1-F3YZWiwqcOGOvAtsBjMBdrHafHxX9AotyKZzfgKm0070VXHjb14/pub?gid=1508861717&single=true&output=csv",
+            requiredFields: ["artist"],
+            displayFields: [
+              { field: "artist", label: "Artist" },
+              { field: "singer", label: "Singer" }
+            ],
+            searchField: "artist"
+          },
+          {
+            id: "original",
+            label: "original",
+            csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBI6P5LjDjfOxFI3pHl9W2db-1-F3YZWiwqcOGOvAtsBjMBdrHafHxX9AotyKZzfgKm0070VXHjb14/pub?gid=954994640&single=true&output=csv",
+            requiredFields: ["singer", "download"],
+            displayFields: [{ field: "singer", label: "Singer" }],
+            downloadField: "download"
+          },
+          {
+            id: "ai-music",
+            label: "AI music",
+            csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBI6P5LjDjfOxFI3pHl9W2db-1-F3YZWiwqcOGOvAtsBjMBdrHafHxX9AotyKZzfgKm0070VXHjb14/pub?gid=1194143818&single=true&output=csv",
+            requiredFields: ["download"],
+            displayFields: [],
+            downloadField: "download"
+          }
+        ];
+        const tablist = document.createElement("div");
+        tablist.className = "biography-tabs";
+        tablist.setAttribute("role", "tablist");
+        tablist.setAttribute("aria-label", "Discography categories");
+
+        const panel = document.createElement("section");
+        panel.id = "biography-tab-panel";
+        panel.setAttribute("role", "tabpanel");
+        panel.tabIndex = 0;
+
+        const tabs = categories.map((category, index) => {
+          const tab = document.createElement("button");
+          tab.className = "biography-tab";
+          tab.id = `biography-tab-${category.id}`;
+          tab.type = "button";
+          tab.setAttribute("role", "tab");
+          tab.setAttribute("aria-controls", panel.id);
+          tab.setAttribute("aria-selected", String(index === 0));
+          tab.tabIndex = index === 0 ? 0 : -1;
+          tab.textContent = category.label;
+          tablist.append(tab);
+          return tab;
+        });
+
+        let panelVersion = 0;
+        function selectTab(selectedIndex, moveFocus) {
+          const previousSelectedIndex = tabs.findIndex(
+            (tab) => tab.getAttribute("aria-selected") === "true"
+          );
+          if (previousSelectedIndex !== selectedIndex) {
+            fadeOutIn(tablist);
+          }
+          tabs.forEach((tab, index) => {
+            const isSelected = index === selectedIndex;
+            tab.setAttribute("aria-selected", String(isSelected));
+            tab.tabIndex = isSelected ? 0 : -1;
+          });
+          panel.setAttribute("aria-labelledby", tabs[selectedIndex].id);
+          const currentPanelVersion = ++panelVersion;
+          const category = categories[selectedIndex];
+          if (moveFocus) {
+            tabs[selectedIndex].focus();
+          }
+          if (category.csv) {
+            const loading = document.createElement("p");
+            loading.className = "coming-soon";
+            loading.textContent = `Loading ${category.label} information...`;
+            return replaceChildrenWithFade(panel, loading).then(() =>
+              loadBiographyRecords(panel, currentPanelVersion, category)
+            );
+          } else {
+            const placeholder = document.createElement("p");
+            placeholder.className = "coming-soon";
+            placeholder.textContent = "Content coming soon.";
+            return replaceChildrenWithFade(panel, placeholder);
+          }
+        }
+
+        async function loadBiographyRecords(target, requestVersion, category) {
+          try {
+            const response = await fetch(category.csv, { cache: "no-store" });
+            if (!response.ok) {
+              throw new Error(`Biography CSV request failed with status ${response.status}`);
+            }
+            const records = parseBiographyCsv(await response.text(), category);
+            if (requestVersion !== panelVersion) {
+              return;
+            }
+            if (records.length === 0) {
+              const emptyMessage = document.createElement("p");
+              emptyMessage.className = "coming-soon";
+              emptyMessage.textContent = `No ${category.label} information is available.`;
+              return replaceChildrenWithFade(target, emptyMessage);
+            }
+            return replaceChildrenWithFade(
+              target,
+              createBiographyRecords(records, category)
+            );
+          } catch (error) {
+            if (requestVersion !== panelVersion) {
+              return;
+            }
+            console.error(`Unable to load ${category.label} information.`, error);
+            const message = document.createElement("p");
+            message.className = "cover-error";
+            message.textContent = "楽曲情報を読み込めませんでした。CSVファイルと列名を確認してください。";
+            return replaceChildrenWithFade(target, message);
+          }
+        }
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => selectTab(index, false));
+        });
+        tablist.addEventListener("keydown", (event) => {
+          const selectedIndex = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+          let nextIndex;
+          if (event.key === "ArrowRight") {
+            nextIndex = (selectedIndex + 1) % tabs.length;
+          } else if (event.key === "ArrowLeft") {
+            nextIndex = (selectedIndex - 1 + tabs.length) % tabs.length;
+          } else if (event.key === "Home") {
+            nextIndex = 0;
+          } else if (event.key === "End") {
+            nextIndex = tabs.length - 1;
+          } else {
+            return;
+          }
+
+          event.preventDefault();
+          selectTab(nextIndex, true);
+        });
+
+        const readiness = selectTab(0, false);
+        pageContent.append(tablist, panel);
+        return readiness;
+      }
+
+      function renderContact() {
+        addHeading("CONTACT");
+        const contactApiUrl = "https://script.google.com/macros/s/AKfycby3bNXRzkyiJdoRgsky2PwvyLhMdPHKhyPwAq05i9nkjHjEcsdEzwY3vwkBWC3NWW9U/exec";
+        const panels = document.createElement("div");
+        panels.className = "contact-panels";
+
+        function createPanel(title) {
+          const panel = document.createElement("details");
+          panel.className = "contact-panel";
+          const summary = document.createElement("summary");
+          summary.textContent = title;
+          panel.append(summary);
+          panels.append(panel);
+          return panel;
+        }
+
+        function createField(form, name, labelText, type, required) {
+          const wrapper = document.createElement("div");
+          wrapper.className = "contact-field";
+          const label = document.createElement("label");
+          label.htmlFor = `contact-${name}`;
+          label.textContent = labelText;
+          const control = document.createElement(type === "textarea" ? "textarea" : "input");
+          control.id = `contact-${name}`;
+          control.name = name;
+          if (type !== "textarea") {
+            control.type = type;
+          }
+          control.required = required;
+          wrapper.append(label, control);
+          form.append(wrapper);
+          return control;
+        }
+
+        function createStatus() {
+          const status = document.createElement("p");
+          status.className = "contact-status";
+          status.setAttribute("aria-live", "polite");
+          status.setAttribute("role", "status");
+          return status;
+        }
+
+        function createSubmitButton(form, text) {
+          const submit = document.createElement("button");
+          submit.className = "contact-submit";
+          submit.type = "submit";
+          submit.textContent = text;
+          form.append(submit);
+          return submit;
+        }
+
+        async function sendRequest(url, body) {
+          const response = await fetch(url, {
+            method: "POST",
+            body: new URLSearchParams(body)
+          });
+          if (!response.ok) {
+            throw new Error("送信に失敗しました。時間をおいて再度お試しください。");
+          }
+          return response.json();
+        }
+
+        function getInquiryId(result) {
+          if (typeof result === "string") {
+            return result.trim();
+          }
+          if (!result || typeof result !== "object") {
+            return "";
+          }
+
+          const nestedResult = result.result && typeof result.result === "object" ? result.result : {};
+          const data = result.data && typeof result.data === "object" ? result.data : {};
+          const id = result.id
+            || result.inquiryNumber
+            || result.number
+            || nestedResult.id
+            || nestedResult.inquiryNumber
+            || data.id
+            || data.inquiryNumber
+            || (typeof result.result === "string" ? result.result : "");
+          return typeof id === "string" ? id.trim() : "";
+        }
+
+        function isRejected(result) {
+          return result === false
+            || (result && (result.result === false || result.success === false || result.ok === false));
+        }
+
+        const askPanel = createPanel("新しく質問する");
+        const askForm = document.createElement("form");
+        askForm.className = "contact-form";
+        const message = createField(askForm, "message", "問い合わせ内容（必須）", "textarea", true);
+        const askSubmit = createSubmitButton(askForm, "送信");
+        const askStatus = createStatus();
+        askForm.append(askStatus);
+        askPanel.append(askForm);
+        askForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const question = message.value.trim();
+          if (!question) {
+            askStatus.textContent = "問い合わせ内容を入力してください。";
+            return;
+          }
+          askSubmit.disabled = true;
+          askStatus.textContent = "送信しています…";
+          try {
+            const questionResult = await sendRequest(contactApiUrl, { question });
+            if (isRejected(questionResult)) {
+              throw new Error(questionResult.message || questionResult.error || "質問を登録できませんでした。時間をおいて再度お試しください。");
+            }
+            const inquiryId = getInquiryId(questionResult);
+            if (!inquiryId) {
+              throw new Error("問い合わせ番号を取得できませんでした。送信状況をご確認ください。");
+            }
+            const confirmation = document.createElement("span");
+            confirmation.append("お問い合わせを受け付けました。問い合わせ番号：");
+            const number = document.createElement("code");
+            number.textContent = inquiryId;
+            confirmation.append(number, document.createElement("br"), "答えを確認する際に必要です。番号を控えてください。");
+            askStatus.replaceChildren(confirmation);
+            askForm.reset();
+          } catch (error) {
+            askStatus.textContent = error instanceof Error
+              ? error.message
+              : "送信に失敗しました。時間をおいて再度お試しください。";
+          } finally {
+            askSubmit.disabled = false;
+          }
+        });
+
+        const answerPanel = createPanel("答えを確認する");
+        const answerForm = document.createElement("form");
+        answerForm.className = "contact-form";
+        const inquiryNumber = createField(answerForm, "id", "問い合わせ番号", "text", true);
+        inquiryNumber.autocomplete = "off";
+        inquiryNumber.maxLength = 20;
+        inquiryNumber.minLength = 20;
+        inquiryNumber.pattern = "[A-Za-z0-9]{20}";
+        inquiryNumber.autocapitalize = "off";
+        inquiryNumber.spellcheck = false;
+        const answerSubmit = createSubmitButton(answerForm, "回答を確認");
+        const answerStatus = createStatus();
+        answerForm.append(answerStatus);
+        answerPanel.append(answerForm);
+        answerForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          answerSubmit.disabled = true;
+          answerStatus.textContent = "回答を確認しています…";
+          try {
+            const url = new URL(contactApiUrl);
+            url.searchParams.set("id", inquiryNumber.value.trim());
+            const response = await fetch(url.toString(), { cache: "no-store" });
+            if (!response.ok) {
+              throw new Error("回答を確認できませんでした。時間をおいて再度お試しください。");
+            }
+            const result = await response.json();
+            let answer;
+            if (result && result.ok === false) {
+              answer = result.message || "回答を確認できませんでした。問い合わせ番号をご確認ください。";
+            } else if (result && result.success === false) {
+              answer = result.error || result.message || "回答を確認できませんでした。問い合わせ番号をご確認ください。";
+            } else if (result === false || (result && result.result === false && result.status == null && result.answer == null)) {
+              answer = "問い合わせ番号が見つかりません。番号をご確認ください。";
+            } else if (result && result.status === false) {
+              answer = "まだ答えが登録されていません。しばらくお待ちください。";
+            } else if (result && typeof result.answer === "string") {
+              answer = result.answer;
+            } else if (result && (result.ok === true || result.success === true) && typeof result.message === "string") {
+              answer = result.message;
+            } else if (result && typeof result.result === "string") {
+              answer = result.result;
+            } else if (typeof result === "string" && result) {
+              answer = result;
+            } else {
+              throw new Error("回答を取得できませんでした。問い合わせ番号をご確認ください。");
+            }
+            answerStatus.textContent = "";
+            window.alert(answer);
+          } catch (error) {
+            const message = error instanceof Error
+              ? error.message
+              : "回答を確認できませんでした。時間をおいて再度お試しください。";
+            answerStatus.textContent = message;
+            window.alert(message);
+          } finally {
+            answerSubmit.disabled = false;
+          }
+        });
+
+        pageContent.append(panels);
+      }
+
+      function parseCsvRows(csvText) {
+        const rows = [];
+        let row = [];
+        let field = "";
+        let insideQuotes = false;
+        const csv = csvText.replace(/^\uFEFF/, "");
+
+        for (let index = 0; index < csv.length; index += 1) {
+          const character = csv[index];
+          if (insideQuotes) {
+            if (character === '"' && csv[index + 1] === '"') {
+              field += '"';
+              index += 1;
+            } else if (character === '"') {
+              insideQuotes = false;
+            } else {
+              field += character;
+            }
+          } else if (character === '"' && field.length === 0) {
+            insideQuotes = true;
+          } else if (character === ",") {
+            row.push(field);
+            field = "";
+          } else if (character === "\r" || character === "\n") {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+            if (character === "\r" && csv[index + 1] === "\n") {
+              index += 1;
+            }
+          } else {
+            field += character;
+          }
+        }
+
+        if (insideQuotes) {
+          throw new Error("CSV contains an unclosed quoted field.");
+        }
+        if (row.length > 0 || field.length > 0) {
+          row.push(field);
+          rows.push(row);
+        }
+        return rows;
+      }
+
+      function getGoogleDriveFileId(sharedLink, recordLabel) {
+        let linkUrl;
+        try {
+          linkUrl = new URL(sharedLink);
+        } catch {
+          throw new Error(`${recordLabel} has an invalid Google Drive URL.`);
+        }
+        const filePathMatch = linkUrl.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)(?:\/|$)/);
+        const fileId = filePathMatch ? filePathMatch[1] : linkUrl.searchParams.get("id");
+        if (
+          linkUrl.protocol !== "https:"
+          || linkUrl.hostname !== "drive.google.com"
+          || !fileId
+          || !/^[A-Za-z0-9_-]+$/.test(fileId)
+        ) {
+          throw new Error(`${recordLabel} has an invalid Google Drive URL.`);
+        }
+        return fileId;
+      }
+
+      function parseArtCsv(csvText) {
+        const rows = parseCsvRows(csvText);
+        if (rows.length === 0) {
+          throw new Error("ART spreadsheet CSV does not contain a header row.");
+        }
+
+        const headers = rows.shift().map((header) => header.trim());
+        const fileNameIndex = headers.indexOf("ファイル名");
+        const linkIndex = headers.indexOf("共有用リンク");
+        if (fileNameIndex === -1 || linkIndex === -1) {
+          throw new Error("ART spreadsheet CSV is missing the ファイル名 or 共有用リンク column.");
+        }
+
+        return rows
+          .filter((cells) => cells.some((cell) => cell.trim() !== ""))
+          .map((cells) => {
+            const fileName = (cells[fileNameIndex] || "").trim();
+            if (!fileName) {
+              throw new Error("ART spreadsheet row has an invalid filename or Google Drive link: (unnamed)");
+            }
+            const fileId = getGoogleDriveFileId(
+              (cells[linkIndex] || "").trim(),
+              `ART spreadsheet row "${fileName}"`
+            );
+            return { fileName, fileId };
+          });
+      }
+
+      function parseArtSheets(htmlText) {
+        const sheetPattern = /items\.push\(\{\s*name:\s*"((?:\\.|[^"\\])*)",[\s\S]*?gid:\s*"(-?\d+)"/g;
+        const sheets = [];
+        const sheetIds = new Set();
+        let match;
+        while ((match = sheetPattern.exec(htmlText)) !== null) {
+          const name = JSON.parse(`"${match[1]}"`).trim();
+          const gid = match[2];
+          if (name && !sheetIds.has(gid)) {
+            sheets.push({ name, gid });
+            sheetIds.add(gid);
+          }
+        }
+        if (sheets.length === 0) {
+          throw new Error("ART spreadsheet does not contain any published sheets.");
+        }
+        return sheets;
+      }
+
+      function parseApplicationCsv(csvText) {
+        const rows = parseCsvRows(csvText);
+        if (rows.length === 0) {
+          throw new Error("APPLICATION spreadsheet CSV does not contain a header row.");
+        }
+
+        const headerAliases = {
+          "リポジトリ名": "repo_name",
+          "種別(自動判定)": "detected_category",
+          "種別(手入力)": "manual_category",
+          "説明": "description",
+          "使う場所": "application_url",
+          "リポジトリURL": "repo_url",
+          "最新バージョン": "latest_version",
+          "最終更新日": "updated_at",
+          "主な言語": "language",
+          "スター数": "stars",
+          "作成日": "created_at",
+          "メモ(手入力)": "notes",
+          "最終確認": "last_checked"
+        };
+        const headers = rows.shift().map((header) => {
+          const trimmedHeader = header.trim();
+          return headerAliases[trimmedHeader] || trimmedHeader.toLowerCase();
+        });
+        const requiredHeaders = ["repo_name", "detected_category", "manual_category"];
+        const missingHeaders = requiredHeaders.filter((header) => !headers.includes(header));
+        if (missingHeaders.length > 0) {
+          throw new Error(`APPLICATION spreadsheet CSV is missing required columns: ${missingHeaders.join(", ")}`);
+        }
+
+        return rows
+          .filter((cells) => cells.some((cell) => cell.trim() !== ""))
+          .map((cells) => {
+            const record = {};
+            headers.forEach((header, index) => {
+              record[header] = (cells[index] || "").trim();
+            });
+            return record;
+          })
+          .filter((record) => record.repo_name && record.last_checked !== "GitHubで見つかりません")
+          .map((record) => {
+            const category = record.manual_category || record.detected_category || "Other";
+            const normalizeOptionalUrl = (value, label) => {
+              if (!value) {
+                return "";
+              }
+              let url;
+              try {
+                url = new URL(value);
+              } catch {
+                throw new Error(`APPLICATION spreadsheet contains an invalid ${label} for ${record.repo_name}.`);
+              }
+              if (url.protocol !== "https:") {
+                throw new Error(`APPLICATION spreadsheet contains a non-HTTPS ${label} for ${record.repo_name}.`);
+              }
+              return url.href;
+            };
+            return {
+              ...record,
+              category,
+              application_url: normalizeOptionalUrl(record.application_url, "application URL"),
+              repo_url: normalizeOptionalUrl(record.repo_url, "repository URL")
+            };
+          });
+      }
+
+      function createArtDialog() {
+        const dialog = document.createElement("dialog");
+        dialog.className = "art-dialog";
+        dialog.setAttribute("aria-label", "Artwork preview");
+
+        const image = document.createElement("img");
+        image.className = "art-dialog-image";
+        const actions = document.createElement("div");
+        actions.className = "art-dialog-actions";
+        const downloadLink = document.createElement("a");
+        downloadLink.className = "art-dialog-action";
+        downloadLink.textContent = "DOWNLOAD IMAGE";
+        downloadLink.addEventListener("click", () => {
+          downloadLink.download = downloadLink.dataset.fileName;
+        });
+        const closeButton = document.createElement("button");
+        closeButton.className = "art-dialog-action";
+        closeButton.type = "button";
+        closeButton.textContent = "CLOSE";
+        closeButton.addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) {
+            dialog.close();
+          }
+        });
+
+        actions.append(downloadLink, closeButton);
+        dialog.append(image, actions);
+        return { dialog, image, downloadLink };
+      }
+
+      function createArtGallery(artwork) {
+        const gallery = document.createElement("div");
+        gallery.className = "art-gallery";
+        const { dialog, image: dialogImage, downloadLink } = createArtDialog();
+        artwork.forEach((item) => {
+          const figure = document.createElement("figure");
+          figure.className = "art-item";
+          const button = document.createElement("button");
+          button.className = "art-image-button";
+          button.type = "button";
+          button.setAttribute("aria-label", `View ${item.fileName}`);
+          const image = document.createElement("img");
+          image.alt = item.fileName;
+          image.loading = "lazy";
+          image.addEventListener("load", () => image.classList.add("is-loaded"), { once: true });
+          image.addEventListener("error", () => image.classList.add("is-loaded"), { once: true });
+          image.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(item.fileId)}&sz=w1200`;
+          button.addEventListener("click", () => {
+            dialogImage.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(item.fileId)}&sz=w2400`;
+            dialogImage.alt = item.fileName;
+            dialog.setAttribute("aria-label", `Artwork preview: ${item.fileName}`);
+            downloadLink.href = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(item.fileId)}`;
+            downloadLink.dataset.fileName = item.fileName;
+            dialog.showModal();
+          });
+          button.append(image);
+          figure.append(button);
+          gallery.append(figure);
+        });
+        return [gallery, dialog];
+      }
+
+      async function fetchArtResponse(url, requestName) {
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+          let response;
+          try {
+            response = await fetch(url, { cache: "no-store" });
+          } catch (error) {
+            if (attempt === 1) {
+              throw error;
+            }
+            await new Promise((resolve) => window.setTimeout(resolve, 300));
+            continue;
+          }
+          if (response.ok) {
+            return response;
+          }
+          if (
+            attempt === 1
+            || (response.status !== 401 && response.status !== 429 && response.status < 500)
+          ) {
+            throw new Error(`${requestName} failed with status ${response.status}`);
+          }
+          await new Promise((resolve) => window.setTimeout(resolve, 300));
+        }
+        throw new Error(`${requestName} failed after retrying.`);
+      }
+
+      function loadArtSheets() {
+        if (!artSheetsPromise) {
+          artSheetsPromise = (async () => {
+            const response = await fetchArtResponse(
+              `${artSpreadsheetUrl}html`,
+              "ART spreadsheet metadata request"
+            );
+            return parseArtSheets(await response.text());
+          })().catch((error) => {
+            artSheetsPromise = null;
+            throw error;
+          });
+        }
+        return artSheetsPromise;
+      }
+
+      function loadArtSheetItems(sheet) {
+        const cachedRequest = artSheetItemsPromises.get(sheet.gid);
+        if (cachedRequest) {
+          return cachedRequest;
+        }
+
+        const url = new URL(artSpreadsheetUrl);
+        url.searchParams.set("gid", sheet.gid);
+        url.searchParams.set("single", "true");
+        url.searchParams.set("output", "csv");
+        const request = (async () => {
+          const response = await fetchArtResponse(url.href, `ART sheet "${sheet.name}" request`);
+          return parseArtCsv(await response.text());
+        })().catch((error) => {
+          artSheetItemsPromises.delete(sheet.gid);
+          throw error;
+        });
+        artSheetItemsPromises.set(sheet.gid, request);
+        return request;
+      }
+
+      async function loadArtGallery(tablist, panel) {
+        let sheets;
+        try {
+          sheets = await loadArtSheets();
+        } catch (error) {
+          console.error("Unable to load ART sheets.", error);
+          const message = document.createElement("p");
+          message.className = "art-load-error";
+          message.textContent = "Artwork sheets could not be loaded. Please check the spreadsheet publication and sharing settings.";
+          if (panel.isConnected) {
+            return replaceChildrenWithFade(panel, message);
+          }
+          return;
+        }
+        if (!panel.isConnected) {
+          return;
+        }
+
+        const tabs = sheets.map((sheet, index) => {
+          const tab = document.createElement("button");
+          tab.className = "biography-tab";
+          tab.id = `art-tab-${index}`;
+          tab.type = "button";
+          tab.setAttribute("role", "tab");
+          tab.setAttribute("aria-controls", panel.id);
+          tab.setAttribute("aria-selected", String(index === 0));
+          tab.tabIndex = index === 0 ? 0 : -1;
+          tab.textContent = sheet.name;
+          tablist.append(tab);
+          return tab;
+        });
+
+        let panelVersion = 0;
+        async function selectTab(selectedIndex, moveFocus) {
+          const previousSelectedIndex = tabs.findIndex(
+            (tab) => tab.getAttribute("aria-selected") === "true"
+          );
+          if (previousSelectedIndex !== selectedIndex) {
+            fadeOutIn(tablist);
+          }
+          tabs.forEach((tab, index) => {
+            const isSelected = index === selectedIndex;
+            tab.setAttribute("aria-selected", String(isSelected));
+            tab.tabIndex = isSelected ? 0 : -1;
+          });
+          panel.setAttribute("aria-labelledby", tabs[selectedIndex].id);
+          const currentPanelVersion = ++panelVersion;
+          const sheet = sheets[selectedIndex];
+          const loading = document.createElement("p");
+          loading.className = "art-load-error";
+          loading.setAttribute("role", "status");
+          loading.textContent = `Loading ${sheet.name} artwork...`;
+          const loadingTransition = replaceChildrenWithFade(panel, loading);
+          if (moveFocus) {
+            tabs[selectedIndex].focus();
+          }
+
+          try {
+            const artwork = await loadArtSheetItems(sheet);
+            await loadingTransition;
+            if (currentPanelVersion !== panelVersion || !panel.isConnected) {
+              return;
+            }
+            if (artwork.length === 0) {
+              const emptyMessage = document.createElement("p");
+              emptyMessage.className = "art-load-error";
+              emptyMessage.textContent = `No artwork images are available in ${sheet.name}.`;
+              return replaceChildrenWithFade(panel, emptyMessage);
+            }
+            return replaceChildrenWithFade(panel, ...createArtGallery(artwork));
+          } catch (error) {
+            if (currentPanelVersion !== panelVersion || !panel.isConnected) {
+              return;
+            }
+            console.error(`Unable to load ART sheet "${sheet.name}".`, error);
+            const message = document.createElement("p");
+            message.className = "art-load-error";
+            message.textContent = `「${sheet.name}」の画像を読み込めませんでした。シートの列名と共有設定を確認してください。`;
+            return replaceChildrenWithFade(panel, message);
+          }
+        }
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => selectTab(index, false));
+        });
+        tablist.addEventListener("keydown", (event) => {
+          const selectedIndex = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+          let nextIndex;
+          if (event.key === "ArrowRight") {
+            nextIndex = (selectedIndex + 1) % tabs.length;
+          } else if (event.key === "ArrowLeft") {
+            nextIndex = (selectedIndex - 1 + tabs.length) % tabs.length;
+          } else if (event.key === "Home") {
+            nextIndex = 0;
+          } else if (event.key === "End") {
+            nextIndex = tabs.length - 1;
+          } else {
+            return;
+          }
+          event.preventDefault();
+          selectTab(nextIndex, true);
+        });
+        await selectTab(0, false);
+      }
+
+      function renderArt() {
+        addHeading("ART");
+        const galleryContainer = document.createElement("div");
+        const tablist = document.createElement("div");
+        tablist.className = "biography-tabs";
+        tablist.setAttribute("role", "tablist");
+        tablist.setAttribute("aria-label", "Artwork sheets");
+        const panel = document.createElement("section");
+        panel.id = "art-tab-panel";
+        panel.setAttribute("role", "tabpanel");
+        panel.tabIndex = 0;
+        const loadingMessage = document.createElement("p");
+        loadingMessage.className = "art-load-error";
+        loadingMessage.setAttribute("role", "status");
+        loadingMessage.textContent = "Loading artwork...";
+        panel.append(loadingMessage);
+        galleryContainer.append(tablist, panel);
+        pageContent.append(galleryContainer);
+        return loadArtGallery(tablist, panel);
+      }
+
+      function renderLinks() {
+        addHeading("LINK");
+        const list = document.createElement("ul");
+        list.className = "social-links";
+        pageContent.append(list);
+
+        return (async () => {
+          try {
+            const response = await fetch(linkSpreadsheetUrl, { cache: "no-store" });
+            if (!response.ok) {
+              throw new Error(`LINK spreadsheet request failed with status ${response.status}`);
+            }
+
+            const rows = parseCsvRows(await response.text());
+            const headerIndex = rows.findIndex((row) =>
+              row.some((cell) => cell.trim() === "サイトロゴ")
+              && row.some((cell) => cell.trim() === "サイト名")
+            );
+            if (headerIndex < 0) {
+              throw new Error("LINK spreadsheet does not contain the expected header row.");
+            }
+
+            const headers = rows[headerIndex].map((header) => header.trim());
+            const records = rows.slice(headerIndex + 1)
+              .filter((cells) => cells.some((cell) => cell.trim() !== ""))
+              .map((cells) => {
+                const record = {};
+                headers.forEach((header, index) => {
+                  record[header] = (cells[index] || "").trim();
+                });
+                return record;
+              })
+              .filter((record) => String(record["公開設定"]).toUpperCase() === "TRUE")
+              .filter((record) => record["サイト名"] && record["URL"]);
+
+            list.replaceChildren();
+            records.forEach((item) => {
+              const entry = document.createElement("li");
+              entry.className = "social-link-item";
+              const link = document.createElement("a");
+              link.className = "social-link";
+              link.href = item["URL"];
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.setAttribute("aria-label", `${item["サイト名"]}: ${item["アカウント名"]}`);
+
+              const logoValue = item["サイトロゴ"];
+              let logo;
+              const driveFileMatch = logoValue.match(/^https:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)(?:\/|$)/);
+              if (driveFileMatch) {
+                logo = document.createElement("img");
+                logo.className = "social-logo";
+                logo.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveFileMatch[1])}&sz=w128`;
+                logo.alt = "";
+                logo.loading = "lazy";
+              } else {
+                logo = document.createElement("span");
+                logo.className = "social-logo-fallback";
+                logo.setAttribute("aria-hidden", "true");
+                logo.textContent = item["サイト名"].slice(0, 1);
+              }
+
+              const account = document.createElement("span");
+              account.className = "social-account";
+              account.textContent = `${item["サイト名"]}：${item["アカウント名"] || "-"}`;
+              link.append(logo, account);
+              entry.append(link);
+              list.append(entry);
+            });
+
+            if (records.length === 0) {
+              list.append(Object.assign(document.createElement("li"), {
+                className: "social-link-item",
+                textContent: "公開中のリンクはありません。"
+              }));
+            }
+          } catch (error) {
+            console.error("Unable to load LINK information.", error);
+            list.replaceChildren();
+            const message = document.createElement("li");
+            message.className = "social-link-item";
+            const text = document.createElement("p");
+            text.className = "coming-soon";
+            text.textContent = "リンク情報を読み込めませんでした。スプレッドシートの共有設定を確認してください。";
+            message.append(text);
+            list.append(message);
+          }
+        })();
+      }
+
+      function safeNewsFromAiUrl(value) {
+        try {
+          const url = new URL(value, window.location.href);
+          return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+        } catch {
+          return null;
+        }
+      }
+
+      async function copyTextToClipboard(text) {
+        const clipboard = navigator.clipboard;
+        if (clipboard && typeof clipboard.writeText === "function") {
+          try {
+            await clipboard.writeText(text);
+            return;
+          } catch (error) {
+            console.warn("The Clipboard API failed; trying the legacy copy method.", error);
+          }
+        }
+
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.setAttribute("readonly", "");
+        textArea.setAttribute("aria-hidden", "true");
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        textArea.style.pointerEvents = "none";
+        document.body.append(textArea);
+        let copied = false;
+        try {
+          textArea.select();
+          copied = document.execCommand("copy");
+        } finally {
+          textArea.remove();
+        }
+        if (!copied) {
+          throw new Error("The browser did not allow copying to the clipboard.");
+        }
+      }
+
+      function appendNewsFromAiText(parent, text) {
+        const markdownLinkPattern = /\[([^\]]+)\]\(([^)]+)\)/g;
+        let lastIndex = 0;
+        let match;
+        while ((match = markdownLinkPattern.exec(text)) !== null) {
+          parent.append(document.createTextNode(text.slice(lastIndex, match.index)));
+          const href = safeNewsFromAiUrl(match[2].trim());
+          if (href) {
+            const link = document.createElement("a");
+            link.href = href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = match[1];
+            parent.append(link);
+          } else {
+            parent.append(document.createTextNode(match[0]));
+          }
+          lastIndex = markdownLinkPattern.lastIndex;
+        }
+        parent.append(document.createTextNode(text.slice(lastIndex)));
+      }
+
+      function appendNewsFromAiSegments(parent, block) {
+        if (!Array.isArray(block.segments)) {
+          appendNewsFromAiText(parent, block.text);
+          return;
+        }
+        block.segments.forEach((segment) => {
+          const href = segment.href && safeNewsFromAiUrl(segment.href);
+          if (!href) {
+            appendNewsFromAiText(parent, segment.text);
+            return;
+          }
+          const link = document.createElement("a");
+          link.href = href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = segment.text;
+          parent.append(link);
+        });
+      }
+
+      function renderNewsFromAiPage(route, requestVersion) {
+        addHeading("NEWS FROM AI");
+        const pageTitle = pageContent.lastElementChild;
+        const isDetail = route.length === 3;
+        const tablist = document.createElement("div");
+        tablist.className = "biography-tabs";
+        tablist.setAttribute("role", "tablist");
+        tablist.setAttribute("aria-label", "NEWS FROM AI categories");
+        tablist.hidden = true;
+        const archiveFilter = document.createElement("div");
+        archiveFilter.className = "news-archive-filter";
+        archiveFilter.hidden = true;
+        const archiveLabel = document.createElement("label");
+        archiveLabel.htmlFor = "news-from-ai-period";
+        archiveLabel.textContent = "表示期間";
+        const archiveSelect = document.createElement("select");
+        archiveSelect.id = "news-from-ai-period";
+        const recentOption = document.createElement("option");
+        recentOption.value = "recent";
+        recentOption.textContent = "直近7日間";
+        archiveSelect.append(recentOption);
+        archiveFilter.append(archiveLabel, archiveSelect);
+        const panel = document.createElement("section");
+        panel.id = "news-from-ai-tab-panel";
+        panel.setAttribute("role", "tabpanel");
+        panel.tabIndex = 0;
+        pageContent.append(tablist, archiveFilter, panel);
+
+        const loading = document.createElement("p");
+        loading.className = "coming-soon";
+        loading.setAttribute("role", "status");
+        loading.textContent = "AIニュースを読み込んでいます…";
+        panel.append(loading);
+
+        let requestedCategory = selectedNewsFromAiCategory;
+        if (isDetail) {
+          try {
+            requestedCategory = decodeURIComponent(route[1]);
+          } catch {
+            requestedCategory = "";
+          }
+          selectedNewsFromAiCategory = requestedCategory;
+        }
+
+        let tabs = [];
+        let selectedIndex = 0;
+
+        const makeList = (items) => {
+          const list = document.createElement("ul");
+          list.className = "news-list";
+          items.forEach((item) => {
+            const entry = document.createElement("li");
+            entry.className = "news-item";
+            const link = document.createElement("a");
+            link.className = "news-link";
+            link.href = `#/news-from-ai/${encodeURIComponent(item.category)}/${item.dateKey}`;
+            const date = document.createElement("span");
+            date.className = "news-date";
+            date.textContent = item.publishedAt.replace(/\//g, ".");
+            const title = document.createElement("span");
+            title.className = "news-title";
+            title.textContent = item.title;
+            link.append(date, title);
+            entry.append(link);
+            list.append(entry);
+          });
+          return list;
+        };
+
+        const showCategory = (items, category) => {
+          const today = new Date();
+          const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+          const firstRecentDay = new Date(todayStart);
+          firstRecentDay.setDate(firstRecentDay.getDate() - 6);
+          const categoryItems = items.filter((item) => {
+            if (item.category !== category) {
+              return false;
+            }
+            if (selectedNewsFromAiPeriod !== "recent") {
+              return item.dateKey.startsWith(selectedNewsFromAiPeriod);
+            }
+            const year = Number(item.dateKey.slice(0, 4));
+            const month = Number(item.dateKey.slice(4, 6)) - 1;
+            const day = Number(item.dateKey.slice(6, 8));
+            const publishedDate = new Date(year, month, day);
+            return publishedDate.getFullYear() === year
+              && publishedDate.getMonth() === month
+              && publishedDate.getDate() === day
+              && publishedDate >= firstRecentDay
+              && publishedDate <= todayStart;
+          });
+          if (categoryItems.length === 0) {
+            const emptyMessage = document.createElement("p");
+            emptyMessage.className = "coming-soon";
+            emptyMessage.textContent = selectedNewsFromAiPeriod === "recent"
+              ? "直近7日間に公開されたニュースはありません。"
+              : "選択した年月に公開されたニュースはありません。";
+            return replaceChildrenWithFade(panel, emptyMessage);
+          }
+          return replaceChildrenWithFade(panel, makeList(categoryItems));
+        };
+
+        archiveSelect.value = selectedNewsFromAiPeriod;
+        archiveSelect.addEventListener("change", () => {
+          selectedNewsFromAiPeriod = archiveSelect.value;
+          if (newsFromAiItems) {
+            showCategory(newsFromAiItems, selectedNewsFromAiCategory);
+          }
+        });
+
+        const selectTab = (index, moveFocus, items) => {
+          if (selectedIndex !== index) {
+            fadeOutIn(tablist);
+          }
+          tabs.forEach((tab, tabIndex) => {
+            const isSelected = tabIndex === index;
+            tab.setAttribute("aria-selected", String(isSelected));
+            tab.tabIndex = isSelected ? 0 : -1;
+          });
+          selectedIndex = index;
+          selectedNewsFromAiCategory = newsFromAiCategories[index];
+          panel.setAttribute("aria-labelledby", tabs[index].id);
+          if (items) {
+            showCategory(items, selectedNewsFromAiCategory);
+          }
+          if (moveFocus) {
+            tabs[index].focus();
+          }
+        };
+
+        return loadNewsFromAiItems().then((items) => {
+          if (requestVersion !== textRenderVersion) {
+            return;
+          }
+          if (isDetail) {
+            tablist.remove();
+            archiveFilter.remove();
+            const dateKey = route[2];
+            const item = items.find((news) =>
+              news.category === requestedCategory && news.dateKey === dateKey
+            );
+            if (!item) {
+              const notFound = document.createElement("p");
+              notFound.className = "coming-soon";
+              notFound.textContent = "指定されたAIニュースが見つかりません。";
+              pageContent.replaceChildren(pageTitle, notFound);
+              return;
+            }
+
+            const article = document.createElement("article");
+            article.className = "news-detail";
+            const date = document.createElement("p");
+            date.className = "news-date";
+            date.textContent = item.publishedAt;
+            const category = document.createElement("p");
+            category.className = "news-category";
+            category.textContent = item.category;
+            const title = document.createElement("h1");
+            title.textContent = item.title;
+            article.append(date, category, title);
+            item.body.forEach((block) => {
+              if (block.type === "heading") {
+                const level = Math.max(2, Math.min(6, block.level));
+                const heading = document.createElement(`h${level}`);
+                heading.className = "text-subheading";
+                appendNewsFromAiSegments(heading, block);
+                article.append(heading);
+                return;
+              }
+              const body = document.createElement("p");
+              body.className = "news-body";
+              appendNewsFromAiSegments(body, block);
+              article.append(body);
+            });
+            const articleCopyText = [
+              item.title,
+              ...item.body.map((block) => {
+                const sourceUrls = Array.isArray(block.segments)
+                  ? [...new Set(block.segments.map((segment) => {
+                    if (!segment.href) {
+                      return "";
+                    }
+                    const safeUrl = safeNewsFromAiUrl(segment.href);
+                    if (!safeUrl) {
+                      return "";
+                    }
+                    const parsedUrl = new URL(safeUrl);
+                    if (parsedUrl.hostname === "www.google.com" && parsedUrl.pathname === "/url") {
+                      const destination = parsedUrl.searchParams.get("q");
+                      return destination ? safeNewsFromAiUrl(destination) || safeUrl : safeUrl;
+                    }
+                    return safeUrl;
+                  }).filter(Boolean))]
+                  : [];
+                return [
+                  block.text.trim(),
+                  ...sourceUrls.map((url) => `出典URL: ${url}`)
+                ].filter(Boolean).join("\n");
+              })
+            ].filter(Boolean).join("\n\n");
+            const actions = document.createElement("div");
+            actions.className = "news-detail-actions";
+            actions.setAttribute("role", "group");
+            actions.setAttribute("aria-label", "記事のコピーと共有");
+            const copyButton = document.createElement("button");
+            copyButton.className = "news-detail-action";
+            copyButton.type = "button";
+            copyButton.textContent = "記事全文をコピー";
+            const shareButton = document.createElement("button");
+            shareButton.className = "news-detail-action";
+            shareButton.type = "button";
+            shareButton.textContent = "ページURLをコピー";
+            actions.append(copyButton, shareButton);
+            const actionStatus = document.createElement("p");
+            actionStatus.className = "news-detail-status";
+            actionStatus.setAttribute("role", "status");
+            actionStatus.setAttribute("aria-live", "polite");
+            actionStatus.hidden = true;
+            copyButton.addEventListener("click", async () => {
+              try {
+                await copyTextToClipboard(articleCopyText);
+                actionStatus.textContent = "記事全文をコピーしました。";
+              } catch (error) {
+                console.error("Unable to copy the NEWS FROM AI article.", error);
+                actionStatus.textContent = "コピーできませんでした。ブラウザーのクリップボード権限を確認してください。";
+              }
+              actionStatus.hidden = false;
+            });
+            shareButton.addEventListener("click", async () => {
+              try {
+                await copyTextToClipboard(window.location.href);
+                actionStatus.textContent = "ページURLをコピーしました。";
+              } catch (error) {
+                console.error("Unable to copy the NEWS FROM AI page URL.", error);
+                actionStatus.textContent = "コピーできませんでした。ブラウザーのクリップボード権限を確認してください。";
+              }
+              actionStatus.hidden = false;
+            });
+            const backLink = document.createElement("a");
+            backLink.className = "back-link";
+            backLink.href = "#/news-from-ai";
+            backLink.textContent = "BACK TO NEWS FROM AI";
+            article.append(actions, actionStatus, backLink);
+            pageContent.replaceChildren(pageTitle, article);
+            return;
+          }
+
+          if (!newsFromAiCategories.includes(selectedNewsFromAiCategory)) {
+            selectedNewsFromAiCategory = newsFromAiCategories[0];
+          }
+          tabs = newsFromAiCategories.map((category, index) => {
+            const tab = document.createElement("button");
+            tab.className = "biography-tab";
+            tab.id = `news-from-ai-tab-${index}`;
+            tab.type = "button";
+            tab.setAttribute("role", "tab");
+            tab.setAttribute("aria-controls", panel.id);
+            const isSelected = category === selectedNewsFromAiCategory;
+            tab.setAttribute("aria-selected", String(isSelected));
+            tab.tabIndex = isSelected ? 0 : -1;
+            tab.textContent = category;
+            tab.addEventListener("click", () => {
+              selectTab(index, false, newsFromAiItems);
+            });
+            tablist.append(tab);
+            return tab;
+          });
+          tablist.hidden = false;
+          archiveFilter.hidden = false;
+          selectedIndex = Math.max(0, newsFromAiCategories.indexOf(selectedNewsFromAiCategory));
+          tablist.addEventListener("keydown", (event) => {
+            const activeIndex = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+            let nextIndex;
+            if (event.key === "ArrowRight") {
+              nextIndex = (activeIndex + 1) % tabs.length;
+            } else if (event.key === "ArrowLeft") {
+              nextIndex = (activeIndex - 1 + tabs.length) % tabs.length;
+            } else if (event.key === "Home") {
+              nextIndex = 0;
+            } else if (event.key === "End") {
+              nextIndex = tabs.length - 1;
+            } else {
+              return;
+            }
+            event.preventDefault();
+            selectTab(nextIndex, true, newsFromAiItems);
+          });
+
+          tabs.forEach((tab, index) => {
+            const isSelected = newsFromAiCategories[index] === selectedNewsFromAiCategory;
+            tab.setAttribute("aria-selected", String(isSelected));
+            tab.tabIndex = isSelected ? 0 : -1;
+          });
+          const availableMonths = [...new Set(items.map((item) => item.dateKey.slice(0, 6)))]
+            .sort((first, second) => second.localeCompare(first));
+          availableMonths.forEach((month) => {
+            const option = document.createElement("option");
+            option.value = month;
+            option.textContent = `${month.slice(0, 4)}年${month.slice(4, 6)}月`;
+            archiveSelect.append(option);
+          });
+          if (
+            selectedNewsFromAiPeriod !== "recent"
+            && !availableMonths.includes(selectedNewsFromAiPeriod)
+          ) {
+            selectedNewsFromAiPeriod = "recent";
+          }
+          archiveSelect.value = selectedNewsFromAiPeriod;
+          panel.setAttribute("aria-labelledby", tabs[selectedIndex].id);
+          return showCategory(items, newsFromAiCategories[selectedIndex]);
+        }).catch((error) => {
+          if (requestVersion !== textRenderVersion) {
+            return;
+          }
+          console.error("Unable to load NEWS FROM AI posts from the shared Google document.", error);
+          pageContent.replaceChildren(pageTitle);
+          const message = document.createElement("p");
+          message.className = "coming-soon";
+          message.setAttribute("role", "status");
+          message.textContent = "AIニュースを読み込めませんでした。ドキュメントの共有設定を確認してください。";
+          pageContent.append(message);
+        });
+      }
+
+      function renderTextPage(route, requestVersion) {
+        addHeading("TEXT");
+        const pageTitle = pageContent.lastElementChild;
+        const loadingMessage = document.createElement("p");
+        loadingMessage.className = "coming-soon";
+        loadingMessage.setAttribute("role", "status");
+        loadingMessage.textContent = "文章を読み込んでいます…";
+        pageContent.append(loadingMessage);
+
+        return loadTextItems().then((items) => {
+          if (requestVersion !== textRenderVersion) {
+            return;
+          }
+
+          if (route.length === 1) {
+            pageContent.replaceChildren(pageTitle);
+            if (items.length === 0) {
+              const emptyMessage = document.createElement("p");
+              emptyMessage.className = "coming-soon";
+              emptyMessage.textContent = "公開中の文章はありません。";
+              pageContent.append(emptyMessage);
+              return;
+            }
+            const sortedItems = [...items].sort((first, second) =>
+              second.dateKey.localeCompare(first.dateKey)
+            );
+            pageContent.append(createEntryList(sortedItems, "text"));
+            return;
+          }
+
+          const item = items.find((text) => text.id === route[1]);
+          if (!item) {
+            pageContent.replaceChildren();
+            addHeading("TEXT");
+            const notFound = document.createElement("p");
+            notFound.className = "coming-soon";
+            notFound.textContent = "指定された文章が見つかりません。";
+            pageContent.append(notFound);
+            return;
+          }
+
+          const article = document.createElement("article");
+          article.className = "news-detail";
+          const date = document.createElement("p");
+          date.className = "news-date";
+          date.textContent = item.publishedAt;
+          const title = document.createElement("h1");
+          title.textContent = item.title;
+          article.append(date, title);
+          item.body.forEach((paragraph) => {
+            if (paragraph.type === "heading") {
+              const heading = document.createElement(`h${paragraph.level}`);
+              heading.className = "text-subheading";
+              heading.textContent = paragraph.text;
+              article.append(heading);
+              return;
+            }
+            const body = document.createElement("p");
+            body.className = "news-body";
+            body.textContent = paragraph.text;
+            article.append(body);
+          });
+          const backLink = document.createElement("a");
+          backLink.className = "back-link";
+          backLink.href = "#/text";
+          backLink.textContent = "BACK TO TEXT";
+          article.append(backLink);
+          pageContent.replaceChildren(pageTitle, article);
+        }).catch((error) => {
+          if (requestVersion !== textRenderVersion) {
+            return;
+          }
+          console.error("Unable to load text posts from the shared Google document.", error);
+          pageContent.replaceChildren(pageTitle);
+          const message = document.createElement("p");
+          message.className = "coming-soon";
+          message.textContent = "文章を読み込めませんでした。ドキュメントの共有設定を確認してください。";
+          pageContent.append(message);
+        });
+      }
+
+      function renderApplication() {
+        addHeading("APPLICATION");
+        const tablist = document.createElement("div");
+        tablist.className = "biography-tabs";
+        tablist.setAttribute("role", "tablist");
+        tablist.setAttribute("aria-label", "Application categories");
+
+        const panel = document.createElement("section");
+        panel.id = "application-tab-panel";
+        panel.setAttribute("role", "tabpanel");
+        panel.tabIndex = 0;
+        pageContent.append(tablist, panel);
+        const loading = document.createElement("p");
+        loading.className = "coming-soon";
+        loading.textContent = "Loading application information...";
+        panel.append(loading);
+
+        return (async () => {
+          try {
+            const response = await fetch(applicationSpreadsheetUrl, { cache: "no-store" });
+            if (!response.ok) {
+              throw new Error(`APPLICATION spreadsheet request failed with status ${response.status}`);
+            }
+            const records = parseApplicationCsv(await response.text());
+            if (!panel.isConnected) {
+              return;
+            }
+            if (records.length === 0) {
+              const emptyMessage = document.createElement("p");
+              emptyMessage.className = "coming-soon";
+              emptyMessage.textContent = "表示できるアプリ情報はありません。";
+              return replaceChildrenWithFade(panel, emptyMessage);
+            }
+
+            const categories = [...new Set(records.map((record) => record.category))];
+            const tabs = categories.map((category, index) => {
+              const tab = document.createElement("button");
+              tab.className = "biography-tab";
+              tab.id = `application-tab-${index}`;
+              tab.type = "button";
+              tab.setAttribute("role", "tab");
+              tab.setAttribute("aria-controls", panel.id);
+              tab.setAttribute("aria-selected", String(index === 0));
+              tab.tabIndex = index === 0 ? 0 : -1;
+              tab.textContent = category;
+              tablist.append(tab);
+              return tab;
+            });
+            let selectedIndex = 0;
+
+            function showSelectedCategory() {
+              panel.setAttribute("aria-labelledby", tabs[selectedIndex].id);
+              const categoryRecords = records.filter(
+                (record) => record.category === categories[selectedIndex]
+              );
+              const list = document.createElement("div");
+              list.className = "application-records";
+              categoryRecords.forEach((record) => {
+                const article = document.createElement("article");
+                article.className = "application-record";
+                const title = document.createElement("h2");
+                title.textContent = record.repo_name;
+                article.append(title);
+
+                const metadata = document.createElement("div");
+                metadata.className = "application-record-meta";
+                [
+                  ["作成日", record.created_at],
+                  ["アップデート日", record.updated_at]
+                ].forEach(([label, value]) => {
+                  if (!value) {
+                    return;
+                  }
+                  const item = document.createElement("p");
+                  const strong = document.createElement("strong");
+                  strong.textContent = `${label}: `;
+                  item.append(strong, document.createTextNode(value));
+                  metadata.append(item);
+                });
+                if (metadata.childElementCount > 0) {
+                  article.append(metadata);
+                }
+
+                if (record.repo_url) {
+                  const repositoryLink = document.createElement("a");
+                  repositoryLink.className = "application-record-link";
+                  repositoryLink.href = record.repo_url;
+                  repositoryLink.target = "_blank";
+                  repositoryLink.rel = "noopener noreferrer";
+                  repositoryLink.textContent = "ソース置き場";
+                  article.append(repositoryLink);
+                }
+                if (record.application_url) {
+                  const applicationLink = document.createElement("a");
+                  applicationLink.className = "application-record-link";
+                  applicationLink.href = record.application_url;
+                  applicationLink.target = "_blank";
+                  applicationLink.rel = "noopener noreferrer";
+                  applicationLink.textContent = "WEBページへ";
+                  article.append(applicationLink);
+                }
+                list.append(article);
+              });
+              return replaceChildrenWithFade(panel, list);
+            }
+
+            function selectTab(index, moveFocus) {
+              if (selectedIndex !== index) {
+                fadeOutIn(tablist);
+              }
+              tabs.forEach((tab, tabIndex) => {
+                const isSelected = tabIndex === index;
+                tab.setAttribute("aria-selected", String(isSelected));
+                tab.tabIndex = isSelected ? 0 : -1;
+              });
+              selectedIndex = index;
+              showSelectedCategory();
+              if (moveFocus) {
+                tabs[index].focus();
+              }
+            }
+
+            tabs.forEach((tab, index) => {
+              tab.addEventListener("click", () => selectTab(index, false));
+            });
+            tablist.addEventListener("keydown", (event) => {
+              const activeIndex = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+              let nextIndex;
+              if (event.key === "ArrowRight") {
+                nextIndex = (activeIndex + 1) % tabs.length;
+              } else if (event.key === "ArrowLeft") {
+                nextIndex = (activeIndex - 1 + tabs.length) % tabs.length;
+              } else if (event.key === "Home") {
+                nextIndex = 0;
+              } else if (event.key === "End") {
+                nextIndex = tabs.length - 1;
+              } else {
+                return;
+              }
+              event.preventDefault();
+              selectTab(nextIndex, true);
+            });
+            return showSelectedCategory();
+          } catch (error) {
+            console.error("Unable to load APPLICATION information.", error);
+            if (panel.isConnected) {
+              const message = document.createElement("p");
+              message.className = "cover-error";
+              message.textContent = "アプリ情報を読み込めませんでした。スプレッドシートの共有設定と列名を確認してください。";
+              return replaceChildrenWithFade(panel, message);
+            }
+          }
+        })();
+      }
+
+      async function initSlideshow() {
+        const slideshow = document.querySelector("#slideshow");
+        let artwork;
+        try {
+          const sheets = await loadArtSheets();
+          const slideshowSheet = sheets.find((sheet) => sheet.name === "All Art");
+          if (!slideshowSheet) {
+            throw new Error('ART spreadsheet does not contain the "All Art" sheet.');
+          }
+          artwork = await loadArtSheetItems(slideshowSheet);
+        } catch (error) {
+          console.error("Unable to load ART images for the slideshow.", error);
+          const message = document.createElement("p");
+          message.className = "slideshow-message";
+          message.setAttribute("role", "status");
+          message.textContent = "ARTページの画像を読み込めませんでした。";
+          slideshow.append(message);
+          return;
+        }
+
+        if (artwork.length === 0) {
+          const message = document.createElement("p");
+          message.className = "slideshow-message";
+          message.setAttribute("role", "status");
+          message.textContent = "ARTページに表示できる画像がありません。";
+          slideshow.append(message);
+          return;
+        }
+
+        const shuffledArtwork = [...artwork];
+        for (let index = shuffledArtwork.length - 1; index > 0; index -= 1) {
+          const randomIndex = Math.floor(Math.random() * (index + 1));
+          [shuffledArtwork[index], shuffledArtwork[randomIndex]] = [
+            shuffledArtwork[randomIndex],
+            shuffledArtwork[index]
+          ];
+        }
+
+        const images = shuffledArtwork.map((item, index) => {
+          const image = document.createElement("img");
+          image.className = "slideshow-image";
+          image.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(item.fileId)}&sz=w1200`;
+          image.alt = item.fileName;
+          image.loading = index === 0 ? "eager" : "lazy";
+          slideshow.append(image);
+          return image;
+        });
+
+        const slideshowController = initializeSlideshowControls(
+          images,
+          {
+            pauseButton: document.querySelector("#slideshow-pause"),
+            previousButton: document.querySelector("#slideshow-prev"),
+            nextButton: document.querySelector("#slideshow-next"),
+            randomButton: document.querySelector("#slideshow-random")
+          },
+          () => isHomePage
+        );
+        restartSlideshowTimer = slideshowController.restart;
+      }
+
+      function render() {
+        const renderStartedAt = performance.now();
+        const renderVersion = ++pageContentRenderVersion;
+        const finishRendering = (readiness) =>
+          finishPageContentRender(renderVersion, renderStartedAt, readiness);
+        contentLayout.classList.remove("is-content-ready");
+        const route = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+        const currentTextRenderVersion = ++textRenderVersion;
+        isHomePage = route.length === 0;
+        const currentRoute = route[0] || "";
+        document.querySelectorAll(".side-menu nav a").forEach((link) => {
+          if (link.dataset.route === currentRoute) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+        slideshowPanel.hidden = !isHomePage;
+        contentLayout.classList.toggle("is-home", isHomePage);
+        restartSlideshowTimer();
+        stopProfileCarousel();
+        stopProfileCarousel = () => {};
+        pageContent.replaceChildren();
+
+        if (route.length === 0) {
+          addHeading("NEWS");
+          pageContent.append(createEntryList(newsItems.slice(0, 3), "news"));
+          const seeAll = document.createElement("a");
+          seeAll.className = "see-all";
+          seeAll.href = "#/news";
+          seeAll.textContent = "See All";
+          pageContent.append(seeAll);
+          finishRendering(slideshowReadyPromise);
+          return;
+        }
+
+        if (route[0] === "news" && route.length === 1) {
+          addHeading("NEWS");
+          pageContent.append(createEntryList(newsItems, "news"));
+          const backLink = document.createElement("a");
+          backLink.className = "back-link";
+          backLink.href = "#/";
+          backLink.textContent = "BACK TO HOME";
+          pageContent.append(backLink);
+          finishRendering();
+          return;
+        }
+
+        if (route[0] === "news" && route.length === 2) {
+          const item = newsItems.find((news) => news.id === route[1]);
+          if (item) {
+            addHeading("NEWS");
+            const article = document.createElement("article");
+            article.className = "news-detail";
+            const date = document.createElement("p");
+            date.className = "news-date";
+            date.textContent = item.date;
+            const title = document.createElement("h1");
+            title.textContent = item.title;
+            const backLink = document.createElement("a");
+            backLink.className = "back-link";
+            backLink.href = "#/news";
+            backLink.textContent = "BACK TO NEWS";
+            const homeLink = document.createElement("a");
+            homeLink.className = "back-link";
+            homeLink.href = "#/";
+            homeLink.textContent = "BACK TO HOME";
+            article.append(date, title);
+            item.body.forEach((paragraph) => {
+              const body = document.createElement("p");
+              body.className = "news-body";
+              body.textContent = paragraph;
+              article.append(body);
+            });
+            article.append(homeLink, backLink);
+            pageContent.append(article);
+            finishRendering();
+            return;
+          }
+        }
+
+        if (route.length === 1 && route[0] === "profile") {
+          finishRendering(renderProfile());
+          return;
+        }
+
+        if (route.length === 1 && route[0] === "biography") {
+          finishRendering(renderBiography());
+          return;
+        }
+
+        if (route[0] === "text" && route.length <= 2) {
+          finishRendering(renderTextPage(route, currentTextRenderVersion));
+          return;
+        }
+
+        if (route[0] === "news-from-ai" && (route.length === 1 || route.length === 3)) {
+          finishRendering(renderNewsFromAiPage(route, currentTextRenderVersion));
+          return;
+        }
+
+        if (route.length === 1 && route[0] === "application") {
+          finishRendering(renderApplication());
+          return;
+        }
+
+        if (route.length === 1 && route[0] === "contact") {
+          renderContact();
+          finishRendering();
+          return;
+        }
+
+        if (route.length === 1 && route[0] === "art") {
+          finishRendering(renderArt());
+          return;
+        }
+
+        if (route.length === 1 && route[0] === "link") {
+          finishRendering(renderLinks());
+          return;
+        }
+
+        const menuItem = menuItems.find((item) => item.path === route.join("-"));
+        if (menuItem && route.length === 1) {
+          addHeading(menuItem.title);
+          const placeholder = document.createElement("p");
+          placeholder.className = "coming-soon";
+          placeholder.textContent = "Content coming soon.";
+          pageContent.append(placeholder);
+          finishRendering();
+          return;
+        }
+
+        addHeading("PAGE NOT FOUND");
+        const backLink = document.createElement("a");
+        backLink.className = "back-link";
+        backLink.href = "#/";
+        backLink.textContent = "BACK TO HOME";
+        pageContent.append(backLink);
+        finishRendering();
+      }
+
+      let routeTransitionVersion = 0;
+      function transitionToRoute() {
+        const requestVersion = ++routeTransitionVersion;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          contentLayout.classList.remove("is-fading-out");
+          render();
+          return;
+        }
+
+        contentLayout.classList.add("is-fading-out");
+        window.setTimeout(() => {
+          if (requestVersion !== routeTransitionVersion) {
+            return;
+          }
+          render();
+          contentLayout.classList.remove("is-fading-out");
+        }, 220);
+      }
+
+      scrollTopButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+      });
+
+      window.addEventListener("scroll", updateScrollTopButton, { passive: true });
+      window.addEventListener("hashchange", transitionToRoute);
+
+      const slideshowReadyPromise = initSlideshow();
+      initSkyEffects();
+      initArmillaryClock();
+      initClockFocusToggle();
+      initSideMenuToggle();
+      initEcoModeToggle();
+      initFuriganaToggle();
+      render();
+      updateScrollTopButton();
+    </script>
+  </body>
+</html>
