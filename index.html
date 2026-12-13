@@ -1624,6 +1624,7 @@
         font-size: 0.9rem;
         line-height: 1.7;
         overflow-wrap: anywhere;
+        white-space: pre-wrap;
       }
 
       .contact-status strong {
@@ -1899,7 +1900,7 @@
           ]
         }
       ];
-      const textDocumentUrl = "https://docs.google.com/document/d/10kNk52DpyNRv7brQwpolkWcRhJZMzVA6hoazOaNotCo/edit?usp=sharing&tab=t.0";
+      const textDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vTC9o99c9iqn71URHUMzSnQThwBljIYWA_WoyYGtD80Eos0WFjBE5ijoXoM7TJucK_c50CnP6nxRW-Y/pub";
       let textItems = null;
       let textItemsPromise = null;
       let textRenderVersion = 0;
@@ -1912,7 +1913,7 @@
       const applicationSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRbFvactMPa3fcoUa5SJIWOIvlkWLa9dVUU0dr5qH_MbOEv-PL0LNaJ43D5FWFrN_nXKAr78CPFiTwC/pub?output=csv";
       const artSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwqpZiT6gyBMGyOYcZ7BmimsBjmgwkKngivjM54OVHSkcfiexRFV7t6_P20JemISTPByKMoq_gq7a3/pub";
       const linkSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTmruwFdhfU6W7wRxc4ZBwGjgYKrH54OKS-E1FwDujCFfJkIfQws711SvRnpy9zQ-0KCJMjIR3M9iDc/pub?output=csv";
-      const profileDocumentUrl = "https://docs.google.com/document/d/1IIXbq20pHEusa71fHJ7GzPV-DzTVaIe7hjKamcm40SU/export?format=html";
+      const profileDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vTbGlRS1dyqy34DtlWiQBLuVoyJSoMoI1ZbzWhpsyuEkkH11Iq_uGtUadz3rmnFek5ciimSMizZiEu_/pub";
       let artSheetsPromise = null;
       const artSheetItemsPromises = new Map();
       const menuItems = [
@@ -2967,9 +2968,12 @@
 
           const documentHtml = await response.text();
           const parsedDocument = new DOMParser().parseFromString(documentHtml, "text/html");
-          const documentBody = parsedDocument.body;
+          const documentContent = parsedDocument.querySelector(".doc-content");
+          if (!documentContent) {
+            throw new Error("The shared Google document does not expose its profile content.");
+          }
           const allowedTags = new Set(["P", "H1", "H2", "H3", "H4", "H5", "H6", "UL", "OL", "LI", "BR", "STRONG", "B", "EM", "I", "SPAN", "A"]);
-          documentBody.querySelectorAll("*").forEach((element) => {
+          documentContent.querySelectorAll("*").forEach((element) => {
             if (!allowedTags.has(element.tagName)) {
               element.replaceWith(...element.childNodes);
             } else {
@@ -2979,17 +2983,27 @@
                 }
               });
               if (element.tagName === "A") {
-                element.target = "_blank";
-                element.rel = "noopener noreferrer";
+                try {
+                  const href = new URL(element.getAttribute("href") || "", window.location.href);
+                  if (href.protocol === "http:" || href.protocol === "https:") {
+                    element.href = href.href;
+                    element.target = "_blank";
+                    element.rel = "noopener noreferrer";
+                  } else {
+                    element.removeAttribute("href");
+                  }
+                } catch {
+                  element.removeAttribute("href");
+                }
               }
             }
           });
 
-          const titleParagraph = documentBody.querySelector(".title");
+          const titleParagraph = documentContent.querySelector(".title");
           if (titleParagraph) {
             titleParagraph.remove();
           }
-          target.append(...documentBody.childNodes);
+          target.append(...documentContent.childNodes);
         } catch (error) {
           console.error("Unable to load the profile Google document.", error);
           const message = document.createElement("p");
@@ -3551,7 +3565,7 @@
 
       function renderContact() {
         addHeading("CONTACT");
-        const contactApiUrl = "https://script.google.com/macros/s/AKfycby3bNXRzkyiJdoRgsky2PwvyLhMdPHKhyPwAq05i9nkjHjEcsdEzwY3vwkBWC3NWW9U/exec";
+        const contactApiUrl = "https://script.google.com/macros/s/AKfycbxYDOaquz8Ty1avFJ3k2uLBCvLi-w8nxqyhpyUgYq6luMUpNZwK2ukVH2qLLj72N8BH/exec";
         const panels = document.createElement("div");
         panels.className = "contact-panels";
 
@@ -3641,6 +3655,7 @@
         const askForm = document.createElement("form");
         askForm.className = "contact-form";
         const message = createField(askForm, "message", "問い合わせ内容（必須）", "textarea", true);
+        message.maxLength = 2000;
         const askSubmit = createSubmitButton(askForm, "送信");
         const askStatus = createStatus();
         askForm.append(askStatus);
@@ -3650,6 +3665,10 @@
           const question = message.value.trim();
           if (!question) {
             askStatus.textContent = "問い合わせ内容を入力してください。";
+            return;
+          }
+          if (question.length > 2000) {
+            askStatus.textContent = "問い合わせ内容は2000文字以内で入力してください。";
             return;
           }
           askSubmit.disabled = true;
@@ -3725,14 +3744,12 @@
             } else {
               throw new Error("回答を取得できませんでした。問い合わせ番号をご確認ください。");
             }
-            answerStatus.textContent = "";
-            window.alert(answer);
+            answerStatus.textContent = `回答：\n${answer}`;
           } catch (error) {
             const message = error instanceof Error
               ? error.message
               : "回答を確認できませんでした。時間をおいて再度お試しください。";
             answerStatus.textContent = message;
-            window.alert(message);
           } finally {
             answerSubmit.disabled = false;
           }
@@ -4246,7 +4263,17 @@
                 return record;
               })
               .filter((record) => String(record["公開設定"]).toUpperCase() === "TRUE")
-              .filter((record) => record["サイト名"] && record["URL"]);
+              .filter((record) => {
+                if (!record["サイト名"] || !record["URL"]) {
+                  return false;
+                }
+                try {
+                  const url = new URL(record["URL"]);
+                  return url.protocol === "http:" || url.protocol === "https:";
+                } catch {
+                  return false;
+                }
+              });
 
             list.replaceChildren();
             records.forEach((item) => {
@@ -4254,18 +4281,26 @@
               entry.className = "social-link-item";
               const link = document.createElement("a");
               link.className = "social-link";
-              link.href = item["URL"];
+              link.href = new URL(item["URL"]).href;
               link.target = "_blank";
               link.rel = "noopener noreferrer";
               link.setAttribute("aria-label", `${item["サイト名"]}: ${item["アカウント名"]}`);
 
               const logoValue = item["サイトロゴ"];
               let logo;
-              const driveFileMatch = logoValue.match(/^https:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)(?:\/|$)/);
-              if (driveFileMatch) {
+              let logoFileId = "";
+              try {
+                logoFileId = getGoogleDriveFileId(
+                  logoValue,
+                  `LINK spreadsheet row "${item["サイト名"]}"`
+                );
+              } catch {
+                logoFileId = "";
+              }
+              if (logoFileId) {
                 logo = document.createElement("img");
                 logo.className = "social-logo";
-                logo.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveFileMatch[1])}&sz=w128`;
+                logo.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(logoFileId)}&sz=w128`;
                 logo.alt = "";
                 logo.loading = "lazy";
               } else {
