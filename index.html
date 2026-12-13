@@ -1855,7 +1855,7 @@
             <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="1.5" /><path d="M9 4v3h6V4M8 11h8m-8 4h8m-8 3h5" /></svg></span>
             <span class="menu-label">PROFILE</span>
           </a>
-          <a href="#/biography" data-route="biography" aria-label="DISCOGRAPHY" title="DISCOGRAPHY">
+          <a href="#/discography" data-route="discography" aria-label="DISCOGRAPHY" title="DISCOGRAPHY">
             <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4v12.5a3 3 0 1 1-2-2.8V7l8-2v9.5a3 3 0 1 1-2-2.8V3z" /></svg></span>
             <span class="menu-label">DISCOGRAPHY</span>
           </a>
@@ -1952,7 +1952,7 @@
       const artSheetItemsPromises = new Map();
       const menuItems = [
         { path: "profile", title: "PROFILE" },
-        { path: "biography", title: "DISCOGRAPHY" },
+        { path: "discography", title: "DISCOGRAPHY" },
         { path: "art", title: "ART" },
         { path: "text", title: "TEXT" },
         { path: "application", title: "APPLICATION" },
@@ -5125,6 +5125,10 @@
           finishPageContentRender(renderVersion, renderStartedAt, readiness);
         contentLayout.classList.remove("is-content-ready");
         const route = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+        if (route[0] === "biography") {
+          route[0] = "discography";
+          history.replaceState(null, "", "#/discography");
+        }
         const currentTextRenderVersion = ++textRenderVersion;
         isHomePage = route.length === 0;
         const currentRoute = route[0] || "";
@@ -5204,7 +5208,7 @@
           return;
         }
 
-        if (route.length === 1 && route[0] === "biography") {
+        if (route.length === 1 && route[0] === "discography") {
           finishRendering(renderBiography());
           return;
         }
