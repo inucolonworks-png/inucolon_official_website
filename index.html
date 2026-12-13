@@ -2483,7 +2483,61 @@
       function parseTextDocument(html) {
         const modelMatch = html.match(/DOCS_modelChunk\s*=\s*(\{[\s\S]*?\});\s*DOCS_modelChunkLoadStart/);
         if (!modelMatch) {
-          throw new Error("The shared Google document does not expose its text data.");
+          const parsedDocument = new DOMParser().parseFromString(html, "text/html");
+          const documentContent = parsedDocument.querySelector(".doc-content");
+          if (!documentContent) {
+            throw new Error("The shared Google document does not expose its text data.");
+          }
+
+          const items = [];
+          let currentItem = null;
+          const appendText = (text, type = "paragraph", level = 0) => {
+            if (!currentItem || !text) {
+              return;
+            }
+            if (!currentItem.title) {
+              currentItem.title = text;
+              return;
+            }
+            currentItem.body.push(type === "heading"
+              ? { type, level, text }
+              : { type: "paragraph", text });
+          };
+
+          Array.from(documentContent.children).forEach((element) => {
+            const text = (element.textContent || "").trim();
+            if (!text) {
+              return;
+            }
+            if (/^\d{8}$/.test(text)) {
+              currentItem = {
+                id: text,
+                dateKey: text,
+                publishedAt: `${text.slice(0, 4)}/${text.slice(4, 6)}/${text.slice(6, 8)}`,
+                title: "",
+                body: []
+              };
+              items.push(currentItem);
+              return;
+            }
+
+            const headingMatch = element.tagName.match(/^H([1-6])$/i);
+            if (headingMatch) {
+              appendText(text, "heading", Math.min(6, Number(headingMatch[1]) + 1));
+            } else if (element.tagName === "UL" || element.tagName === "OL") {
+              element.querySelectorAll("li").forEach((listItem) => {
+                const listText = (listItem.textContent || "").trim();
+                appendText(listText ? `・${listText}` : "");
+              });
+            } else {
+              appendText(text);
+            }
+          });
+
+          if (items.length === 0 && documentContent.textContent.trim()) {
+            throw new Error("The shared Google document does not contain dated text entries.");
+          }
+          return items.filter((item) => item.title);
         }
 
         const model = JSON.parse(modelMatch[1]);
@@ -4667,7 +4721,7 @@
           pageContent.replaceChildren(pageTitle);
           const message = document.createElement("p");
           message.className = "coming-soon";
-          message.textContent = "文章を読み込めませんでした。ドキュメントの共有設定を確認してください。";
+          message.textContent = "文章を読み込めませんでした。通信状況を確認し、改善しない場合はドキュメントの共有設定をご確認ください。";
           pageContent.append(message);
         });
       }
