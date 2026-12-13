@@ -1314,7 +1314,8 @@
 
       .art-dialog-actions {
         display: flex;
-        justify-content: flex-end;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 0.75rem;
         margin-top: 1rem;
       }
@@ -3276,6 +3277,7 @@
           list.className = "cover-records";
 
           records.forEach((record) => {
+            const recordCategory = record.sourceCategory || category;
             const entry = document.createElement("article");
             entry.className = "cover-record";
 
@@ -3288,7 +3290,7 @@
             const metadata = document.createElement("ul");
             metadata.className = "cover-metadata";
             const fields = [{ label: "Title", value: record.title }];
-            category.displayFields.forEach(({ field, label }) => {
+            recordCategory.displayFields.forEach(({ field, label }) => {
               if (record[field]) {
                 fields.push({ label, value: record[field] });
               }
@@ -3304,27 +3306,27 @@
             information.append(publishDay, metadata);
             const actions = document.createElement("div");
             actions.className = "cover-actions";
-            if (category.searchField) {
+            if (recordCategory.searchField) {
               const searchButton = document.createElement("button");
               searchButton.className = "cover-search";
               searchButton.type = "button";
-              searchButton.textContent = category.id === "cover" || category.id === "vocaloid-cover"
+              searchButton.textContent = recordCategory.id === "cover" || recordCategory.id === "vocaloid-cover"
                 ? "SEARCH ORIGINAL"
                 : "SEARCH";
               searchButton.addEventListener("click", () => {
                 const searchUrl = new URL("https://www.google.com/search");
-                searchUrl.searchParams.set("q", `${record.title} ${record[category.searchField]}`.trim());
+                searchUrl.searchParams.set("q", `${record.title} ${record[recordCategory.searchField]}`.trim());
                 window.open(searchUrl.href, "_blank", "noopener,noreferrer");
               });
               actions.append(searchButton);
             }
-            if (category.downloadField && record[category.downloadField]) {
+            if (recordCategory.downloadField && record[recordCategory.downloadField]) {
               const downloadButton = document.createElement("button");
               downloadButton.className = "cover-search";
               downloadButton.type = "button";
               downloadButton.textContent = "DOWNLOAD";
               downloadButton.addEventListener("click", () => {
-                window.open(record[category.downloadField], "_blank", "noopener,noreferrer");
+                window.open(record[recordCategory.downloadField], "_blank", "noopener,noreferrer");
               });
               actions.append(downloadButton);
             }
@@ -3340,7 +3342,7 @@
               const iframe = document.createElement("iframe");
               iframe.className = "cover-video";
               iframe.src = `https://www.youtube.com/embed/${videoId}`;
-              const primaryCredit = category.displayFields[0];
+              const primaryCredit = recordCategory.displayFields[0];
               iframe.title = primaryCredit && record[primaryCredit.field]
                 ? `${record.title} - ${record[primaryCredit.field]} YouTube video`
                 : `${record.title} YouTube video`;
@@ -3362,7 +3364,7 @@
           return list;
         }
 
-        const categories = [
+        const sourceCategories = [
           {
             id: "cover",
             label: "cover",
@@ -3398,6 +3400,10 @@
             displayFields: [{ field: "generative_ai", label: "生成AI" }],
             downloadField: "download"
           }
+        ];
+        const categories = [
+          { id: "all", label: "ALL" },
+          ...sourceCategories
         ];
         const tablist = document.createElement("div");
         tablist.className = "biography-tabs";
@@ -3442,7 +3448,7 @@
           if (moveFocus) {
             tabs[selectedIndex].focus();
           }
-          if (category.csv) {
+          if (category.id === "all" || category.csv) {
             const loading = document.createElement("p");
             loading.className = "coming-soon";
             loading.textContent = `Loading ${category.label} information...`;
@@ -3459,11 +3465,38 @@
 
         async function loadBiographyRecords(target, requestVersion, category) {
           try {
-            const response = await fetch(category.csv, { cache: "no-store" });
-            if (!response.ok) {
-              throw new Error(`Biography CSV request failed with status ${response.status}`);
+            const fetchCategoryRecords = async (sourceCategory) => {
+              const response = await fetch(sourceCategory.csv, { cache: "no-store" });
+              if (!response.ok) {
+                throw new Error(`Biography CSV request failed with status ${response.status}`);
+              }
+              return parseBiographyCsv(await response.text(), sourceCategory)
+                .map((record) => ({ ...record, sourceCategory }));
+            };
+            let records;
+            if (category.id === "all") {
+              records = (await Promise.all(sourceCategories.map(fetchCategoryRecords))).flat();
+              const getDateKey = (value) => {
+                const compactDate = String(value).match(/^(\d{4})(\d{2})(\d{2})$/);
+                if (compactDate) {
+                  return compactDate[0];
+                }
+                const [year, month, day] = String(value).match(/\d+/g) || [];
+                return year && year.length === 4 && month && day
+                  ? `${year}${month.padStart(2, "0")}${day.padStart(2, "0")}`
+                  : "";
+              };
+              records.sort((first, second) => {
+                const firstDate = getDateKey(first.publish_day);
+                const secondDate = getDateKey(second.publish_day);
+                if (!firstDate || !secondDate) {
+                  return firstDate ? -1 : secondDate ? 1 : 0;
+                }
+                return secondDate.localeCompare(firstDate);
+              });
+            } else {
+              records = await fetchCategoryRecords(category);
             }
-            const records = parseBiographyCsv(await response.text(), category);
             if (requestVersion !== panelVersion) {
               return;
             }
@@ -3840,13 +3873,13 @@
           "スター数": "stars",
           "作成日": "created_at",
           "メモ(手入力)": "notes",
-          "最終確認": "last_checked"
+          "公開": "is_public"
         };
         const headers = rows.shift().map((header) => {
           const trimmedHeader = header.trim();
           return headerAliases[trimmedHeader] || trimmedHeader.toLowerCase();
         });
-        const requiredHeaders = ["repo_name", "detected_category", "manual_category"];
+        const requiredHeaders = ["repo_name", "detected_category", "manual_category", "is_public"];
         const missingHeaders = requiredHeaders.filter((header) => !headers.includes(header));
         if (missingHeaders.length > 0) {
           throw new Error(`APPLICATION spreadsheet CSV is missing required columns: ${missingHeaders.join(", ")}`);
@@ -3861,7 +3894,10 @@
             });
             return record;
           })
-          .filter((record) => record.repo_name && record.last_checked !== "GitHubで見つかりません")
+          .filter((record) =>
+            record.repo_name
+            && String(record.is_public).trim().toUpperCase() === "TRUE"
+          )
           .map((record) => {
             const category = record.manual_category || record.detected_category || "Other";
             const normalizeOptionalUrl = (value, label) => {
@@ -3888,7 +3924,7 @@
           });
       }
 
-      function createArtDialog() {
+      function createArtDialog(artwork) {
         const dialog = document.createElement("dialog");
         dialog.className = "art-dialog";
         dialog.setAttribute("aria-label", "Artwork preview");
@@ -3897,6 +3933,23 @@
         image.className = "art-dialog-image";
         const actions = document.createElement("div");
         actions.className = "art-dialog-actions";
+        actions.setAttribute("role", "group");
+        actions.setAttribute("aria-label", "Artwork controls");
+        const previousButton = document.createElement("button");
+        previousButton.className = "art-dialog-action";
+        previousButton.type = "button";
+        previousButton.textContent = "PREV";
+        previousButton.setAttribute("aria-label", "Previous image");
+        const nextButton = document.createElement("button");
+        nextButton.className = "art-dialog-action";
+        nextButton.type = "button";
+        nextButton.textContent = "NEXT";
+        nextButton.setAttribute("aria-label", "Next image");
+        const randomButton = document.createElement("button");
+        randomButton.className = "art-dialog-action";
+        randomButton.type = "button";
+        randomButton.textContent = "GACHA";
+        randomButton.setAttribute("aria-label", "Choose a random image");
         const downloadLink = document.createElement("a");
         downloadLink.className = "art-dialog-action";
         downloadLink.textContent = "DOWNLOAD IMAGE";
@@ -3914,15 +3967,39 @@
           }
         });
 
-        actions.append(downloadLink, closeButton);
+        let selectedIndex = 0;
+        const showArtwork = (index) => {
+          selectedIndex = (index + artwork.length) % artwork.length;
+          const item = artwork[selectedIndex];
+          image.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(item.fileId)}&sz=w2400`;
+          image.alt = item.fileName;
+          dialog.setAttribute("aria-label", `Artwork preview: ${item.fileName}`);
+          downloadLink.href = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(item.fileId)}`;
+          downloadLink.dataset.fileName = item.fileName;
+        };
+        previousButton.addEventListener("click", () => showArtwork(selectedIndex - 1));
+        nextButton.addEventListener("click", () => showArtwork(selectedIndex + 1));
+        randomButton.addEventListener("click", () => {
+          if (artwork.length === 1) {
+            showArtwork(0);
+            return;
+          }
+          let randomIndex = Math.floor(Math.random() * (artwork.length - 1));
+          if (randomIndex >= selectedIndex) {
+            randomIndex += 1;
+          }
+          showArtwork(randomIndex);
+        });
+
+        actions.append(previousButton, nextButton, randomButton, downloadLink, closeButton);
         dialog.append(image, actions);
-        return { dialog, image, downloadLink };
+        return { dialog, showArtwork };
       }
 
       function createArtGallery(artwork) {
         const gallery = document.createElement("div");
         gallery.className = "art-gallery";
-        const { dialog, image: dialogImage, downloadLink } = createArtDialog();
+        const { dialog, showArtwork } = createArtDialog(artwork);
         artwork.forEach((item) => {
           const figure = document.createElement("figure");
           figure.className = "art-item";
@@ -3937,11 +4014,7 @@
           image.addEventListener("error", () => image.classList.add("is-loaded"), { once: true });
           image.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(item.fileId)}&sz=w1200`;
           button.addEventListener("click", () => {
-            dialogImage.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(item.fileId)}&sz=w2400`;
-            dialogImage.alt = item.fileName;
-            dialog.setAttribute("aria-label", `Artwork preview: ${item.fileName}`);
-            downloadLink.href = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(item.fileId)}`;
-            downloadLink.dataset.fileName = item.fileName;
+            showArtwork(artwork.indexOf(item));
             dialog.showModal();
           });
           button.append(image);
