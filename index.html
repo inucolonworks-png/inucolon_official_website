@@ -7,8 +7,10 @@
     <meta name="description" content="inucolon's official site">
     <meta property="og:title" content="INUCOLON OFFICIAL WEB">
     <meta property="og:description" content="自称絶妙に怪しいサイト">
-    <meta property="og:image" content="./Source/card.jpeg">
+    <meta property="og:image" content="https://inucolonworks-png.github.io/inucolon_official_website/Source/card.jpeg">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://inucolonworks-png.github.io/inucolon_official_website/">
+    <meta name="twitter:card" content="summary_large_image">
     <title>inucolon official website</title>
     <link rel="icon" type="image/jpeg" href="./Source/favicon.jpeg">
     <style>
@@ -160,6 +162,22 @@
         background: #0c0a1a;
       }
 
+      :root[data-theme="SECRET"] {
+        --page-text: #fff3ff;
+        --muted-text: #d7c6ec;
+        --accent-text: #ffe8ff;
+        --hover-text: #ffb6e8;
+        --clock-cyan: #a9f6ff;
+        --clock-lilac: #efadff;
+        --line-color: rgb(236 191 255 / 24%);
+        --border-color: rgb(236 191 255 / 22%);
+        --panel-bg: rgb(22 9 39 / 94%);
+        --control-bg: rgb(30 12 48 / 82%);
+        --page-background: radial-gradient(circle at 50% 18%, #45205e 0%, transparent 40%), linear-gradient(145deg, #090512 0%, #1b102d 55%, #071627 100%);
+        color-scheme: dark;
+        background: #090512;
+      }
+
       * {
         box-sizing: border-box;
       }
@@ -169,6 +187,13 @@
         min-height: 100vh;
         margin: 0;
         animation: page-fade-in 700ms ease both;
+        text-shadow: 0 0 4px rgb(0 0 0 / 100%), 0 0 9px rgb(0 0 0 / 95%), 0 0 15px rgb(0 0 0 / 85%);
+      }
+
+      body.is-document-hidden *,
+      body.is-document-hidden *::before,
+      body.is-document-hidden *::after {
+        animation-play-state: paused !important;
       }
 
       body.is-menu-expanded {
@@ -182,6 +207,72 @@
 
         to {
           opacity: 1;
+        }
+      }
+
+      @keyframes konami-starfall {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, -8vh, 0) rotate(0deg) scale(0.5);
+        }
+
+        12% {
+          opacity: 1;
+        }
+
+        100% {
+          opacity: 0;
+          transform: translate3d(var(--star-drift), 110vh, 0) rotate(540deg) scale(1.15);
+        }
+      }
+
+      @keyframes dog-spin {
+        0% {
+          transform: rotate(0);
+        }
+
+        65% {
+          transform: rotate(410deg) scale(1.15);
+        }
+
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes dog-bark-pop {
+        0% {
+          opacity: 0;
+          transform: translateY(0.4rem) scale(0.8);
+        }
+
+        18%,
+        72% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+
+        100% {
+          opacity: 0;
+          transform: translateY(-0.3rem) scale(0.95);
+        }
+      }
+
+      @keyframes gacha-ssr-flash {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.5) rotate(-8deg);
+        }
+
+        18%,
+        68% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1) rotate(0);
+        }
+
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(1.2) rotate(6deg);
         }
       }
 
@@ -232,6 +323,99 @@
         background: var(--page-background);
       }
 
+      :root[data-time-of-day="morning"] .site-shell {
+        background: linear-gradient(145deg, rgb(255 190 120 / 15%), transparent 62%), var(--page-background);
+      }
+
+      :root[data-time-of-day="day"] .site-shell {
+        background: linear-gradient(145deg, rgb(104 185 255 / 11%), transparent 62%), var(--page-background);
+      }
+
+      :root[data-time-of-day="evening"] .site-shell {
+        background: linear-gradient(145deg, rgb(255 130 116 / 15%), transparent 62%), var(--page-background);
+      }
+
+      :root[data-time-of-day="night"] .site-shell {
+        background: linear-gradient(145deg, rgb(111 91 206 / 16%), transparent 62%), var(--page-background);
+      }
+
+      .time-greeting {
+        position: fixed;
+        z-index: 5;
+        top: 0.8rem;
+        left: 50%;
+        max-width: calc(100vw - 11rem);
+        margin: 0;
+        color: var(--muted-text);
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-align: center;
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+
+      .easter-egg-toast {
+        position: fixed;
+        z-index: 10001;
+        right: 1.25rem;
+        bottom: 4.25rem;
+        padding: 0.7rem 1rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        color: var(--accent-text);
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
+        pointer-events: none;
+        animation: dog-bark-pop 2200ms ease both;
+      }
+
+      .dog-bark {
+        position: fixed;
+        z-index: 11;
+        top: 4.8rem;
+        left: calc(var(--sidebar-space) + 0.5rem);
+        padding: 0.45rem 0.7rem;
+        border: 1px solid var(--border-color);
+        border-radius: 0.75rem;
+        background: var(--panel-bg);
+        color: var(--accent-text);
+        font-weight: 700;
+        pointer-events: none;
+        animation: dog-bark-pop 1100ms ease both;
+      }
+
+      .wordmark-dog.is-reacting {
+        animation: dog-spin 750ms ease;
+      }
+
+      .konami-star {
+        position: fixed;
+        z-index: 5;
+        top: -8vh;
+        color: var(--clock-cyan);
+        font-size: clamp(1rem, 2vw, 1.8rem);
+        text-shadow: 0 0 8px currentColor, 0 0 18px var(--clock-lilac);
+        pointer-events: none;
+        animation: konami-starfall var(--fall-duration, 1.8s) ease-in forwards;
+      }
+
+      .gacha-ssr-effect {
+        position: fixed;
+        z-index: 10002;
+        top: 50%;
+        left: 50%;
+        color: #fff1a8;
+        font-size: clamp(2.5rem, 10vw, 6rem);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        line-height: 1;
+        text-align: center;
+        text-shadow: 0 0 10px #fff, 0 0 28px #ffd65a, 0 0 56px #ff8f5a;
+        white-space: nowrap;
+        pointer-events: none;
+        animation: gacha-ssr-flash 1500ms ease both;
+      }
+
       .armillary-clock {
         position: fixed;
         z-index: -1;
@@ -245,6 +429,37 @@
         pointer-events: none;
         user-select: none;
         transition: opacity 320ms ease;
+      }
+
+      .clock-digital-time {
+        opacity: 0;
+        transition: opacity 320ms ease;
+      }
+
+      body.is-clock-focus .clock-digital-time {
+        opacity: 1;
+      }
+
+      .clock-digital-time rect {
+        fill: var(--panel-bg);
+        fill-opacity: 0.94;
+        stroke: var(--hover-text);
+        stroke-opacity: 0.5;
+        stroke-width: 1;
+      }
+
+      .clock-digital-time text {
+        fill: var(--accent-text);
+        font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+        font-size: 23px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        paint-order: stroke;
+        stroke: var(--panel-bg);
+        stroke-linejoin: round;
+        stroke-width: 2px;
+        text-anchor: middle;
+        dominant-baseline: middle;
       }
 
       .sky-effects {
@@ -268,7 +483,7 @@
         font-family: Arial, Helvetica, sans-serif;
         line-height: 1;
         opacity: 0.14;
-        text-shadow: 0 0 7px currentColor;
+        text-shadow: 0 0 4px rgb(0 0 0 / 100%), 0 0 9px rgb(0 0 0 / 95%), 0 0 15px rgb(0 0 0 / 85%), 0 0 7px currentColor;
         animation: sky-star-twinkle var(--twinkle-duration, 4s) ease-in-out var(--twinkle-delay, 0s) infinite;
         will-change: opacity, transform;
       }
@@ -286,7 +501,7 @@
         font-size: clamp(0.8rem, 1.3vw, 1.1rem);
         line-height: 1;
         opacity: 0;
-        text-shadow: 0 0 8px currentColor;
+        text-shadow: 0 0 4px rgb(0 0 0 / 100%), 0 0 9px rgb(0 0 0 / 95%), 0 0 15px rgb(0 0 0 / 85%), 0 0 8px currentColor;
         animation: shooting-star-flight 1300ms linear forwards;
       }
 
@@ -330,6 +545,10 @@
 
       .armillary-ring--vertical {
         animation-duration: 150s;
+      }
+
+      .armillary-clock.is-timezone-changing .armillary-ring {
+        animation-duration: 600ms;
       }
 
       .clock-engraving {
@@ -493,6 +712,39 @@
         cursor: pointer;
         box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
         transition: border-color 180ms ease, color 180ms ease;
+      }
+
+      .clock-timezone-control {
+        position: fixed;
+        z-index: 11;
+        top: clamp(4.5rem, 9vh, 6rem);
+        right: clamp(1rem, 3vw, 2rem);
+        display: grid;
+        width: min(18rem, calc(100vw - 2rem));
+        gap: 0.45rem;
+        padding: 0.75rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        color: var(--muted-text);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+      }
+
+      .clock-timezone-control[hidden] {
+        display: none;
+      }
+
+      .clock-timezone-control select {
+        width: 100%;
+        min-width: 0;
+        padding: 0.6rem;
+        border: 1px solid var(--border-color);
+        border-radius: 0;
+        background: var(--control-bg);
+        color: var(--accent-text);
+        font: inherit;
+        letter-spacing: normal;
       }
 
       .eco-mode-toggle {
@@ -673,6 +925,7 @@
         background: var(--panel-bg);
         backdrop-filter: blur(14px);
         transition: width 220ms ease, padding 220ms ease;
+        text-shadow: none;
       }
 
       .side-menu-header {
@@ -1202,6 +1455,10 @@
         opacity: 1;
       }
 
+      .slideshow-image.is-error {
+        display: none;
+      }
+
       .page-content h1 {
         margin: 0 0 2rem;
         font-size: clamp(2.4rem, 7vw, 4rem);
@@ -1524,6 +1781,10 @@
         white-space: pre-line;
       }
 
+      .news-detail .news-video-container {
+        margin-top: 0.75rem;
+      }
+
       .news-detail-actions {
         display: flex;
         flex-wrap: wrap;
@@ -1578,6 +1839,14 @@
       .contact-form {
         display: grid;
         gap: 1.4rem;
+      }
+
+      .contact-honeypot {
+        position: absolute;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
       }
 
       .contact-panels {
@@ -1710,6 +1979,16 @@
         .content-layout.is-home {
           grid-template-columns: 1fr;
         }
+
+        .time-greeting {
+          top: 3.75rem;
+          max-width: calc(100vw - 2rem);
+        }
+
+        .easter-egg-toast {
+          right: 0.75rem;
+          bottom: 4.25rem;
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1745,6 +2024,17 @@
 
         .shooting-star {
           display: none;
+        }
+
+        .konami-star {
+          display: none;
+        }
+
+        .wordmark-dog.is-reacting,
+        .easter-egg-toast,
+        .dog-bark,
+        .gacha-ssr-effect {
+          animation: none;
         }
       }
     </style>
@@ -1831,6 +2121,10 @@
         </g>
         <circle cx="300" cy="300" r="7" fill="var(--panel-bg)" stroke="var(--hover-text)" stroke-width="1" opacity="0.8" />
         <circle cx="300" cy="300" r="2.5" fill="var(--hover-text)" opacity="0.85" />
+        <g class="clock-digital-time" aria-hidden="true">
+          <rect x="212" y="381" width="176" height="46" rx="5" />
+          <text id="clock-digital-time" x="300" y="404">00:00:00</text>
+        </g>
       </svg>
       <aside class="side-menu" id="side-menu" aria-label="Site menu">
         <div class="side-menu-header">
@@ -1912,6 +2206,10 @@
         <path d="m6 6 12 12M18 6 6 18" />
       </svg>
     </button>
+    <label class="clock-timezone-control" id="clock-timezone-control" hidden>
+      時計のタイムゾーン
+      <select id="clock-timezone-select" aria-label="時計のタイムゾーン"></select>
+    </label>
     <button class="eco-mode-toggle" id="eco-mode-toggle" type="button" aria-label="エコモードを有効化" aria-pressed="false" title="エコモードを有効化">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M19.5 4.5c-7.9.4-13.2 3.6-13.2 9.1 0 3.1 2.2 5.2 5.2 5.2 5.3 0 8-5.8 8-14.3Z" />
@@ -1923,25 +2221,19 @@
       <span class="furigana-toggle__label" aria-hidden="true">ルビ</span>
     </button>
     <script>
-      const newsItems = [
-        {
-          id: "20270101",
-          date: "2027/01/01",
-          title: "INUCOLON OFFICIAL WEBSITEを公開!!",
-          body: [
-            "INUCOLON OFFICIAL WEBSITEを公開いたしました！",
-            "Visual Studio CodeにてAIを活用したお手製のサイトとなっております。",
-            "クラウドプラットフォームを利用した運用も将来的に検討しておりますが、",
-            "一先ずGitHub Pagesを利用した形で当面の間は公開させていただきます。",
-            "活動から趣味まで、様々なコンテンツをほそぼそとでも公開できればと思っております。",
-            "生暖か～い目で見守ってくださいませ(*ﾉω・*)ﾃﾍ"
-          ]
-        }
-      ];
+      const newsDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vRchtK_i4bYHKCutB5ruMfAeN0UBm7aZwh9bwoJcbvDhlr_D7NsM95C-21Zp5xY_22LyQ-Ai-sZo8Bu/pub";
+      let newsItems = null;
+      let newsItemsPromise = null;
       const textDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vTC9o99c9iqn71URHUMzSnQThwBljIYWA_WoyYGtD80Eos0WFjBE5ijoXoM7TJucK_c50CnP6nxRW-Y/pub";
       let textItems = null;
       let textItemsPromise = null;
       let textRenderVersion = 0;
+      const tokyoDateFormatter = new Intl.DateTimeFormat("en", {
+        timeZone: "Asia/Tokyo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      });
       const newsFromAiDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vTtgBUTDA2dg3fh_fwiDmota6yFS86beMhKLgrFCtRhsyHgEs1mXSieDKf76BSOLY8CN0bJPN-sYX6z/pub";
       let newsFromAiCategories = [];
       let newsFromAiItems = null;
@@ -1978,9 +2270,11 @@
 
       function initClockFocusToggle() {
         const toggle = document.querySelector("#clock-view-toggle");
+        const timeZoneControl = document.querySelector("#clock-timezone-control");
         toggle.addEventListener("click", () => {
           const isActive = !document.body.classList.contains("is-clock-focus");
           document.body.classList.toggle("is-clock-focus", isActive);
+          timeZoneControl.hidden = !isActive;
           toggle.setAttribute("aria-pressed", String(isActive));
           toggle.setAttribute("aria-label", isActive ? "コンテンツを表示" : "時計だけを表示");
           toggle.title = isActive ? "コンテンツを表示" : "時計だけを表示";
@@ -2040,13 +2334,13 @@
         }
 
         function scheduleShootingStar(delay) {
-          if (reducedMotion.matches || document.body.classList.contains("is-eco-mode")) {
+          if (document.hidden || reducedMotion.matches || document.body.classList.contains("is-eco-mode")) {
             return;
           }
 
           shootingStarTimer = window.setTimeout(() => {
             shootingStarTimer = 0;
-            if (reducedMotion.matches || document.body.classList.contains("is-eco-mode")) {
+            if (document.hidden || reducedMotion.matches || document.body.classList.contains("is-eco-mode")) {
               return;
             }
 
@@ -2071,6 +2365,14 @@
           }
         });
 
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            stopShootingStars();
+          } else {
+            scheduleShootingStar(1800 + Math.random() * 2500);
+          }
+        });
+
         scheduleShootingStar(1800 + Math.random() * 2500);
       }
 
@@ -2086,6 +2388,251 @@
             detail: { enabled: isActive }
           }));
         });
+      }
+
+      function showEasterEggToast(messageText) {
+        const toast = document.createElement("div");
+        toast.className = "easter-egg-toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        toast.textContent = messageText;
+        document.body.append(toast);
+        window.setTimeout(() => toast.remove(), 2200);
+      }
+
+      function tryPlaySsrGachaEffect() {
+        if (document.body.classList.contains("is-eco-mode") || Math.random() >= 0.01) {
+          return;
+        }
+        const effect = document.createElement("div");
+        effect.className = "gacha-ssr-effect";
+        effect.setAttribute("role", "status");
+        effect.setAttribute("aria-live", "polite");
+        effect.textContent = "✦ SSR ✦";
+        document.body.append(effect);
+        window.setTimeout(() => effect.remove(), 1500);
+      }
+
+      function initTabTitleEffect() {
+        const originalTitle = document.title;
+        let restoreTitleTimer = 0;
+        let hasBeenHidden = document.hidden;
+
+        function restoreTitle() {
+          window.clearTimeout(restoreTitleTimer);
+          restoreTitleTimer = 0;
+          document.title = originalTitle;
+        }
+
+        function updateTitle() {
+          window.clearTimeout(restoreTitleTimer);
+          restoreTitleTimer = 0;
+          if (document.body.classList.contains("is-eco-mode")) {
+            restoreTitle();
+            return;
+          }
+          if (document.hidden) {
+            hasBeenHidden = true;
+            document.title = "…どこ行くの？";
+            return;
+          }
+          if (!hasBeenHidden) {
+            restoreTitle();
+            return;
+          }
+          hasBeenHidden = false;
+          document.title = "おかえり";
+          restoreTitleTimer = window.setTimeout(restoreTitle, 2500);
+        }
+
+        document.addEventListener("visibilitychange", updateTitle);
+        window.addEventListener("eco-mode-change", (event) => {
+          if (event.detail.enabled) {
+            restoreTitle();
+          } else if (document.hidden) {
+            updateTitle();
+          }
+        });
+      }
+
+      function initTimeOfDayEffects() {
+        const greeting = document.createElement("p");
+        greeting.className = "time-greeting";
+        greeting.hidden = true;
+        greeting.setAttribute("aria-live", "polite");
+        document.body.append(greeting);
+        let updateTimer = 0;
+
+        function updateTimeOfDay() {
+          window.clearTimeout(updateTimer);
+          updateTimer = 0;
+          if (document.hidden || document.body.classList.contains("is-eco-mode")) {
+            document.documentElement.removeAttribute("data-time-of-day");
+            greeting.hidden = true;
+            return;
+          }
+
+          const now = new Date();
+          const hour = now.getHours();
+          let period;
+          let message;
+          if (hour < 5 || hour >= 22) {
+            period = "night";
+            message = "まだ起きてるの？";
+          } else if (hour < 11) {
+            period = "morning";
+            message = "おはようございます。";
+          } else if (hour < 17) {
+            period = "day";
+            message = "こんにちは。";
+          } else {
+            period = "evening";
+            message = "こんばんは。";
+          }
+          document.documentElement.dataset.timeOfDay = period;
+          greeting.textContent = message;
+          greeting.hidden = false;
+          updateTimer = window.setTimeout(
+            updateTimeOfDay,
+            3600000 - now.getMinutes() * 60000 - now.getSeconds() * 1000 - now.getMilliseconds()
+          );
+        }
+
+        document.addEventListener("visibilitychange", updateTimeOfDay);
+        window.addEventListener("eco-mode-change", updateTimeOfDay);
+        updateTimeOfDay();
+      }
+
+      function initEasterEggs() {
+        const konamiSequence = [
+          "ArrowUp",
+          "ArrowUp",
+          "ArrowDown",
+          "ArrowDown",
+          "ArrowLeft",
+          "ArrowRight",
+          "ArrowLeft",
+          "ArrowRight",
+          "b",
+          "a"
+        ];
+        const dogIcon = document.querySelector(".side-menu .wordmark-dog");
+        let keyProgress = 0;
+        let dogTapCount = 0;
+        let dogTapResetTimer = 0;
+
+        function triggerKonamiReward() {
+          const root = document.documentElement;
+          const isSecretThemeActive = root.dataset.theme === "SECRET";
+          if (isSecretThemeActive) {
+            root.removeAttribute("data-theme");
+          } else {
+            root.dataset.theme = "SECRET";
+          }
+
+          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            for (let index = 0; index < 32; index += 1) {
+              const star = document.createElement("span");
+              star.className = "konami-star";
+              star.setAttribute("aria-hidden", "true");
+              star.textContent = "✦";
+              star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+              star.style.setProperty("--star-drift", `${(-80 + Math.random() * 160).toFixed(0)}px`);
+              star.style.setProperty("--fall-duration", `${(1.4 + Math.random() * 1.2).toFixed(2)}s`);
+              star.addEventListener("animationend", () => star.remove(), { once: true });
+              document.body.append(star);
+            }
+          }
+
+          showEasterEggToast(isSecretThemeActive ? "隠しテーマを戻しました。" : "隠しテーマ解禁！");
+        }
+
+        document.addEventListener("keydown", (event) => {
+          if (document.body.classList.contains("is-eco-mode")) {
+            keyProgress = 0;
+            return;
+          }
+          if (
+            event.target instanceof HTMLElement
+            && event.target.closest("input, textarea, select, [contenteditable='true']")
+          ) {
+            keyProgress = 0;
+            return;
+          }
+
+          const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+          if (key === konamiSequence[keyProgress]) {
+            keyProgress += 1;
+            if (keyProgress === konamiSequence.length) {
+              keyProgress = 0;
+              event.preventDefault();
+              triggerKonamiReward();
+            }
+          } else {
+            keyProgress = key === konamiSequence[0] ? 1 : 0;
+          }
+        });
+
+        dogIcon.addEventListener("click", (event) => {
+          if (document.body.classList.contains("is-eco-mode")) {
+            dogTapCount = 0;
+            return;
+          }
+          dogTapCount += 1;
+          window.clearTimeout(dogTapResetTimer);
+          dogTapResetTimer = window.setTimeout(() => {
+            dogTapCount = 0;
+          }, 4000);
+          if (dogTapCount < 10) {
+            return;
+          }
+
+          event.preventDefault();
+          dogTapCount = 0;
+          window.clearTimeout(dogTapResetTimer);
+          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!reducedMotion) {
+            dogIcon.classList.remove("is-reacting");
+            void dogIcon.offsetWidth;
+            dogIcon.classList.add("is-reacting");
+            window.setTimeout(() => dogIcon.classList.remove("is-reacting"), 800);
+          }
+          const bark = document.createElement("span");
+          bark.className = "dog-bark";
+          bark.setAttribute("aria-live", "polite");
+          bark.textContent = "わん！";
+          document.body.append(bark);
+          window.setTimeout(() => bark.remove(), 1200);
+        });
+
+        window.addEventListener("eco-mode-change", (event) => {
+          const notFoundMessage = document.querySelector(".not-found-message");
+          if (notFoundMessage) {
+            notFoundMessage.textContent = event.detail.enabled
+              ? "指定されたページが見つかりませんでした。"
+              : "そのページ、時計の針にも見つけられなかったみたい。";
+          }
+          if (!event.detail.enabled) {
+            return;
+          }
+          keyProgress = 0;
+          dogTapCount = 0;
+          window.clearTimeout(dogTapResetTimer);
+          if (document.documentElement.dataset.theme === "SECRET") {
+            document.documentElement.removeAttribute("data-theme");
+          }
+          document.querySelectorAll(".konami-star, .easter-egg-toast, .gacha-ssr-effect, .dog-bark")
+            .forEach((element) => element.remove());
+          dogIcon.classList.remove("is-reacting");
+        });
+      }
+
+      function initConsoleMessage() {
+        if (document.body.classList.contains("is-eco-mode")) {
+          return;
+        }
+        console.info("%cここまで見に来るとは…", "color: #c9bae9; font-size: 14px; font-weight: bold;");
+        console.info("時計の裏側へようこそ。");
       }
 
       function initFuriganaToggle() {
@@ -2353,6 +2900,67 @@
       }
 
       function initArmillaryClock() {
+        const timeZoneSelect = document.querySelector("#clock-timezone-select");
+        const localTimeZone = new Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        const fallbackTimeZones = [
+          "Africa/Cairo",
+          "America/Anchorage",
+          "America/Chicago",
+          "America/Denver",
+          "America/Los_Angeles",
+          "America/Mexico_City",
+          "America/New_York",
+          "America/Sao_Paulo",
+          "Asia/Bangkok",
+          "Asia/Dubai",
+          "Asia/Hong_Kong",
+          "Asia/Kolkata",
+          "Asia/Seoul",
+          "Asia/Shanghai",
+          "Asia/Singapore",
+          "Asia/Tokyo",
+          "Australia/Perth",
+          "Australia/Sydney",
+          "Europe/Berlin",
+          "Europe/London",
+          "Europe/Moscow",
+          "Europe/Paris",
+          "Pacific/Auckland",
+          "UTC"
+        ];
+        const availableTimeZones = typeof Intl.supportedValuesOf === "function"
+          ? Intl.supportedValuesOf("timeZone")
+          : fallbackTimeZones;
+        const timeZones = Array.from(new Set([localTimeZone, ...availableTimeZones, "UTC"]));
+        const timeZoneNameLocale = document.documentElement.lang || navigator.language;
+        const timeZoneNames = new Map();
+        timeZones.forEach((timeZone) => {
+          const formatter = new Intl.DateTimeFormat(timeZoneNameLocale, {
+            timeZone,
+            timeZoneName: "longGeneric"
+          });
+          const name = formatter.formatToParts(new Date())
+            .find((part) => part.type === "timeZoneName")?.value;
+          timeZoneNames.set(timeZone, name || timeZone);
+          const option = document.createElement("option");
+          option.value = timeZone;
+          option.textContent = timeZone === localTimeZone
+            ? `現地 — ${name || timeZone} (${timeZone})`
+            : `${name || timeZone} (${timeZone})`;
+          timeZoneSelect.append(option);
+        });
+
+        let selectedTimeZone = localTimeZone;
+        try {
+          const storedTimeZone = window.sessionStorage.getItem("armillary-clock-time-zone");
+          if (storedTimeZone && timeZones.includes(storedTimeZone)) {
+            selectedTimeZone = storedTimeZone;
+          }
+        } catch (error) {
+          console.warn("Unable to restore the clock time zone for this tab.", error);
+        }
+        timeZoneSelect.value = selectedTimeZone;
+
         const tickMarks = document.querySelector("#clock-ticks");
         const hands = {
           hour: document.querySelector("#clock-hour-hand"),
@@ -2383,7 +2991,16 @@
         createTickRing(document.querySelector("#clock-subdial-hours-ticks"), 355, 335, 12, 24, 3, 5);
 
         const clock = document.querySelector("#armillary-clock");
+        const digitalTime = document.querySelector("#clock-digital-time");
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const handCenters = {
+          hour: "300 300",
+          minute: "300 300",
+          second: "300 300",
+          subdialSeconds: "300 245",
+          subdialMinutes: "245 335",
+          subdialHours: "355 335"
+        };
         const subdials = {
           seconds: document.querySelector("#clock-subdial-seconds"),
           minutes: document.querySelector("#clock-subdial-minutes"),
@@ -2393,6 +3010,21 @@
         let lastObservedMinute = null;
         let lastObservedHour = null;
         let lastObservedHalfDay = null;
+        let lastHandAngles = null;
+        let timezoneTransition = null;
+        let timezoneAnimationTimer = 0;
+        let cachedClockSecond = -1;
+        let cachedClockParts = null;
+        let clockPartsFormatter = new Intl.DateTimeFormat("en", {
+          timeZone: selectedTimeZone,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hourCycle: "h23"
+        });
         let scheduledClockFrame = 0;
         let scheduledClockTimeout = 0;
 
@@ -2410,7 +3042,7 @@
           }
         }
 
-        window.addEventListener("eco-mode-change", (event) => {
+        function cancelScheduledClockUpdate() {
           if (scheduledClockFrame) {
             window.cancelAnimationFrame(scheduledClockFrame);
             scheduledClockFrame = 0;
@@ -2419,7 +3051,83 @@
             window.clearTimeout(scheduledClockTimeout);
             scheduledClockTimeout = 0;
           }
+        }
+
+        function getClockParts(date) {
+          const currentSecond = Math.floor(date.getTime() / 1000);
+          if (currentSecond !== cachedClockSecond) {
+            const values = {};
+            clockPartsFormatter.formatToParts(date).forEach((part) => {
+              if (part.type !== "literal") {
+                values[part.type] = Number(part.value);
+              }
+            });
+            cachedClockParts = values;
+            cachedClockSecond = currentSecond;
+          }
+          return cachedClockParts;
+        }
+
+        function startTimezoneChangeAnimation() {
+          window.clearTimeout(timezoneAnimationTimer);
+          timezoneAnimationTimer = 0;
+          if (reducedMotion.matches || document.body.classList.contains("is-eco-mode")) {
+            timezoneTransition = null;
+            clock.classList.remove("is-timezone-changing");
+            return;
+          }
+
+          timezoneTransition = {
+            startedAt: performance.now(),
+            startAngles: lastHandAngles ? { ...lastHandAngles } : null
+          };
+          clock.classList.add("is-timezone-changing");
+          timezoneAnimationTimer = window.setTimeout(() => {
+            timezoneTransition = null;
+            clock.classList.remove("is-timezone-changing");
+            timezoneAnimationTimer = 0;
+          }, 1800);
+        }
+
+        timeZoneSelect.addEventListener("change", () => {
+          if (timeZoneSelect.value === selectedTimeZone) {
+            return;
+          }
+
+          selectedTimeZone = timeZoneSelect.value;
+          clockPartsFormatter = new Intl.DateTimeFormat("en", {
+            timeZone: selectedTimeZone,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hourCycle: "h23"
+          });
+          cachedClockSecond = -1;
+          lastAnnouncedSecond = -1;
+          lastObservedMinute = null;
+          lastObservedHour = null;
+          lastObservedHalfDay = null;
+          try {
+            window.sessionStorage.setItem("armillary-clock-time-zone", selectedTimeZone);
+          } catch (error) {
+            console.warn("Unable to save the clock time zone for this tab.", error);
+          }
+
+          startTimezoneChangeAnimation();
+          cancelScheduledClockUpdate();
+          updateClock();
+        });
+
+        window.addEventListener("eco-mode-change", (event) => {
+          cancelScheduledClockUpdate();
           if (event.detail.enabled) {
+            window.clearTimeout(timezoneAnimationTimer);
+            timezoneAnimationTimer = 0;
+            timezoneTransition = null;
+            clock.classList.remove("is-timezone-changing");
             Object.values(subdials).forEach((subdial) => {
               subdial.classList.remove("is-glint");
             });
@@ -2428,6 +3136,9 @@
         });
 
         function scheduleClockUpdate() {
+          if (document.hidden) {
+            return;
+          }
           if (reducedMotion.matches || document.body.classList.contains("is-eco-mode")) {
             scheduledClockTimeout = window.setTimeout(updateClock, 1000);
           } else {
@@ -2439,50 +3150,83 @@
           scheduledClockFrame = 0;
           scheduledClockTimeout = 0;
           const now = new Date();
-          const hours = now.getHours() % 12;
-          const minutes = now.getMinutes();
-          const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
-          const elapsedMinutes = minutes + seconds / 60;
+          const parts = getClockParts(now);
+          const hours = parts.hour % 12;
+          const seconds = parts.second + now.getMilliseconds() / 1000;
+          const elapsedMinutes = parts.minute + seconds / 60;
           const elapsedHours = hours + elapsedMinutes / 60;
-          hands.hour.setAttribute("transform", `rotate(${elapsedHours * 30} 300 300)`);
-          hands.minute.setAttribute("transform", `rotate(${elapsedMinutes * 6} 300 300)`);
-          hands.second.setAttribute("transform", `rotate(${seconds * 6} 300 300)`);
-          hands.subdialSeconds.setAttribute("transform", `rotate(${seconds * 6} 300 245)`);
-          hands.subdialMinutes.setAttribute("transform", `rotate(${elapsedMinutes * 6} 245 335)`);
-          hands.subdialHours.setAttribute("transform", `rotate(${elapsedHours * 30} 355 335)`);
+          const targetAngles = {
+            hour: elapsedHours * 30,
+            minute: elapsedMinutes * 6,
+            second: seconds * 6,
+            subdialSeconds: seconds * 6,
+            subdialMinutes: elapsedMinutes * 6,
+            subdialHours: elapsedHours * 30
+          };
+          let displayedAngles = targetAngles;
+          if (timezoneTransition) {
+            if (reducedMotion.matches || document.body.classList.contains("is-eco-mode")) {
+              timezoneTransition = null;
+              clock.classList.remove("is-timezone-changing");
+            } else {
+              const progress = Math.min(1, (performance.now() - timezoneTransition.startedAt) / 1600);
+              if (progress >= 1 || !timezoneTransition.startAngles) {
+                timezoneTransition = null;
+              } else {
+                const easedProgress = 1 - Math.pow(1 - progress, 3);
+                displayedAngles = {};
+                Object.keys(targetAngles).forEach((handName) => {
+                  const startAngle = timezoneTransition.startAngles[handName] ?? targetAngles[handName];
+                  const shortestDelta = ((targetAngles[handName] - startAngle + 540) % 360) - 180;
+                  displayedAngles[handName] = startAngle + (shortestDelta + 720) * easedProgress;
+                });
+              }
+            }
+          }
+          Object.keys(displayedAngles).forEach((handName) => {
+            hands[handName].setAttribute(
+              "transform",
+              `rotate(${displayedAngles[handName]} ${handCenters[handName]})`
+            );
+          });
+          lastHandAngles = { ...displayedAngles };
 
-          if (now.getSeconds() !== lastAnnouncedSecond) {
-            lastAnnouncedSecond = now.getSeconds();
+          if (parts.second !== lastAnnouncedSecond) {
+            lastAnnouncedSecond = parts.second;
+            const formattedDigitalTime = [parts.hour, parts.minute, parts.second]
+              .map((part) => String(part).padStart(2, "0"))
+              .join(":");
+            digitalTime.textContent = formattedDigitalTime;
             clock.setAttribute(
               "aria-label",
-              `Local time: ${new Intl.DateTimeFormat(undefined, { timeStyle: "medium" }).format(now)}`
+              `Time in ${timeZoneNames.get(selectedTimeZone)}: ${formattedDigitalTime}`
             );
 
             const dateKey = [
-              now.getFullYear(),
-              now.getMonth(),
-              now.getDate()
+              parts.year,
+              parts.month,
+              parts.day
             ].join("-");
-            const minuteKey = `${dateKey}-${now.getHours()}-${now.getMinutes()}-${now.getTimezoneOffset()}`;
+            const minuteKey = `${dateKey}-${parts.hour}-${parts.minute}`;
             if (minuteKey !== lastObservedMinute) {
               lastObservedMinute = minuteKey;
-              if (now.getSeconds() <= 1) {
+              if (parts.second <= 1) {
                 glintSubdial(subdials.seconds);
               }
             }
 
-            const hourKey = `${dateKey}-${now.getHours()}-${now.getTimezoneOffset()}`;
+            const hourKey = `${dateKey}-${parts.hour}`;
             if (hourKey !== lastObservedHour) {
               lastObservedHour = hourKey;
-              if (now.getMinutes() === 0 && now.getSeconds() <= 1) {
+              if (parts.minute === 0 && parts.second <= 1) {
                 glintSubdial(subdials.minutes);
               }
             }
 
-            const halfDayKey = `${dateKey}-${Math.floor(now.getHours() / 12)}`;
+            const halfDayKey = `${dateKey}-${Math.floor(parts.hour / 12)}`;
             if (halfDayKey !== lastObservedHalfDay) {
               lastObservedHalfDay = halfDayKey;
-              if (now.getHours() % 12 === 0 && now.getMinutes() === 0 && now.getSeconds() <= 1) {
+              if (parts.hour % 12 === 0 && parts.minute === 0 && parts.second <= 1) {
                 glintSubdial(subdials.hours);
               }
             }
@@ -2490,6 +3234,14 @@
 
           scheduleClockUpdate();
         }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            cancelScheduledClockUpdate();
+          } else {
+            updateClock();
+          }
+        });
 
         updateClock();
       }
@@ -2518,6 +3270,154 @@
         });
 
         return list;
+      }
+
+      function getTokyoDateKey(date = new Date()) {
+        const parts = {};
+        tokyoDateFormatter.formatToParts(date).forEach(({ type, value }) => {
+          if (type !== "literal") {
+            parts[type] = value;
+          }
+        });
+        return `${parts.year}${parts.month}${parts.day}`;
+      }
+
+      function filterPublishedItems(items) {
+        const todayDateKey = getTokyoDateKey();
+        return items.filter((item) => item.dateKey <= todayDateKey);
+      }
+
+      function getYoutubeVideoId(value) {
+        let url;
+        try {
+          url = new URL(value);
+        } catch {
+          return null;
+        }
+
+        if (url.protocol !== "https:") {
+          return null;
+        }
+
+        const host = url.hostname.toLowerCase();
+        let videoId = null;
+        if (host === "youtu.be") {
+          videoId = url.pathname.split("/").filter(Boolean)[0];
+        } else if (
+          ["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)
+        ) {
+          if (url.pathname === "/watch") {
+            videoId = url.searchParams.get("v");
+          } else {
+            const pathMatch = url.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]+)/);
+            videoId = pathMatch ? pathMatch[1] : null;
+          }
+        }
+
+        return videoId && /^[A-Za-z0-9_-]{11}$/.test(videoId) ? videoId : null;
+      }
+
+      function parseNewsDocument(html) {
+        const parsedDocument = new DOMParser().parseFromString(html, "text/html");
+        const documentContent = parsedDocument.querySelector(".doc-content");
+        if (!documentContent) {
+          throw new Error("The shared NEWS document does not expose its text data.");
+        }
+
+        const parseDate = (text) => {
+          const match = text.match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
+          if (!match) {
+            return null;
+          }
+          const year = Number(match[1]);
+          const month = Number(match[2]) - 1;
+          const day = Number(match[3]);
+          const date = new Date(year, month, day);
+          if (
+            date.getFullYear() !== year
+            || date.getMonth() !== month
+            || date.getDate() !== day
+          ) {
+            return null;
+          }
+          return {
+            dateKey: `${match[1]}${match[2]}${match[3]}`,
+            date: `${match[1]}/${match[2]}/${match[3]}`
+          };
+        };
+
+        const items = [];
+        const itemIndexesByDate = new Map();
+        let currentDate = null;
+        let currentItem = null;
+        const appendBody = (text) => {
+          if (currentItem && text) {
+            currentItem.body.push(text);
+          }
+        };
+
+        Array.from(documentContent.children).forEach((element) => {
+          const text = (element.textContent || "").trim();
+          if (!text) {
+            return;
+          }
+          if (element.classList.contains("title")) {
+            currentDate = parseDate(text);
+            currentItem = null;
+            return;
+          }
+          if (element.tagName.toLowerCase() === "h1") {
+            if (!currentDate) {
+              return;
+            }
+            const index = itemIndexesByDate.get(currentDate.dateKey) || 0;
+            itemIndexesByDate.set(currentDate.dateKey, index + 1);
+            currentItem = {
+              id: index === 0 ? currentDate.dateKey : `${currentDate.dateKey}-${index}`,
+              date: currentDate.date,
+              title: text,
+              body: [],
+              dateKey: currentDate.dateKey,
+              index
+            };
+            items.push(currentItem);
+            return;
+          }
+          if (element.tagName === "UL" || element.tagName === "OL") {
+            element.querySelectorAll("li").forEach((listItem) => {
+              appendBody((listItem.textContent || "").trim());
+            });
+            return;
+          }
+          appendBody(text);
+        });
+
+        if (items.length === 0 && documentContent.textContent.trim()) {
+          throw new Error("The shared NEWS document does not contain dated news entries.");
+        }
+        return items.sort((first, second) =>
+          second.dateKey.localeCompare(first.dateKey) || first.index - second.index
+        );
+      }
+
+      async function loadNewsItems() {
+        if (newsItems) {
+          return newsItems;
+        }
+        if (!newsItemsPromise) {
+          newsItemsPromise = (async () => {
+            const response = await fetch(newsDocumentUrl);
+            if (!response.ok) {
+              throw new Error(`NEWS document request failed with status ${response.status}`);
+            }
+            newsItems = parseNewsDocument(await response.text());
+            return newsItems;
+          })().catch((error) => {
+            newsItemsPromise = null;
+            throw error;
+          });
+        }
+        return newsItemsPromise;
       }
 
       function parseTextDocument(html) {
@@ -2683,7 +3583,7 @@
         }
         if (!textItemsPromise) {
           textItemsPromise = (async () => {
-            const response = await fetch(textDocumentUrl, { cache: "no-store" });
+            const response = await fetch(textDocumentUrl);
             if (!response.ok) {
               throw new Error(`Google document request failed with status ${response.status}`);
             }
@@ -2900,7 +3800,7 @@
         }
         if (!newsFromAiItemsPromise) {
           newsFromAiItemsPromise = (async () => {
-            const response = await fetch(newsFromAiDocumentUrl, { cache: "no-store" });
+            const response = await fetch(newsFromAiDocumentUrl);
             if (!response.ok) {
               throw new Error(`NEWS FROM AI document request failed with status ${response.status}`);
             }
@@ -2921,6 +3821,140 @@
         heading.className = "menu-title";
         heading.textContent = title;
         pageContent.append(heading);
+      }
+
+      function appendNewsBodyContent(parent, text, title) {
+        const urlPattern = /https?:\/\/[^\s<>"']+/gi;
+        let lastIndex = 0;
+        let match;
+        while ((match = urlPattern.exec(text)) !== null) {
+          const rawUrl = match[0];
+          const url = rawUrl.replace(/[.,!?;:。！？、，；：)]+$/, "");
+          const trailingText = rawUrl.slice(url.length);
+          parent.append(document.createTextNode(text.slice(lastIndex, match.index)));
+
+          let parsedUrl = null;
+          try {
+            parsedUrl = new URL(url);
+          } catch {
+            parent.append(document.createTextNode(rawUrl));
+            lastIndex = match.index + rawUrl.length;
+            continue;
+          }
+          if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+            parent.append(document.createTextNode(rawUrl));
+            lastIndex = match.index + rawUrl.length;
+            continue;
+          }
+
+          const videoId = getYoutubeVideoId(parsedUrl.href);
+          if (videoId) {
+            const container = document.createElement("div");
+            container.className = "cover-video-container news-video-container";
+            const iframe = document.createElement("iframe");
+            iframe.className = "cover-video";
+            iframe.src = `https://www.youtube.com/embed/${videoId}`;
+            iframe.title = `${title} YouTube video`;
+            iframe.loading = "lazy";
+            iframe.referrerPolicy = "strict-origin-when-cross-origin";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+            iframe.allowFullscreen = true;
+            container.append(iframe);
+            parent.append(container);
+          } else {
+            const link = document.createElement("a");
+            link.href = parsedUrl.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = url;
+            parent.append(link);
+          }
+          if (trailingText) {
+            parent.append(document.createTextNode(trailingText));
+          }
+          lastIndex = match.index + rawUrl.length;
+        }
+        parent.append(document.createTextNode(text.slice(lastIndex)));
+      }
+
+      function renderNewsPage(route, requestVersion) {
+        addHeading("NEWS");
+        const pageTitle = pageContent.lastElementChild;
+        const loading = document.createElement("p");
+        loading.className = "coming-soon";
+        loading.setAttribute("role", "status");
+        loading.textContent = "ニュースを読み込んでいます…";
+        pageContent.append(loading);
+
+        return loadNewsItems().then((items) => {
+          if (requestVersion !== pageContentRenderVersion) {
+            return;
+          }
+          const publishedItems = filterPublishedItems(items);
+          pageContent.replaceChildren(pageTitle);
+          if (route.length === 0) {
+            pageContent.append(createEntryList(publishedItems.slice(0, 3), "news"));
+            const seeAll = document.createElement("a");
+            seeAll.className = "see-all";
+            seeAll.href = "#/news";
+            seeAll.textContent = "See All";
+            pageContent.append(seeAll);
+            return;
+          }
+          if (route.length === 1) {
+            pageContent.append(createEntryList(publishedItems, "news"));
+            const backLink = document.createElement("a");
+            backLink.className = "back-link";
+            backLink.href = "#/";
+            backLink.textContent = "BACK TO HOME";
+            pageContent.append(backLink);
+            return;
+          }
+
+          const item = publishedItems.find((news) => news.id === route[1]);
+          if (!item) {
+            const notFound = document.createElement("p");
+            notFound.className = "coming-soon";
+            notFound.textContent = "指定されたニュースが見つかりません。";
+            pageContent.append(notFound);
+            return;
+          }
+
+          const article = document.createElement("article");
+          article.className = "news-detail";
+          const date = document.createElement("p");
+          date.className = "news-date";
+          date.textContent = item.date;
+          const title = document.createElement("h1");
+          title.textContent = item.title;
+          article.append(date, title);
+          item.body.forEach((paragraph) => {
+            const body = document.createElement("div");
+            body.className = "news-body";
+            appendNewsBodyContent(body, paragraph, item.title);
+            article.append(body);
+          });
+          const homeLink = document.createElement("a");
+          homeLink.className = "back-link";
+          homeLink.href = "#/";
+          homeLink.textContent = "BACK TO HOME";
+          const backLink = document.createElement("a");
+          backLink.className = "back-link";
+          backLink.href = "#/news";
+          backLink.textContent = "BACK TO NEWS";
+          article.append(homeLink, backLink);
+          pageContent.append(article);
+        }, (error) => {
+          if (requestVersion !== pageContentRenderVersion) {
+            return;
+          }
+          console.error("Unable to load NEWS posts from the shared Google document.", error);
+          const message = document.createElement("p");
+          message.className = "coming-soon";
+          message.setAttribute("role", "status");
+          message.textContent = "ニュースを読み込めませんでした。ドキュメントの共有設定を確認してください。";
+          pageContent.replaceChildren(pageTitle, message);
+        });
       }
 
       let pageContentRenderVersion = 0;
@@ -2999,7 +4033,7 @@
 
       async function loadProfileIntroduction(target) {
         try {
-          const response = await fetch(profileDocumentUrl, { cache: "no-store" });
+          const response = await fetch(profileDocumentUrl);
           if (!response.ok) {
             throw new Error(`Profile Google document request failed with status ${response.status}`);
           }
@@ -3079,21 +4113,60 @@
         };
       }
 
-      function initializeSlideshowControls(images, controls, shouldAutoPlay) {
+      function initializeSlideshowControls(images, controls, shouldAutoPlay, loadErrorMessage) {
         let activeIndex = 0;
         let isPaused = false;
         let timerId = null;
+        let hasDisplayedLoadError = false;
+
+        function findAvailableImageIndex(startIndex) {
+          for (let offset = 0; offset < images.length; offset += 1) {
+            const index = (startIndex + offset) % images.length;
+            if (!images[index].classList.contains("is-error")) {
+              return index;
+            }
+          }
+          return -1;
+        }
 
         function showImage(index) {
+          const nextIndex = findAvailableImageIndex(index);
+          if (nextIndex < 0) {
+            showLoadError();
+            return;
+          }
           images[activeIndex].classList.remove("is-active");
-          activeIndex = (index + images.length) % images.length;
+          activeIndex = nextIndex;
           images[activeIndex].classList.add("is-active");
+        }
+
+        function showLoadError() {
+          if (hasDisplayedLoadError) {
+            return;
+          }
+          hasDisplayedLoadError = true;
+          stopTimer();
+          const target = images[0].parentElement;
+          if (!target) {
+            return;
+          }
+          const message = document.createElement("p");
+          message.className = "slideshow-message";
+          message.setAttribute("role", "status");
+          message.textContent = loadErrorMessage;
+          target.replaceChildren(message);
         }
 
         function startTimer() {
           window.clearInterval(timerId);
           timerId = null;
-          if (shouldAutoPlay() && !isPaused && images.length > 1) {
+          if (
+            shouldAutoPlay()
+            && !document.hidden
+            && !isPaused
+            && images.length > 1
+            && images.some((image) => !image.classList.contains("is-error"))
+          ) {
             timerId = window.setInterval(() => {
               showImage((activeIndex + 1) % images.length);
             }, 10000);
@@ -3104,6 +4177,30 @@
           window.clearInterval(timerId);
           timerId = null;
         }
+
+        images.forEach((image) => {
+          image.addEventListener("error", () => {
+            image.classList.add("is-error");
+            if (images[activeIndex] !== image) {
+              return;
+            }
+            const nextIndex = findAvailableImageIndex(activeIndex + 1);
+            if (nextIndex < 0) {
+              showLoadError();
+            } else {
+              showImage(nextIndex);
+            }
+          }, { once: true });
+        });
+
+        const handleVisibilityChange = () => {
+          if (document.hidden) {
+            stopTimer();
+          } else {
+            startTimer();
+          }
+        };
+        document.addEventListener("visibilitychange", handleVisibilityChange);
 
         images[0].classList.add("is-active");
         startTimer();
@@ -3132,9 +4229,16 @@
             showImage(randomIndex);
           }
           startTimer();
+          tryPlaySsrGachaEffect();
         });
 
-        return { restart: startTimer, stop: stopTimer };
+        return {
+          restart: startTimer,
+          stop: () => {
+            stopTimer();
+            document.removeEventListener("visibilitychange", handleVisibilityChange);
+          }
+        };
       }
 
       async function loadProfileCarousel(target, controlsTarget) {
@@ -3160,7 +4264,7 @@
             const image = document.createElement("img");
             image.className = "slideshow-image";
             image.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(item.fileId)}&sz=w1200`;
-            image.alt = item.fileName;
+            image.alt = item.title;
             image.loading = index === 0 ? "eager" : "lazy";
             target.append(image);
             return image;
@@ -3170,7 +4274,8 @@
           const slideshowController = initializeSlideshowControls(
             images,
             controls,
-            () => target.isConnected
+            () => target.isConnected,
+            "プロフィール画像を読み込めませんでした。"
           );
           stopProfileCarousel = slideshowController.stop;
         } catch (error) {
@@ -3292,36 +4397,6 @@
               });
               return record;
             });
-        }
-
-        function getYoutubeVideoId(value) {
-          let url;
-          try {
-            url = new URL(value);
-          } catch {
-            return null;
-          }
-
-          if (url.protocol !== "https:") {
-            return null;
-          }
-
-          const host = url.hostname.toLowerCase();
-          let videoId = null;
-          if (host === "youtu.be") {
-            videoId = url.pathname.split("/").filter(Boolean)[0];
-          } else if (
-            ["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)
-          ) {
-            if (url.pathname === "/watch") {
-              videoId = url.searchParams.get("v");
-            } else {
-              const pathMatch = url.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]+)/);
-              videoId = pathMatch ? pathMatch[1] : null;
-            }
-          }
-
-          return videoId && /^[A-Za-z0-9_-]{11}$/.test(videoId) ? videoId : null;
         }
 
         function createBiographyRecords(records, category) {
@@ -3518,7 +4593,7 @@
         async function loadBiographyRecords(target, requestVersion, category) {
           try {
             const fetchCategoryRecords = async (sourceCategory) => {
-              const response = await fetch(sourceCategory.csv, { cache: "no-store" });
+              const response = await fetch(sourceCategory.csv);
               if (!response.ok) {
                 throw new Error(`Biography CSV request failed with status ${response.status}`);
               }
@@ -3635,6 +4710,20 @@
           return control;
         }
 
+        function createHoneypot(form) {
+          const wrapper = document.createElement("div");
+          wrapper.className = "contact-honeypot";
+          wrapper.setAttribute("aria-hidden", "true");
+          const input = document.createElement("input");
+          input.type = "text";
+          input.name = "website";
+          input.autocomplete = "off";
+          input.tabIndex = -1;
+          wrapper.append(input);
+          form.append(wrapper);
+          return input;
+        }
+
         function createStatus() {
           const status = document.createElement("p");
           status.className = "contact-status";
@@ -3692,6 +4781,7 @@
         const askPanel = createPanel("新しく質問する");
         const askForm = document.createElement("form");
         askForm.className = "contact-form";
+        const website = createHoneypot(askForm);
         const message = createField(askForm, "message", "問い合わせ内容（必須）", "textarea", true);
         message.maxLength = 2000;
         const askSubmit = createSubmitButton(askForm, "送信");
@@ -3700,6 +4790,10 @@
         askPanel.append(askForm);
         askForm.addEventListener("submit", async (event) => {
           event.preventDefault();
+          if (website.value.trim()) {
+            askStatus.textContent = "送信できませんでした。入力内容をご確認ください。";
+            return;
+          }
           const question = message.value.trim();
           if (!question) {
             askStatus.textContent = "問い合わせ内容を入力してください。";
@@ -3712,7 +4806,7 @@
           askSubmit.disabled = true;
           askStatus.textContent = "送信しています…";
           try {
-            const questionResult = await sendRequest(contactApiUrl, { question });
+            const questionResult = await sendRequest(contactApiUrl, { question, website: website.value });
             if (isRejected(questionResult)) {
               throw new Error(questionResult.message || questionResult.error || "質問を登録できませんでした。時間をおいて再度お試しください。");
             }
@@ -3870,6 +4964,7 @@
 
         const headers = rows.shift().map((header) => header.trim());
         const fileNameIndex = headers.indexOf("ファイル名");
+        const titleIndex = headers.indexOf("タイトル");
         const linkIndex = headers.indexOf("共有用リンク");
         if (fileNameIndex === -1 || linkIndex === -1) {
           throw new Error("ART spreadsheet CSV is missing the ファイル名 or 共有用リンク column.");
@@ -3886,7 +4981,8 @@
               (cells[linkIndex] || "").trim(),
               `ART spreadsheet row "${fileName}"`
             );
-            return { fileName, fileId };
+            const title = titleIndex === -1 ? "" : (cells[titleIndex] || "").trim();
+            return { fileName, fileId, title };
           });
       }
 
@@ -4027,8 +5123,8 @@
           selectedIndex = (index + artwork.length) % artwork.length;
           const item = artwork[selectedIndex];
           image.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(item.fileId)}&sz=w2400`;
-          image.alt = item.fileName;
-          dialog.setAttribute("aria-label", `Artwork preview: ${item.fileName}`);
+          image.alt = item.title;
+          dialog.setAttribute("aria-label", item.title ? `Artwork preview: ${item.title}` : "Artwork preview");
           downloadLink.href = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(item.fileId)}`;
           downloadLink.dataset.fileName = item.fileName;
         };
@@ -4037,6 +5133,7 @@
         randomButton.addEventListener("click", () => {
           if (artwork.length === 1) {
             showArtwork(0);
+            tryPlaySsrGachaEffect();
             return;
           }
           let randomIndex = Math.floor(Math.random() * (artwork.length - 1));
@@ -4044,6 +5141,7 @@
             randomIndex += 1;
           }
           showArtwork(randomIndex);
+          tryPlaySsrGachaEffect();
         });
 
         actions.append(previousButton, nextButton, randomButton, downloadLink, closeButton);
@@ -4061,9 +5159,9 @@
           const button = document.createElement("button");
           button.className = "art-image-button";
           button.type = "button";
-          button.setAttribute("aria-label", `View ${item.fileName}`);
+          button.setAttribute("aria-label", item.title ? `View ${item.title}` : "View artwork");
           const image = document.createElement("img");
-          image.alt = item.fileName;
+          image.alt = item.title;
           image.loading = "lazy";
           image.addEventListener("load", () => image.classList.add("is-loaded"), { once: true });
           image.addEventListener("error", () => image.classList.add("is-loaded"), { once: true });
@@ -4083,7 +5181,7 @@
         for (let attempt = 0; attempt < 2; attempt += 1) {
           let response;
           try {
-            response = await fetch(url, { cache: "no-store" });
+            response = await fetch(url);
           } catch (error) {
             if (attempt === 1) {
               throw error;
@@ -4276,7 +5374,7 @@
 
         return (async () => {
           try {
-            const response = await fetch(linkSpreadsheetUrl, { cache: "no-store" });
+            const response = await fetch(linkSpreadsheetUrl);
             if (!response.ok) {
               throw new Error(`LINK spreadsheet request failed with status ${response.status}`);
             }
@@ -4804,24 +5902,25 @@
           if (requestVersion !== textRenderVersion) {
             return;
           }
+          const publishedItems = filterPublishedItems(items);
 
           if (route.length === 1) {
             pageContent.replaceChildren(pageTitle);
-            if (items.length === 0) {
+            if (publishedItems.length === 0) {
               const emptyMessage = document.createElement("p");
               emptyMessage.className = "coming-soon";
               emptyMessage.textContent = "公開中の文章はありません。";
               pageContent.append(emptyMessage);
               return;
             }
-            const sortedItems = [...items].sort((first, second) =>
+            const sortedItems = [...publishedItems].sort((first, second) =>
               second.dateKey.localeCompare(first.dateKey)
             );
             pageContent.append(createEntryList(sortedItems, "text"));
             return;
           }
 
-          const item = items.find((text) => text.id === route[1]);
+          const item = publishedItems.find((text) => text.id === route[1]);
           if (!item) {
             pageContent.replaceChildren();
             addHeading("TEXT");
@@ -4891,7 +5990,7 @@
 
         return (async () => {
           try {
-            const response = await fetch(applicationSpreadsheetUrl, { cache: "no-store" });
+            const response = await fetch(applicationSpreadsheetUrl);
             if (!response.ok) {
               throw new Error(`APPLICATION spreadsheet request failed with status ${response.status}`);
             }
@@ -5069,7 +6168,7 @@
           const image = document.createElement("img");
           image.className = "slideshow-image";
           image.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(item.fileId)}&sz=w1200`;
-          image.alt = item.fileName;
+          image.alt = item.title;
           image.loading = index === 0 ? "eager" : "lazy";
           slideshow.append(image);
           return image;
@@ -5083,7 +6182,8 @@
             nextButton: document.querySelector("#slideshow-next"),
             randomButton: document.querySelector("#slideshow-random")
           },
-          () => isHomePage
+          () => isHomePage,
+          "ART画像を読み込めませんでした。"
         );
         restartSlideshowTimer = slideshowController.restart;
       }
@@ -5151,60 +6251,14 @@
         pageContent.replaceChildren();
 
         if (route.length === 0) {
-          addHeading("NEWS");
-          pageContent.append(createEntryList(newsItems.slice(0, 3), "news"));
-          const seeAll = document.createElement("a");
-          seeAll.className = "see-all";
-          seeAll.href = "#/news";
-          seeAll.textContent = "See All";
-          pageContent.append(seeAll);
-          finishRendering(slideshowReadyPromise);
+          const newsReadiness = renderNewsPage(route, renderVersion);
+          finishRendering(Promise.all([slideshowReadyPromise, newsReadiness]));
           return;
         }
 
-        if (route[0] === "news" && route.length === 1) {
-          addHeading("NEWS");
-          pageContent.append(createEntryList(newsItems, "news"));
-          const backLink = document.createElement("a");
-          backLink.className = "back-link";
-          backLink.href = "#/";
-          backLink.textContent = "BACK TO HOME";
-          pageContent.append(backLink);
-          finishRendering();
+        if (route[0] === "news" && route.length <= 2) {
+          finishRendering(renderNewsPage(route, renderVersion));
           return;
-        }
-
-        if (route[0] === "news" && route.length === 2) {
-          const item = newsItems.find((news) => news.id === route[1]);
-          if (item) {
-            addHeading("NEWS");
-            const article = document.createElement("article");
-            article.className = "news-detail";
-            const date = document.createElement("p");
-            date.className = "news-date";
-            date.textContent = item.date;
-            const title = document.createElement("h1");
-            title.textContent = item.title;
-            const backLink = document.createElement("a");
-            backLink.className = "back-link";
-            backLink.href = "#/news";
-            backLink.textContent = "BACK TO NEWS";
-            const homeLink = document.createElement("a");
-            homeLink.className = "back-link";
-            homeLink.href = "#/";
-            homeLink.textContent = "BACK TO HOME";
-            article.append(date, title);
-            item.body.forEach((paragraph) => {
-              const body = document.createElement("p");
-              body.className = "news-body";
-              body.textContent = paragraph;
-              article.append(body);
-            });
-            article.append(homeLink, backLink);
-            pageContent.append(article);
-            finishRendering();
-            return;
-          }
         }
 
         if (route.length === 1 && route[0] === "profile") {
@@ -5264,6 +6318,12 @@
         backLink.className = "back-link";
         backLink.href = "#/";
         backLink.textContent = "BACK TO HOME";
+        const notFoundMessage = document.createElement("p");
+        notFoundMessage.className = "coming-soon not-found-message";
+        notFoundMessage.textContent = document.body.classList.contains("is-eco-mode")
+          ? "指定されたページが見つかりませんでした。"
+          : "そのページ、時計の針にも見つけられなかったみたい。";
+        pageContent.append(notFoundMessage);
         pageContent.append(backLink);
         finishRendering();
       }
@@ -5294,6 +6354,12 @@
         });
       });
 
+      const updateDocumentVisibility = () => {
+        document.body.classList.toggle("is-document-hidden", document.hidden);
+      };
+      document.addEventListener("visibilitychange", updateDocumentVisibility);
+      updateDocumentVisibility();
+
       window.addEventListener("scroll", updateScrollTopButton, { passive: true });
       window.addEventListener("hashchange", transitionToRoute);
 
@@ -5303,10 +6369,14 @@
       initClockFocusToggle();
       initSideMenuToggle();
       initEcoModeToggle();
+      initEasterEggs();
+      initTabTitleEffect();
+      initTimeOfDayEffects();
       initFuriganaToggle();
       playOpeningAnimation();
       render();
       updateScrollTopButton();
+      initConsoleMessage();
     </script>
   </body>
 </html>
