@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#020711">
-    <meta name="description" content="いぬころん(inucolon)の公式サイト。歌ってみたやボカロカバー、極稀に作詞作曲をしてみたり、AIを使ったプログラミングの活動をまとめています。また、AIによって毎日自動更新されるニュースコーナーもございます！自称「絶妙に怪しいサイト」です。">
+    <meta name="description" content="いぬころん(inucolon)の公式サイト。自称「絶妙に怪しいサイト」です。歌ってみた/ボカロカバー/極稀に作詞作曲/AIプログラミング/AIが毎日自動更新するニュースコーナー！">
     <meta property="og:title" content="INUCOLON OFFICIAL WEB">
     <meta property="og:description" content="自称絶妙に怪しいサイト">
     <meta property="og:image" content="https://inucolonworks-png.github.io/inucolon_official_website/Source/card.jpeg">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://inucolonworks-png.github.io/inucolon_official_website/">
     <meta name="twitter:card" content="summary_large_image">
-    <title>いぬころん:公式サイト</title>
+    <title>いぬころん(inucolon):公式サイト</title>
     <link rel="icon" type="image/jpeg" href="./Source/favicon.jpeg">
     <style>
       :root {
@@ -1641,6 +1641,39 @@
         padding: 1.15rem 0;
         color: inherit;
         text-decoration: none;
+      }
+
+      .news-item--inucolon .news-link {
+        margin: 0.35rem 0;
+        padding: 0.8rem 0.85rem;
+        border-left: 3px solid var(--accent-text);
+        background: linear-gradient(90deg, rgb(255 208 74 / 10%), transparent 75%);
+      }
+
+      .news-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        min-width: 0;
+      }
+
+      .news-title-badge {
+        flex: 0 0 auto;
+        width: 1.55rem;
+        height: 1.55rem;
+        border: 1px solid rgb(255 255 255 / 30%);
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 0 2px rgb(255 208 74 / 18%);
+      }
+
+      .news-item--inucolon .news-title {
+        color: var(--accent-text);
+        font-weight: 700;
+      }
+
+      .news-link:hover .news-title {
+        color: var(--hover-text);
       }
 
       .news-date {
@@ -3786,6 +3819,11 @@
           );
           const titleHeading = representativeHeading || fallbackHeading;
           item.title = (titleHeading || {}).text || `${item.category}ニュース`;
+          item.hasInucolonThought = item.body.some((block) =>
+            block.type === "heading"
+            && block.level === 3
+            && block.text.trim() === "いぬころんの感想"
+          );
           if (representativeHeading) {
             item.body = item.body.filter((block) => block !== representativeHeading);
           }
@@ -5609,6 +5647,9 @@
           items.forEach((item) => {
             const entry = document.createElement("li");
             entry.className = "news-item";
+            if (item.hasInucolonThought) {
+              entry.classList.add("news-item--inucolon");
+            }
             const link = document.createElement("a");
             link.className = "news-link";
             link.href = `#/news-from-ai/${encodeURIComponent(item.category)}/${item.dateKey}`;
@@ -5618,7 +5659,19 @@
             const title = document.createElement("span");
             title.className = "news-title";
             title.textContent = item.title;
-            link.append(date, title);
+            if (item.hasInucolonThought) {
+              const titleWrap = document.createElement("span");
+              titleWrap.className = "news-title-wrap";
+              const badge = document.createElement("img");
+              badge.className = "news-title-badge";
+              badge.src = "./Source/favicon.jpeg";
+              badge.alt = "";
+              badge.setAttribute("aria-hidden", "true");
+              titleWrap.append(badge, title);
+              link.append(date, titleWrap);
+            } else {
+              link.append(date, title);
+            }
             entry.append(link);
             list.append(entry);
           });
