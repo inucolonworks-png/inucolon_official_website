@@ -412,6 +412,10 @@
         opacity: 1;
       }
 
+      body.is-digital-time-hidden .clock-digital-time {
+        opacity: 0;
+      }
+
       .clock-digital-time rect {
         fill: var(--panel-bg);
         fill-opacity: 0.94;
@@ -689,7 +693,7 @@
       .clock-timezone-control {
         position: fixed;
         z-index: 11;
-        top: clamp(4.5rem, 9vh, 6rem);
+        top: calc(clamp(11.5rem, 21vh, 13rem) + 3.5rem);
         right: clamp(1rem, 3vw, 2rem);
         display: grid;
         width: min(18rem, calc(100vw - 2rem));
@@ -701,6 +705,99 @@
         font-family: Arial, Helvetica, sans-serif;
         font-size: 0.68rem;
         letter-spacing: 0.08em;
+      }
+
+      .clock-timezone-toggle {
+        position: fixed;
+        z-index: 11;
+        top: clamp(11.5rem, 21vh, 13rem);
+        right: clamp(1rem, 3vw, 2rem);
+        padding: 0.65rem 0.8rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        color: var(--clock-cyan);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.72rem;
+        cursor: pointer;
+        box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
+        transition: border-color 180ms ease, color 180ms ease;
+      }
+
+      .clock-timezone-toggle[hidden] {
+        display: none;
+      }
+
+      .clock-timezone-toggle:hover,
+      .clock-timezone-toggle:focus-visible {
+        border-color: var(--hover-text);
+        color: var(--hover-text);
+      }
+
+      .clock-timezone-toggle:focus-visible {
+        outline: 2px solid var(--hover-text);
+        outline-offset: 3px;
+      }
+
+      .clock-capture-toggle {
+        position: fixed;
+        z-index: 11;
+        top: clamp(8rem, 15vh, 9.5rem);
+        right: clamp(1rem, 3vw, 2rem);
+        padding: 0.65rem 0.8rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        color: var(--clock-cyan);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.72rem;
+        cursor: pointer;
+        box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
+        transition: border-color 180ms ease, color 180ms ease;
+      }
+
+      .clock-capture-toggle[hidden] {
+        display: none;
+      }
+
+      .clock-capture-toggle:hover,
+      .clock-capture-toggle:focus-visible {
+        border-color: var(--hover-text);
+        color: var(--hover-text);
+      }
+
+      .clock-capture-toggle:focus-visible {
+        outline: 2px solid var(--hover-text);
+        outline-offset: 3px;
+      }
+
+      .clock-digital-toggle {
+        position: fixed;
+        z-index: 11;
+        top: clamp(4.5rem, 9vh, 6rem);
+        right: clamp(1rem, 3vw, 2rem);
+        padding: 0.65rem 0.8rem;
+        border: 1px solid var(--border-color);
+        background: var(--panel-bg);
+        color: var(--clock-cyan);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.72rem;
+        cursor: pointer;
+        box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
+        transition: border-color 180ms ease, color 180ms ease;
+      }
+
+      .clock-digital-toggle[hidden] {
+        display: none;
+      }
+
+      .clock-digital-toggle:hover,
+      .clock-digital-toggle:focus-visible {
+        border-color: var(--hover-text);
+        color: var(--hover-text);
+      }
+
+      .clock-digital-toggle:focus-visible {
+        outline: 2px solid var(--hover-text);
+        outline-offset: 3px;
       }
 
       .clock-timezone-control[hidden] {
@@ -855,6 +952,14 @@
 
       body.is-clock-focus .armillary-clock {
         opacity: 0.88;
+      }
+
+      body.is-capture-mode button {
+        display: none !important;
+      }
+
+      body.is-capture-mode .clock-timezone-control {
+        display: none;
       }
 
       body.is-eco-mode .clock-subdial-unit.is-glint {
@@ -1395,6 +1500,24 @@
         padding: 1.25rem;
         border: 1px solid var(--border-color);
         background: var(--panel-bg);
+      }
+
+      .gear-record--with-image {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(9rem, 32%);
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .gear-record-info {
+        min-width: 0;
+      }
+
+      .gear-record-image {
+        display: block;
+        width: 100%;
+        max-height: 16rem;
+        object-fit: contain;
       }
 
       .application-record h2 {
@@ -1968,6 +2091,11 @@
           grid-template-columns: 1fr;
         }
 
+        .gear-record--with-image {
+          grid-template-columns: minmax(0, 1fr) minmax(6rem, 35%);
+          gap: 1rem;
+        }
+
         .slideshow {
           aspect-ratio: 4 / 3;
         }
@@ -2171,6 +2299,10 @@
             <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM7 8h4v4H7zm7 0h3m-3 3h3M7 15h10m-10 2h10" /></svg></span>
             <span class="menu-label">NEWS FROM AI</span>
           </a>
+          <a href="#/gear" data-route="gear" aria-label="GEAR &amp; TOOLS" title="GEAR &amp; TOOLS">
+            <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14m8-14v14M5.5 9h1m11 0h1M5.5 15h1m11 0h1" /></svg></span>
+            <span class="menu-label">GEAR &amp; TOOLS</span>
+          </a>
           <a href="#/link" data-route="link" aria-label="LINK" title="LINK">
             <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9.5 14.5 5-5m-7 8H6a4 4 0 0 1 0-8h4m4-4h4a4 4 0 0 1 0 8h-4" /></svg></span>
             <span class="menu-label">LINK</span>
@@ -2203,6 +2335,15 @@
       <svg class="clock-view-toggle__close" viewBox="0 0 24 24" aria-hidden="true">
         <path d="m6 6 12 12M18 6 6 18" />
       </svg>
+    </button>
+    <button class="clock-digital-toggle" id="clock-digital-toggle" type="button" aria-label="デジタル時計を非表示" aria-pressed="true" hidden>
+      デジタル時計: 表示
+    </button>
+    <button class="clock-capture-toggle" id="clock-capture-toggle" type="button" aria-label="キャプチャモードを開始" hidden>
+      キャプチャモード
+    </button>
+    <button class="clock-timezone-toggle" id="clock-timezone-toggle" type="button" aria-label="タイムゾーンを選択" aria-expanded="false" aria-controls="clock-timezone-control" hidden>
+      タイムゾーンを選択
     </button>
     <label class="clock-timezone-control" id="clock-timezone-control" hidden>
       時計のタイムゾーン
@@ -2240,6 +2381,7 @@
       let selectedNewsFromAiPeriod = "recent";
       const discographySpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQFFy7IOyJEnolJlxpUdqHh9qUVxXca5SunZrw2ejC2II8Va0thzOXiCvcqUL8k0oUIh9bgKRKNBSMJ/pub?output=csv";
       let discographySheetsPromise = null;
+      const gearSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRwbu7cHMCqdDy9MfDOb1zhI44DtzVfptlp0QhF6iqcB4rWxmGOlJmEDpukT0lOgP9WHbT1D7Ijlz5p/pub?output=csv";
       const applicationSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQTNJRUF_pFojW_G-4jqgaamHKP6YFXlV4lz-0eUJKDIobboQo_9-2XZduqCyA2z0CWCV6S4Ak-oWdi/pub?output=csv";
       const artSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSI4zti51nWimT0H6YidSsVVyRiwgVp4Aq85_jIMgnKdOOIyUG1YtOksSZ37gbBVuXQb9pVbdHHr87P/pub?output=csv";
       const linkSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTZ9RbHNtq0NwChNHMmeyGi6zFcCfakYnXUajFmDQO9A4vrG8vltmrKluFOutJSiWMvheF6E_bxnMgX/pub?output=csv";
@@ -2253,6 +2395,7 @@
         { path: "text", title: "TEXT" },
         { path: "application", title: "APPLICATION" },
         { path: "news-from-ai", title: "NEWS FROM AI" },
+        { path: "gear", title: "GEAR & TOOLS" },
         { path: "link", title: "LINK" },
         { path: "contact", title: "CONTACT" }
       ];
@@ -2270,14 +2413,50 @@
 
       function initClockFocusToggle() {
         const toggle = document.querySelector("#clock-view-toggle");
+        const digitalToggle = document.querySelector("#clock-digital-toggle");
+        const captureToggle = document.querySelector("#clock-capture-toggle");
+        const timeZoneToggle = document.querySelector("#clock-timezone-toggle");
         const timeZoneControl = document.querySelector("#clock-timezone-control");
+        const setDigitalTimeVisible = (isVisible) => {
+          document.body.classList.toggle("is-digital-time-hidden", !isVisible);
+          digitalToggle.setAttribute("aria-pressed", String(isVisible));
+          digitalToggle.setAttribute("aria-label", isVisible ? "デジタル時計を非表示" : "デジタル時計を表示");
+          digitalToggle.textContent = `デジタル時計: ${isVisible ? "表示" : "非表示"}`;
+        };
+
         toggle.addEventListener("click", () => {
           const isActive = !document.body.classList.contains("is-clock-focus");
           document.body.classList.toggle("is-clock-focus", isActive);
-          timeZoneControl.hidden = !isActive;
+          digitalToggle.hidden = !isActive;
+          captureToggle.hidden = !isActive;
+          timeZoneToggle.hidden = !isActive;
+          timeZoneControl.hidden = true;
+          timeZoneToggle.setAttribute("aria-expanded", "false");
+          if (!isActive) {
+            setDigitalTimeVisible(true);
+          }
           toggle.setAttribute("aria-pressed", String(isActive));
           toggle.setAttribute("aria-label", isActive ? "コンテンツを表示" : "時計だけを表示");
           toggle.title = isActive ? "コンテンツを表示" : "時計だけを表示";
+        });
+
+        digitalToggle.addEventListener("click", () => {
+          const isVisible = digitalToggle.getAttribute("aria-pressed") !== "true";
+          setDigitalTimeVisible(isVisible);
+        });
+
+        timeZoneToggle.addEventListener("click", () => {
+          const isExpanded = timeZoneToggle.getAttribute("aria-expanded") !== "true";
+          timeZoneControl.hidden = !isExpanded;
+          timeZoneToggle.setAttribute("aria-expanded", String(isExpanded));
+        });
+
+        captureToggle.addEventListener("click", (event) => {
+          event.stopPropagation();
+          document.body.classList.add("is-capture-mode");
+        });
+        document.addEventListener("click", () => {
+          document.body.classList.remove("is-capture-mode");
         });
       }
 
@@ -2854,56 +3033,36 @@
       function initArmillaryClock() {
         const timeZoneSelect = document.querySelector("#clock-timezone-select");
         const localTimeZone = new Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-        const fallbackTimeZones = [
-          "Africa/Cairo",
-          "America/Anchorage",
-          "America/Chicago",
-          "America/Denver",
-          "America/Los_Angeles",
-          "America/Mexico_City",
-          "America/New_York",
-          "America/Sao_Paulo",
-          "Asia/Bangkok",
-          "Asia/Dubai",
-          "Asia/Hong_Kong",
-          "Asia/Kolkata",
-          "Asia/Seoul",
-          "Asia/Shanghai",
-          "Asia/Singapore",
-          "Asia/Tokyo",
-          "Australia/Perth",
-          "Australia/Sydney",
-          "Europe/Berlin",
-          "Europe/London",
-          "Europe/Moscow",
-          "Europe/Paris",
-          "Pacific/Auckland",
-          "UTC"
-        ];
-        const availableTimeZones = typeof Intl.supportedValuesOf === "function"
-          ? Intl.supportedValuesOf("timeZone")
-          : fallbackTimeZones;
-        const timeZones = Array.from(new Set([localTimeZone, ...availableTimeZones, "UTC"]));
-        const timeZoneNameLocale = document.documentElement.lang || navigator.language;
+        const cityNames = new Map([
+          ["Pacific/Honolulu", "ホノルル"],
+          ["America/Anchorage", "アンカレッジ"],
+          ["America/Los_Angeles", "ロサンゼルス"],
+          ["America/Denver", "デンバー"],
+          ["America/Chicago", "シカゴ"],
+          ["America/New_York", "ニューヨーク"],
+          ["America/Sao_Paulo", "サンパウロ"],
+          ["UTC", "協定世界時"],
+          ["Europe/London", "ロンドン"],
+          ["Europe/Paris", "パリ"],
+          ["Africa/Cairo", "カイロ"],
+          ["Europe/Moscow", "モスクワ"],
+          ["Asia/Dubai", "ドバイ"],
+          ["Asia/Karachi", "カラチ"],
+          ["Asia/Kolkata", "デリー"],
+          ["Asia/Bangkok", "バンコク"],
+          ["Asia/Shanghai", "北京・上海"],
+          ["Asia/Tokyo", "東京"],
+          ["Australia/Sydney", "シドニー"],
+          ["Pacific/Auckland", "オークランド"]
+        ]);
+        const timeZones = Array.from(new Set([localTimeZone, ...cityNames.keys()]));
         const timeZoneNames = new Map();
         timeZones.forEach((timeZone) => {
-          let name = timeZone;
-          try {
-            const formatter = new Intl.DateTimeFormat(timeZoneNameLocale, {
-              timeZone,
-              timeZoneName: "longGeneric"
-            });
-            name = formatter.formatToParts(new Date())
-              .find((part) => part.type === "timeZoneName")?.value || timeZone;
-          } catch (error) {
-            console.warn("Unable to format the time zone name.", timeZone, error);
-          }
-          timeZoneNames.set(timeZone, name || timeZone);
+          const name = cityNames.get(timeZone) || timeZone;
+          timeZoneNames.set(timeZone, name);
           const option = document.createElement("option");
           option.value = timeZone;
-          option.textContent = timeZone === localTimeZone
-            ? `現地 — ${name || timeZone} (${timeZone})`
-            : `${name || timeZone} (${timeZone})`;
+          option.textContent = timeZone === localTimeZone ? `現地 — ${name}` : name;
           timeZoneSelect.append(option);
         });
 
@@ -6141,6 +6300,235 @@
         })();
       }
 
+      function renderGear() {
+        addHeading("GEAR & TOOLS");
+        const tablist = document.createElement("div");
+        tablist.className = "biography-tabs";
+        tablist.setAttribute("role", "tablist");
+        tablist.setAttribute("aria-label", "Gear and tools categories");
+
+        const panel = document.createElement("section");
+        panel.id = "gear-tab-panel";
+        panel.setAttribute("role", "tabpanel");
+        panel.tabIndex = 0;
+        pageContent.append(tablist, panel);
+
+        const loading = document.createElement("p");
+        loading.className = "coming-soon";
+        loading.setAttribute("role", "status");
+        loading.textContent = "Loading gear and tools information...";
+        panel.append(loading);
+
+        return (async () => {
+          try {
+            const response = await fetchPublishedSpreadsheetResponse(
+              gearSpreadsheetUrl,
+              "GEAR & TOOLS spreadsheet request"
+            );
+            const rows = parseCsvRows(await response.text());
+            if (rows.length === 0) {
+              throw new Error("GEAR & TOOLS spreadsheet CSV does not contain a header row.");
+            }
+            const headers = rows[0].map((header) => header.trim());
+            const requiredHeaders = ["id", "category", "role", "name", "maker", "note", "url", "status"];
+            const missingHeaders = requiredHeaders.filter((header) => !headers.includes(header));
+            if (missingHeaders.length > 0) {
+              throw new Error(`GEAR & TOOLS spreadsheet is missing required columns: ${missingHeaders.join(", ")}`);
+            }
+
+            const headerIndexes = Object.fromEntries(
+              [...requiredHeaders, "image_url"].map((header) => [header, headers.indexOf(header)])
+            );
+            const records = rows.slice(1).map((row, index) => {
+              const value = (header) => (row[headerIndexes[header]] || "").trim();
+              const rawUrl = value("url");
+              let url = "";
+              if (rawUrl) {
+                try {
+                  const parsedUrl = new URL(rawUrl);
+                  if (parsedUrl.protocol === "http:" || parsedUrl.protocol === "https:") {
+                    url = parsedUrl.href;
+                  }
+                } catch {}
+              }
+              const rawImageUrl = value("image_url");
+              let imageUrl = "";
+              if (rawImageUrl) {
+                try {
+                  const parsedImageUrl = new URL(rawImageUrl);
+                  if (parsedImageUrl.protocol === "http:" || parsedImageUrl.protocol === "https:") {
+                    imageUrl = parsedImageUrl.href;
+                  }
+                } catch {}
+              }
+              const rawId = value("id");
+              const numericId = rawId ? Number(rawId) : Number.NaN;
+              return {
+                id: Number.isFinite(numericId) ? numericId : null,
+                sourceIndex: index,
+                category: value("category"),
+                role: value("role"),
+                name: value("name"),
+                maker: value("maker"),
+                note: value("note"),
+                url,
+                imageUrl,
+                status: value("status")
+              };
+            }).filter((record) => record.status.toLowerCase() === "active" && record.name);
+            records.sort((left, right) => {
+              if (left.id === null && right.id !== null) {
+                return 1;
+              }
+              if (left.id !== null && right.id === null) {
+                return -1;
+              }
+              if (left.id !== null && right.id !== null && left.id !== right.id) {
+                return left.id - right.id;
+              }
+              return left.sourceIndex - right.sourceIndex;
+            });
+
+            if (!panel.isConnected) {
+              return;
+            }
+            const categories = ["ALL", ...new Set(records.map((record) => record.category).filter(Boolean))];
+            const tabs = categories.map((category, index) => {
+              const tab = document.createElement("button");
+              tab.className = "biography-tab";
+              tab.id = `gear-tab-${index}`;
+              tab.type = "button";
+              tab.setAttribute("role", "tab");
+              tab.setAttribute("aria-controls", panel.id);
+              tab.setAttribute("aria-selected", String(index === 0));
+              tab.tabIndex = index === 0 ? 0 : -1;
+              tab.textContent = category;
+              tablist.append(tab);
+              return tab;
+            });
+            let selectedIndex = 0;
+
+            function showSelectedCategory() {
+              if (!panel.isConnected) {
+                return;
+              }
+              panel.setAttribute("aria-labelledby", tabs[selectedIndex].id);
+              const category = categories[selectedIndex];
+              const categoryRecords = category === "ALL"
+                ? records
+                : records.filter((record) => record.category === category);
+              if (categoryRecords.length === 0) {
+                const emptyMessage = document.createElement("p");
+                emptyMessage.className = "coming-soon";
+                emptyMessage.textContent = "表示できる機材情報はありません。";
+                return replaceChildrenWithFade(panel, emptyMessage);
+              }
+
+              const list = document.createElement("div");
+              list.className = "application-records";
+              categoryRecords.forEach((record) => {
+                const article = document.createElement("article");
+                article.className = `application-record gear-record${record.imageUrl ? " gear-record--with-image" : ""}`;
+                const info = document.createElement("div");
+                info.className = "gear-record-info";
+                const title = document.createElement("h2");
+                title.textContent = record.name;
+                info.append(title);
+
+                const metadata = document.createElement("div");
+                metadata.className = "application-record-meta";
+                [
+                  ["種別・役割", record.role],
+                  ...(category === "ALL" ? [["カテゴリ", record.category]] : []),
+                  ["メーカー・運営元", record.maker],
+                  ["補足", record.note]
+                ].forEach(([label, value]) => {
+                  if (!value) {
+                    return;
+                  }
+                  const item = document.createElement("p");
+                  const strong = document.createElement("strong");
+                  strong.textContent = `${label}: `;
+                  item.append(strong, document.createTextNode(value));
+                  metadata.append(item);
+                });
+                if (metadata.childElementCount > 0) {
+                  info.append(metadata);
+                }
+
+                if (record.url) {
+                  const officialLink = document.createElement("a");
+                  officialLink.className = "application-record-link";
+                  officialLink.href = record.url;
+                  officialLink.target = "_blank";
+                  officialLink.rel = "noopener noreferrer";
+                  officialLink.textContent = "公式サイトへ";
+                  info.append(officialLink);
+                }
+                article.append(info);
+                if (record.imageUrl) {
+                  const image = document.createElement("img");
+                  image.className = "gear-record-image";
+                  image.src = record.imageUrl;
+                  image.alt = record.name;
+                  image.loading = "lazy";
+                  image.decoding = "async";
+                  article.append(image);
+                }
+                list.append(article);
+              });
+              return replaceChildrenWithFade(panel, list);
+            }
+
+            function selectTab(index, moveFocus) {
+              if (selectedIndex !== index) {
+                fadeOutIn(tablist);
+              }
+              tabs.forEach((tab, tabIndex) => {
+                const isSelected = tabIndex === index;
+                tab.setAttribute("aria-selected", String(isSelected));
+                tab.tabIndex = isSelected ? 0 : -1;
+              });
+              selectedIndex = index;
+              showSelectedCategory();
+              if (moveFocus) {
+                tabs[index].focus();
+              }
+            }
+
+            tabs.forEach((tab, index) => {
+              tab.addEventListener("click", () => selectTab(index, false));
+            });
+            tablist.addEventListener("keydown", (event) => {
+              const activeIndex = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+              let nextIndex;
+              if (event.key === "ArrowRight") {
+                nextIndex = (activeIndex + 1) % tabs.length;
+              } else if (event.key === "ArrowLeft") {
+                nextIndex = (activeIndex - 1 + tabs.length) % tabs.length;
+              } else if (event.key === "Home") {
+                nextIndex = 0;
+              } else if (event.key === "End") {
+                nextIndex = tabs.length - 1;
+              } else {
+                return;
+              }
+              event.preventDefault();
+              selectTab(nextIndex, true);
+            });
+            return showSelectedCategory();
+          } catch (error) {
+            console.error("Unable to load GEAR & TOOLS information.", error);
+            if (panel.isConnected) {
+              const message = document.createElement("p");
+              message.className = "cover-error";
+              message.textContent = "現在読み込めません。時間をおいて再度お試しください。";
+              return replaceChildrenWithFade(panel, message);
+            }
+          }
+        })();
+      }
+
       async function initSlideshow() {
         const slideshow = document.querySelector("#slideshow");
         let artwork;
@@ -6298,6 +6686,11 @@
 
         if (route.length === 1 && route[0] === "application") {
           finishRendering(renderApplication());
+          return;
+        }
+
+        if (route.length === 1 && route[0] === "gear") {
+          finishRendering(renderGear());
           return;
         }
 
