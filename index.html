@@ -5,12 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#020711">
     <meta name="description" content="いぬころん(inucolon)の公式サイト。自称「絶妙に怪しいサイト」です。歌ってみた/ボカロカバー/極稀に作詞作曲/AIプログラミング/AIが毎日自動更新するニュースコーナー！">
-    <meta property="og:title" content="INUCOLON OFFICIAL WEB">
+    <meta property="og:title" content="いぬころん(inucolon):公式サイト">
     <meta property="og:description" content="自称絶妙に怪しいサイト">
-    <meta property="og:image" content="https://inucolonworks-png.github.io/inucolon_official_website/Source/card.jpeg">
+    <meta property="og:image" content="https://inucolonworks-png.github.io/inucolon_official_website/Source/card.jpeg?v=20270101">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://inucolonworks-png.github.io/inucolon_official_website/">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="いぬころん(inucolon):公式サイト">
+    <meta name="twitter:description" content="自称絶妙に怪しいサイト">
+    <meta name="twitter:image" content="https://inucolonworks-png.github.io/inucolon_official_website/Source/card.jpeg?v=20270101">
     <title>いぬころん(inucolon):公式サイト</title>
     <link rel="icon" type="image/jpeg" href="./Source/favicon.jpeg">
     <style>
@@ -321,37 +324,6 @@
         isolation: isolate;
         padding: 5rem 2rem 5rem calc(2rem + var(--sidebar-space));
         background: var(--page-background);
-      }
-
-      :root[data-time-of-day="morning"] .site-shell {
-        background: linear-gradient(145deg, rgb(255 190 120 / 15%), transparent 62%), var(--page-background);
-      }
-
-      :root[data-time-of-day="day"] .site-shell {
-        background: linear-gradient(145deg, rgb(104 185 255 / 11%), transparent 62%), var(--page-background);
-      }
-
-      :root[data-time-of-day="evening"] .site-shell {
-        background: linear-gradient(145deg, rgb(255 130 116 / 15%), transparent 62%), var(--page-background);
-      }
-
-      :root[data-time-of-day="night"] .site-shell {
-        background: linear-gradient(145deg, rgb(111 91 206 / 16%), transparent 62%), var(--page-background);
-      }
-
-      .time-greeting {
-        position: fixed;
-        z-index: 5;
-        top: 0.8rem;
-        left: 50%;
-        max-width: calc(100vw - 11rem);
-        margin: 0;
-        color: var(--muted-text);
-        font-size: 0.8rem;
-        letter-spacing: 0.08em;
-        text-align: center;
-        transform: translateX(-50%);
-        pointer-events: none;
       }
 
       .easter-egg-toast {
@@ -1324,6 +1296,24 @@
         outline-offset: 2px;
       }
 
+      .news-highlight-legend {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin: -0.35rem 0 0.75rem;
+        color: var(--muted-text);
+        font-size: 0.72rem;
+        line-height: 1.4;
+      }
+
+      .news-highlight-swatch {
+        width: 1.35rem;
+        height: 0.72rem;
+        flex: 0 0 auto;
+        border-radius: 0.15rem;
+        background: rgb(255 224 130 / 24%);
+      }
+
       .cover-records {
         display: grid;
         gap: 2rem;
@@ -1643,33 +1633,13 @@
         text-decoration: none;
       }
 
-      .news-item--inucolon .news-link {
-        margin: 0.35rem 0;
-        padding: 0.8rem 0.85rem;
-        border-left: 3px solid var(--accent-text);
-        background: linear-gradient(90deg, rgb(255 208 74 / 10%), transparent 75%);
-      }
-
-      .news-title-wrap {
-        display: flex;
-        align-items: center;
-        gap: 0.65rem;
-        min-width: 0;
-      }
-
-      .news-title-badge {
-        flex: 0 0 auto;
-        width: 1.55rem;
-        height: 1.55rem;
-        border: 1px solid rgb(255 255 255 / 30%);
-        border-radius: 50%;
-        object-fit: cover;
-        box-shadow: 0 0 0 2px rgb(255 208 74 / 18%);
-      }
-
       .news-item--inucolon .news-title {
-        color: var(--accent-text);
-        font-weight: 700;
+        display: block;
+        width: fit-content;
+        padding: 0.08em 0.28em;
+        background: rgb(255 224 130 / 24%);
+        color: inherit;
+        border-radius: 0.2em;
       }
 
       .news-link:hover .news-title {
@@ -2013,11 +1983,6 @@
           grid-template-columns: 1fr;
         }
 
-        .time-greeting {
-          top: 3.75rem;
-          max-width: calc(100vw - 2rem);
-        }
-
         .easter-egg-toast {
           right: 0.75rem;
           bottom: 4.25rem;
@@ -2254,10 +2219,10 @@
       <span class="furigana-toggle__label" aria-hidden="true">ルビ</span>
     </button>
     <script>
-      const newsDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vRchtK_i4bYHKCutB5ruMfAeN0UBm7aZwh9bwoJcbvDhlr_D7NsM95C-21Zp5xY_22LyQ-Ai-sZo8Bu/pub";
+      const newsDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vQxVfmEanIf_lbCqeuN4m2gmLcviZZEuu4ZjNNgjQR5Ff0U2Ekt0kfOgSDHN-Gh4ZdhUDtlhwz9kF4Z/pub";
       let newsItems = null;
       let newsItemsPromise = null;
-      const textDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vTC9o99c9iqn71URHUMzSnQThwBljIYWA_WoyYGtD80Eos0WFjBE5ijoXoM7TJucK_c50CnP6nxRW-Y/pub";
+      const textDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vQv2LMZOAKQ8DBfbGuCy9eJ53cffCPvxT5SqvyJBj_R5eUwXCWQ-wWyjUycNAJK2v7uxn0A5WK7iJU8/pub";
       let textItems = null;
       let textItemsPromise = null;
       let textRenderVersion = 0;
@@ -2267,16 +2232,18 @@
         month: "2-digit",
         day: "2-digit"
       });
-      const newsFromAiDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vTtgBUTDA2dg3fh_fwiDmota6yFS86beMhKLgrFCtRhsyHgEs1mXSieDKf76BSOLY8CN0bJPN-sYX6z/pub";
+      const newsFromAiDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vRQ7zlv-fhccfMgUXlUpbD4AwnhRQfweGm7AT9gBeFiWZGRr8RrrxixVYhdJyW-K8_rdfD2AlbPwu0l/pub";
       let newsFromAiCategories = [];
       let newsFromAiItems = null;
       let newsFromAiItemsPromise = null;
       let selectedNewsFromAiCategory = "";
       let selectedNewsFromAiPeriod = "recent";
-      const applicationSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRbFvactMPa3fcoUa5SJIWOIvlkWLa9dVUU0dr5qH_MbOEv-PL0LNaJ43D5FWFrN_nXKAr78CPFiTwC/pub?output=csv";
-      const artSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwqpZiT6gyBMGyOYcZ7BmimsBjmgwkKngivjM54OVHSkcfiexRFV7t6_P20JemISTPByKMoq_gq7a3/pub";
-      const linkSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTmruwFdhfU6W7wRxc4ZBwGjgYKrH54OKS-E1FwDujCFfJkIfQws711SvRnpy9zQ-0KCJMjIR3M9iDc/pub?output=csv";
-      const profileDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vTbGlRS1dyqy34DtlWiQBLuVoyJSoMoI1ZbzWhpsyuEkkH11Iq_uGtUadz3rmnFek5ciimSMizZiEu_/pub";
+      const discographySpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQFFy7IOyJEnolJlxpUdqHh9qUVxXca5SunZrw2ejC2II8Va0thzOXiCvcqUL8k0oUIh9bgKRKNBSMJ/pub?output=csv";
+      let discographySheetsPromise = null;
+      const applicationSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQTNJRUF_pFojW_G-4jqgaamHKP6YFXlV4lz-0eUJKDIobboQo_9-2XZduqCyA2z0CWCV6S4Ak-oWdi/pub?output=csv";
+      const artSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSI4zti51nWimT0H6YidSsVVyRiwgVp4Aq85_jIMgnKdOOIyUG1YtOksSZ37gbBVuXQb9pVbdHHr87P/pub?output=csv";
+      const linkSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTZ9RbHNtq0NwChNHMmeyGi6zFcCfakYnXUajFmDQO9A4vrG8vltmrKluFOutJSiWMvheF6E_bxnMgX/pub?output=csv";
+      const profileDocumentUrl = "https://docs.google.com/document/d/e/2PACX-1vRWL_QjFhyfh6wjzsM9LFxavkNdHw3ybEQyx4buY7reY4T0gDTdipa19V4Dpalub0u0RC2GrgzHPuv2/pub";
       let artSheetsPromise = null;
       const artSheetItemsPromises = new Map();
       const menuItems = [
@@ -2486,54 +2453,6 @@
             updateTitle();
           }
         });
-      }
-
-      function initTimeOfDayEffects() {
-        const greeting = document.createElement("p");
-        greeting.className = "time-greeting";
-        greeting.hidden = true;
-        greeting.setAttribute("aria-live", "polite");
-        document.body.append(greeting);
-        let updateTimer = 0;
-
-        function updateTimeOfDay() {
-          window.clearTimeout(updateTimer);
-          updateTimer = 0;
-          if (document.hidden || document.body.classList.contains("is-eco-mode")) {
-            document.documentElement.removeAttribute("data-time-of-day");
-            greeting.hidden = true;
-            return;
-          }
-
-          const now = new Date();
-          const hour = now.getHours();
-          let period;
-          let message;
-          if (hour < 5 || hour >= 22) {
-            period = "night";
-            message = "まだ起きてるの？";
-          } else if (hour < 11) {
-            period = "morning";
-            message = "おはようございます。";
-          } else if (hour < 17) {
-            period = "day";
-            message = "こんにちは。";
-          } else {
-            period = "evening";
-            message = "こんばんは。";
-          }
-          document.documentElement.dataset.timeOfDay = period;
-          greeting.textContent = message;
-          greeting.hidden = false;
-          updateTimer = window.setTimeout(
-            updateTimeOfDay,
-            3600000 - now.getMinutes() * 60000 - now.getSeconds() * 1000 - now.getMilliseconds()
-          );
-        }
-
-        document.addEventListener("visibilitychange", updateTimeOfDay);
-        window.addEventListener("eco-mode-change", updateTimeOfDay);
-        updateTimeOfDay();
       }
 
       function initEasterEggs() {
@@ -2968,12 +2887,17 @@
         const timeZoneNameLocale = document.documentElement.lang || navigator.language;
         const timeZoneNames = new Map();
         timeZones.forEach((timeZone) => {
-          const formatter = new Intl.DateTimeFormat(timeZoneNameLocale, {
-            timeZone,
-            timeZoneName: "longGeneric"
-          });
-          const name = formatter.formatToParts(new Date())
-            .find((part) => part.type === "timeZoneName")?.value;
+          let name = timeZone;
+          try {
+            const formatter = new Intl.DateTimeFormat(timeZoneNameLocale, {
+              timeZone,
+              timeZoneName: "longGeneric"
+            });
+            name = formatter.formatToParts(new Date())
+              .find((part) => part.type === "timeZoneName")?.value || timeZone;
+          } catch (error) {
+            console.warn("Unable to format the time zone name.", timeZone, error);
+          }
           timeZoneNames.set(timeZone, name || timeZone);
           const option = document.createElement("option");
           option.value = timeZone;
@@ -3464,6 +3388,27 @@
 
           const items = [];
           let currentItem = null;
+          const parseDate = (text) => {
+            const match = text.match(/^(\d{4})\/?(\d{2})\/?(\d{2})$/);
+            if (!match) {
+              return null;
+            }
+            const year = Number(match[1]);
+            const month = Number(match[2]) - 1;
+            const day = Number(match[3]);
+            const date = new Date(year, month, day);
+            if (
+              date.getFullYear() !== year
+              || date.getMonth() !== month
+              || date.getDate() !== day
+            ) {
+              return null;
+            }
+            return {
+              dateKey: `${match[1]}${match[2]}${match[3]}`,
+              publishedAt: `${match[1]}/${match[2]}/${match[3]}`
+            };
+          };
           const appendText = (text, type = "paragraph", level = 0) => {
             if (!currentItem || !text) {
               return;
@@ -3482,11 +3427,11 @@
             if (!text) {
               return;
             }
-            if (/^\d{8}$/.test(text)) {
+            const date = parseDate(text);
+            if (date && (element.classList.contains("title") || /^\d{8}$/.test(text))) {
               currentItem = {
-                id: text,
-                dateKey: text,
-                publishedAt: `${text.slice(0, 4)}/${text.slice(4, 6)}/${text.slice(6, 8)}`,
+                id: date.dateKey,
+                ...date,
                 title: "",
                 body: []
               };
@@ -3730,7 +3675,7 @@
             if (!text) {
               return;
             }
-            if (/^\d{8}$/.test(text)) {
+            if (/^\d{4}\/\d{2}\/\d{2}$/.test(text)) {
               blocks.push({ type: "date", text });
               return;
             }
@@ -3753,82 +3698,61 @@
         }
 
         const categories = [];
-        let hasSeenDate = false;
+        const allowedCategories = new Set(["IT", "科学", "経済", "政治", "スポーツ", "エンタメ", "キッズ"]);
+        const items = [];
+        let currentDate = null;
+        let currentCategory = null;
+        let currentItem = null;
         blocks.forEach((block) => {
           const text = block.text.trim();
-          if (/^\d{8}$/.test(text)) {
-            hasSeenDate = true;
-          } else if (
-            hasSeenDate
-            && block.type === "heading"
-            && block.level === 1
-            && text
-            && !categories.includes(text)
+          const dateMatch = text.match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
+          if (dateMatch) {
+            currentDate = `${dateMatch[1]}${dateMatch[2]}${dateMatch[3]}`;
+            currentCategory = null;
+            currentItem = null;
+            return;
+          }
+          if (block.type === "heading" && block.level === 1) {
+            currentCategory = currentDate && allowedCategories.has(text) ? text : null;
+            currentItem = null;
+            if (currentCategory && !categories.includes(currentCategory)) {
+              categories.push(currentCategory);
+            }
+            return;
+          }
+          if (
+            block.type === "heading"
+            && block.level === 2
+            && currentDate
+            && currentCategory
           ) {
-            categories.push(text);
+            currentItem = {
+              id: `${currentDate}-${items.length + 1}`,
+              dateKey: currentDate,
+              publishedAt: `${currentDate.slice(0, 4)}/${currentDate.slice(4, 6)}/${currentDate.slice(6, 8)}`,
+              category: currentCategory,
+              title: text,
+              body: []
+            };
+            items.push(currentItem);
+            return;
+          }
+          if (currentItem && block.type !== "date") {
+            currentItem.body.push(block);
           }
         });
+
         if (categories.length === 0) {
           throw new Error("The shared NEWS FROM AI document does not contain category headings.");
         }
-
-        const categorySet = new Set(categories);
-        const records = new Map();
-        let currentDate = null;
-        let currentRecord = null;
-        blocks.forEach((block) => {
-          const text = block.text.trim();
-          if (/^\d{8}$/.test(text)) {
-            currentDate = text;
-            currentRecord = null;
-            return;
-          }
-          if (block.type === "heading" && block.level === 1 && categorySet.has(text)) {
-            if (!currentDate) {
-              return;
-            }
-            const key = `${currentDate}:${text}`;
-            currentRecord = records.get(key);
-            if (!currentRecord) {
-              currentRecord = {
-                id: `${text}:${currentDate}`,
-                dateKey: currentDate,
-                publishedAt: `${currentDate.slice(0, 4)}/${currentDate.slice(4, 6)}/${currentDate.slice(6, 8)}`,
-                category: text,
-                title: "",
-                body: []
-              };
-              records.set(key, currentRecord);
-            }
-            return;
-          }
-          if (currentRecord && block.type !== "date") {
-            currentRecord.body.push(block);
-          }
-        });
-
-        const items = Array.from(records.values()).map((item) => {
-          const representativeHeading = item.body.find((block) =>
-            block.type === "heading"
-            && block.level === 2
-            && !/^(概要と注目ポイント|AIの感想)$/.test(block.text.trim())
-          );
-          const fallbackHeading = item.body.find((block) =>
-            block.type === "heading"
-            && !/^(概要と注目ポイント|AIの感想)$/.test(block.text.trim())
-          );
-          const titleHeading = representativeHeading || fallbackHeading;
-          item.title = (titleHeading || {}).text || `${item.category}ニュース`;
+        items.forEach((item) => {
           item.hasInucolonThought = item.body.some((block) =>
             block.type === "heading"
             && block.level === 3
             && block.text.trim() === "いぬころんの感想"
           );
-          if (representativeHeading) {
-            item.body = item.body.filter((block) => block !== representativeHeading);
-          }
-          return item;
-        }).sort((first, second) => second.dateKey.localeCompare(first.dateKey));
+        });
+        items.sort((first, second) => second.dateKey.localeCompare(first.dateKey));
         return { categories, items };
       }
 
@@ -3990,7 +3914,7 @@
           const message = document.createElement("p");
           message.className = "coming-soon";
           message.setAttribute("role", "status");
-          message.textContent = "ニュースを読み込めませんでした。ドキュメントの共有設定を確認してください。";
+          message.textContent = "現在読み込めません。時間をおいて再度お試しください。";
           pageContent.replaceChildren(pageTitle, message);
         });
       }
@@ -4118,7 +4042,7 @@
           console.error("Unable to load the profile Google document.", error);
           const message = document.createElement("p");
           message.className = "profile-load-error";
-          message.textContent = "自己紹介文を読み込めませんでした。ドキュメントの共有設定を確認してください。";
+          message.textContent = "現在読み込めません。時間をおいて再度お試しください。";
           target.append(message);
         }
       }
@@ -4322,7 +4246,7 @@
             const message = document.createElement("p");
             message.className = "slideshow-message";
             message.setAttribute("role", "status");
-            message.textContent = "プロフィール画像を読み込めませんでした。スプレッドシートの公開設定と共有リンクを確認してください。";
+            message.textContent = "現在読み込めません。時間をおいて再度お試しください。";
             target.replaceChildren(message);
           }
         }
@@ -4355,8 +4279,30 @@
         ]);
       }
 
-      function renderBiography() {
+      async function renderBiography() {
         addHeading("DISCOGRAPHY");
+        const loadingMessage = document.createElement("p");
+        loadingMessage.className = "coming-soon";
+        loadingMessage.setAttribute("role", "status");
+        loadingMessage.textContent = "Loading discography sheets...";
+        pageContent.append(loadingMessage);
+
+        let sheets;
+        try {
+          sheets = await loadDiscographySheets();
+        } catch (error) {
+          if (!loadingMessage.isConnected) {
+            return;
+          }
+          console.error("Unable to load Discography sheets.", error);
+          loadingMessage.className = "cover-error";
+          loadingMessage.textContent = "現在読み込めません。時間をおいて再度お試しください。";
+          return;
+        }
+        if (!loadingMessage.isConnected) {
+          return;
+        }
+        loadingMessage.remove();
 
         function parseBiographyCsv(csvText, category) {
           const rows = [];
@@ -4416,15 +4362,29 @@
             "動画URL": "youtube",
             "生成AI": "generative_ai"
           };
-          const headers = rows.shift().map((header) => {
+          const rawHeaders = rows.shift().map((header) => header.trim());
+          const headers = rawHeaders.map((header) => {
             const trimmedHeader = header.trim();
             return headerAliases[trimmedHeader] || trimmedHeader.toLowerCase();
           });
-          const requiredHeaders = ["publish_day", "title", "youtube", ...category.requiredFields];
+          const requiredHeaders = ["publish_day", "title", "youtube"];
           const missingHeaders = requiredHeaders.filter((header) => !headers.includes(header));
           if (missingHeaders.length > 0) {
             throw new Error(`Biography CSV is missing required columns: ${missingHeaders.join(", ")}`);
           }
+          const displayFieldLabels = {
+            artist: "Artist",
+            singer: "Singer",
+            generative_ai: "生成AI"
+          };
+          category.displayFields = headers
+            .map((header, index) => ({
+              field: header,
+              label: displayFieldLabels[header] || rawHeaders[index]
+            }))
+            .filter(({ field }) => !["publish_day", "title", "youtube", "download"].includes(field));
+          category.searchField = headers.includes("artist") ? "artist" : null;
+          category.downloadField = headers.includes("download") ? "download" : null;
 
           return rows
             .filter((cells) => cells.some((cell) => cell.trim() !== ""))
@@ -4475,7 +4435,7 @@
               const searchButton = document.createElement("button");
               searchButton.className = "cover-search";
               searchButton.type = "button";
-              searchButton.textContent = recordCategory.id === "cover" || recordCategory.id === "vocaloid-cover"
+              searchButton.textContent = recordCategory.searchField === "artist"
                 ? "SEARCH ORIGINAL"
                 : "SEARCH";
               searchButton.addEventListener("click", () => {
@@ -4529,43 +4489,21 @@
           return list;
         }
 
-        const sourceCategories = [
-          {
-            id: "cover",
-            label: "cover",
-            csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBI6P5LjDjfOxFI3pHl9W2db-1-F3YZWiwqcOGOvAtsBjMBdrHafHxX9AotyKZzfgKm0070VXHjb14/pub?gid=0&single=true&output=csv",
-            requiredFields: ["artist"],
-            displayFields: [{ field: "artist", label: "Artist" }],
-            searchField: "artist"
-          },
-          {
-            id: "vocaloid-cover",
-            label: "vocaloid cover",
-            csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBI6P5LjDjfOxFI3pHl9W2db-1-F3YZWiwqcOGOvAtsBjMBdrHafHxX9AotyKZzfgKm0070VXHjb14/pub?gid=1508861717&single=true&output=csv",
-            requiredFields: ["artist"],
-            displayFields: [
-              { field: "artist", label: "Artist" },
-              { field: "singer", label: "Singer" }
-            ],
-            searchField: "artist"
-          },
-          {
-            id: "original",
-            label: "original",
-            csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBI6P5LjDjfOxFI3pHl9W2db-1-F3YZWiwqcOGOvAtsBjMBdrHafHxX9AotyKZzfgKm0070VXHjb14/pub?gid=954994640&single=true&output=csv",
-            requiredFields: ["singer", "download"],
-            displayFields: [{ field: "singer", label: "Singer" }],
-            downloadField: "download"
-          },
-          {
-            id: "ai-music",
-            label: "AI music",
-            csv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBI6P5LjDjfOxFI3pHl9W2db-1-F3YZWiwqcOGOvAtsBjMBdrHafHxX9AotyKZzfgKm0070VXHjb14/pub?gid=1194143818&single=true&output=csv",
-            requiredFields: ["download"],
-            displayFields: [{ field: "generative_ai", label: "生成AI" }],
-            downloadField: "download"
-          }
-        ];
+        const sourceCategories = sheets.map((sheet) => {
+          const csvUrl = new URL(discographySpreadsheetUrl);
+          csvUrl.searchParams.set("gid", sheet.gid);
+          csvUrl.searchParams.set("single", "true");
+          csvUrl.searchParams.set("output", "csv");
+          return {
+            id: `sheet-${sheet.gid}`,
+            label: sheet.name,
+            gid: sheet.gid,
+            csv: csvUrl.href,
+            displayFields: [],
+            searchField: null,
+            downloadField: null
+          };
+        });
         const categories = [
           { id: "all", label: "ALL" },
           ...sourceCategories
@@ -4682,7 +4620,7 @@
             console.error(`Unable to load ${category.label} information.`, error);
             const message = document.createElement("p");
             message.className = "cover-error";
-            message.textContent = "楽曲情報を読み込めませんでした。CSVファイルと列名を確認してください。";
+            message.textContent = "現在読み込めません。時間をおいて再度お試しください。";
             return replaceChildrenWithFade(target, message);
           }
         }
@@ -4716,7 +4654,7 @@
 
       function renderContact() {
         addHeading("CONTACT");
-        const contactApiUrl = "https://script.google.com/macros/s/AKfycbxYDOaquz8Ty1avFJ3k2uLBCvLi-w8nxqyhpyUgYq6luMUpNZwK2ukVH2qLLj72N8BH/exec";
+        const contactApiUrl = "https://script.google.com/macros/s/AKfycbwCT5wzBfhdmT28Ur58vIZEkqwYFKqMYXz-8f-yHJsLFiUiZYvMjAOdsvq7-nTk30pf/exec";
         const panels = document.createElement("div");
         panels.className = "contact-panels";
 
@@ -5024,7 +4962,7 @@
           });
       }
 
-      function parseArtSheets(htmlText) {
+      function parsePublishedSpreadsheetSheets(htmlText, spreadsheetName) {
         const sheetPattern = /items\.push\(\{\s*name:\s*"((?:\\.|[^"\\])*)",[\s\S]*?gid:\s*"(-?\d+)"/g;
         const sheets = [];
         const sheetIds = new Set();
@@ -5038,7 +4976,7 @@
           }
         }
         if (sheets.length === 0) {
-          throw new Error("ART spreadsheet does not contain any published sheets.");
+          throw new Error(`${spreadsheetName} spreadsheet does not contain any published sheets.`);
         }
         return sheets;
       }
@@ -5215,7 +5153,7 @@
         return [gallery, dialog];
       }
 
-      async function fetchArtResponse(url, requestName) {
+      async function fetchPublishedSpreadsheetResponse(url, requestName) {
         for (let attempt = 0; attempt < 2; attempt += 1) {
           let response;
           try {
@@ -5241,14 +5179,37 @@
         throw new Error(`${requestName} failed after retrying.`);
       }
 
+      function getPublishedSpreadsheetMetadataUrl(csvUrl) {
+        const metadataUrl = new URL(csvUrl);
+        metadataUrl.search = "";
+        metadataUrl.pathname += "html";
+        return metadataUrl.href;
+      }
+
+      function loadDiscographySheets() {
+        if (!discographySheetsPromise) {
+          discographySheetsPromise = (async () => {
+            const response = await fetchPublishedSpreadsheetResponse(
+              getPublishedSpreadsheetMetadataUrl(discographySpreadsheetUrl),
+              "Discography spreadsheet metadata request"
+            );
+            return parsePublishedSpreadsheetSheets(await response.text(), "Discography");
+          })().catch((error) => {
+            discographySheetsPromise = null;
+            throw error;
+          });
+        }
+        return discographySheetsPromise;
+      }
+
       function loadArtSheets() {
         if (!artSheetsPromise) {
           artSheetsPromise = (async () => {
-            const response = await fetchArtResponse(
-              `${artSpreadsheetUrl}html`,
+            const response = await fetchPublishedSpreadsheetResponse(
+              getPublishedSpreadsheetMetadataUrl(artSpreadsheetUrl),
               "ART spreadsheet metadata request"
             );
-            return parseArtSheets(await response.text());
+            return parsePublishedSpreadsheetSheets(await response.text(), "ART");
           })().catch((error) => {
             artSheetsPromise = null;
             throw error;
@@ -5268,7 +5229,7 @@
         url.searchParams.set("single", "true");
         url.searchParams.set("output", "csv");
         const request = (async () => {
-          const response = await fetchArtResponse(url.href, `ART sheet "${sheet.name}" request`);
+          const response = await fetchPublishedSpreadsheetResponse(url.href, `ART sheet "${sheet.name}" request`);
           return parseArtCsv(await response.text());
         })().catch((error) => {
           artSheetItemsPromises.delete(sheet.gid);
@@ -5355,7 +5316,7 @@
             console.error(`Unable to load ART sheet "${sheet.name}".`, error);
             const message = document.createElement("p");
             message.className = "art-load-error";
-            message.textContent = `「${sheet.name}」の画像を読み込めませんでした。シートの列名と共有設定を確認してください。`;
+            message.textContent = "現在読み込めません。時間をおいて再度お試しください。";
             return replaceChildrenWithFade(panel, message);
           }
         }
@@ -5505,7 +5466,7 @@
             message.className = "social-link-item";
             const text = document.createElement("p");
             text.className = "coming-soon";
-            text.textContent = "リンク情報を読み込めませんでした。スプレッドシートの共有設定を確認してください。";
+            text.textContent = "現在読み込めません。時間をおいて再度お試しください。";
             message.append(text);
             list.append(message);
           }
@@ -5597,12 +5558,21 @@
       function renderNewsFromAiPage(route, requestVersion) {
         addHeading("NEWS FROM AI");
         const pageTitle = pageContent.lastElementChild;
-        const isDetail = route.length === 3;
+        const isDetail = route.length === 3 || route.length === 4;
         const tablist = document.createElement("div");
         tablist.className = "biography-tabs";
         tablist.setAttribute("role", "tablist");
         tablist.setAttribute("aria-label", "NEWS FROM AI categories");
         tablist.hidden = true;
+        const highlightLegend = document.createElement("p");
+        highlightLegend.className = "news-highlight-legend";
+        highlightLegend.hidden = true;
+        const highlightSwatch = document.createElement("span");
+        highlightSwatch.className = "news-highlight-swatch";
+        highlightSwatch.setAttribute("aria-hidden", "true");
+        const highlightText = document.createElement("span");
+        highlightText.textContent = "黄色いタイトルは「いぬころんの感想」付きです";
+        highlightLegend.append(highlightSwatch, highlightText);
         const archiveFilter = document.createElement("div");
         archiveFilter.className = "news-archive-filter";
         archiveFilter.hidden = true;
@@ -5620,7 +5590,7 @@
         panel.id = "news-from-ai-tab-panel";
         panel.setAttribute("role", "tabpanel");
         panel.tabIndex = 0;
-        pageContent.append(tablist, archiveFilter, panel);
+        pageContent.append(highlightLegend, tablist, archiveFilter, panel);
 
         const loading = document.createElement("p");
         loading.className = "coming-soon";
@@ -5652,26 +5622,14 @@
             }
             const link = document.createElement("a");
             link.className = "news-link";
-            link.href = `#/news-from-ai/${encodeURIComponent(item.category)}/${item.dateKey}`;
+            link.href = `#/news-from-ai/${encodeURIComponent(item.category)}/${item.dateKey}/${item.id}`;
             const date = document.createElement("span");
             date.className = "news-date";
             date.textContent = item.publishedAt.replace(/\//g, ".");
             const title = document.createElement("span");
             title.className = "news-title";
             title.textContent = item.title;
-            if (item.hasInucolonThought) {
-              const titleWrap = document.createElement("span");
-              titleWrap.className = "news-title-wrap";
-              const badge = document.createElement("img");
-              badge.className = "news-title-badge";
-              badge.src = "./Source/favicon.jpeg";
-              badge.alt = "";
-              badge.setAttribute("aria-hidden", "true");
-              titleWrap.append(badge, title);
-              link.append(date, titleWrap);
-            } else {
-              link.append(date, title);
-            }
+            link.append(date, title);
             entry.append(link);
             list.append(entry);
           });
@@ -5744,11 +5702,14 @@
             return;
           }
           if (isDetail) {
+            highlightLegend.remove();
             tablist.remove();
             archiveFilter.remove();
             const dateKey = route[2];
             const item = items.find((news) =>
-              news.category === requestedCategory && news.dateKey === dateKey
+              news.category === requestedCategory
+              && news.dateKey === dateKey
+              && (route.length !== 4 || news.id === route[3])
             );
             if (!item) {
               const notFound = document.createElement("p");
@@ -5886,6 +5847,7 @@
             return tab;
           });
           tablist.hidden = false;
+          highlightLegend.hidden = false;
           archiveFilter.hidden = false;
           selectedIndex = Math.max(0, newsFromAiCategories.indexOf(selectedNewsFromAiCategory));
           tablist.addEventListener("keydown", (event) => {
@@ -5937,7 +5899,7 @@
           const message = document.createElement("p");
           message.className = "coming-soon";
           message.setAttribute("role", "status");
-          message.textContent = "AIニュースを読み込めませんでした。ドキュメントの共有設定を確認してください。";
+          message.textContent = "現在読み込めません。時間をおいて再度お試しください。";
           pageContent.append(message);
         });
       }
@@ -6019,7 +5981,7 @@
           pageContent.replaceChildren(pageTitle);
           const message = document.createElement("p");
           message.className = "coming-soon";
-          message.textContent = "文章を読み込めませんでした。通信状況を確認し、改善しない場合はドキュメントの共有設定をご確認ください。";
+          message.textContent = "現在読み込めません。時間をおいて再度お試しください。";
           pageContent.append(message);
         });
       }
@@ -6172,7 +6134,7 @@
             if (panel.isConnected) {
               const message = document.createElement("p");
               message.className = "cover-error";
-              message.textContent = "アプリ情報を読み込めませんでした。スプレッドシートの共有設定と列名を確認してください。";
+              message.textContent = "現在読み込めません。時間をおいて再度お試しください。";
               return replaceChildrenWithFade(panel, message);
             }
           }
@@ -6329,7 +6291,7 @@
           return;
         }
 
-        if (route[0] === "news-from-ai" && (route.length === 1 || route.length === 3)) {
+        if (route[0] === "news-from-ai" && (route.length === 1 || route.length === 3 || route.length === 4)) {
           finishRendering(renderNewsFromAiPage(route, currentTextRenderVersion));
           return;
         }
@@ -6424,7 +6386,6 @@
       initEcoModeToggle();
       initEasterEggs();
       initTabTitleEffect();
-      initTimeOfDayEffects();
       initFuriganaToggle();
       playOpeningAnimation();
       render();
